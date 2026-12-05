@@ -2450,7 +2450,7 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
   // 임시: 적·스킬 내용은 아직 안 정함
   const FOE={hp:6,atk:2,hitGap:2200,stepGap:1300,see:6};
   const DW={"위":"u","아래":"d","왼쪽":"l","오른쪽":"r"},DIR={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
-  const SK=[{ph:"공격",dirs:["위","아래","왼쪽","오른쪽"],rng:6,dmg:3}];
+  const SK=[{ph:"공격",dirs:["위","아래","왼쪽","오른쪽"],area:[[1,-1],[2,-1],[1,0],[2,0],[1,1],[2,1]],dmg:3}];
   let cv=null,cx=null,base=null,lm=null,lx=null,raf=0,acc="#FFD21F",held=null,dlg=null,fx=[],parts=[],prints=[],msg="",msgT=0,flakes=[],shake=0,hurtT=-1e9,SPR=null;
   const P={x:START.x,y:START.y,fx:START.x,fy:START.y,d:"d",t0:0,mv:false,hp:20,max:20,hurt:-1e9,step:0};let ens=[];
   const hs=(x,y,i)=>{let h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul((i|0)+1,1442695041))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296};
@@ -2535,13 +2535,12 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
   function burst(x,y,n,cols,sp,up){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(.3+Math.random())*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(up||0),t0:performance.now(),life:350+Math.random()*450,c:cols[i%cols.length],g:up?-.002:.004})}}
   function cast(){const inp=$("ad-in");if(dlg){nextDlg();inp.blur();inp.value="";focusIn();return}if(P.hp<=0)return;const v=inp.value;if(!norm(v)){talk();return}
     const r=parse(v);if(r.err){note(r.err);inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");return}
-    inp.blur();inp.value="";focusIn();inp.classList.remove("bad");P.d=r.d;const [dx,dy]=DIR[r.d];let x=P.x,y=P.y,hit=null,n=0;
-    for(let i=1;i<=r.k.rng;i++){const nx=P.x+dx*i,ny=P.y+dy*i;if(SOLID.includes(at(nx,ny)))break;x=nx;y=ny;n=i;const e=enAt(nx,ny);if(e){hit=e;break}}
-    const now=performance.now(),cx0=P.x*TS+8,cy0=P.y*TS+6;fx.push({t:"ln",x0:cx0,y0:cy0,x1:x*TS+8,y1:y*TS+6,t0:now});
-    for(let i=0;i<=n*4;i++){const k=i/(n*4||1);burst(cx0+(x*TS+8-cx0)*k,cy0+(y*TS+6-cy0)*k,1,[acc,"#ffffff"],.03)}
-    if(hit){hit.hp-=r.k.dmg;hit.flash=now;shake=now;fx.push({t:"num",x:hit.x*TS+8,y:hit.y*TS-2,v:"-"+r.k.dmg,t0:now});burst(hit.x*TS+8,hit.y*TS+8,14,[acc,"#ffffff",mix(acc,"#ffffff",.5)],.09);
-      if(hit.hp<=0){burst(hit.x*TS+8,hit.y*TS+8,26,["#14101f","#3c2a63","#6b4bb8","#d8c8ff"],.05,.03);if(!ens.some(e=>e.hp>0))note("적을 모두 물리쳤어요")}}
-    else if(!n)note("막혀 있어요");st()}
+    inp.blur();inp.value="";focusIn();inp.classList.remove("bad");P.d=r.d;const [dx,dy]=DIR[r.d],now=performance.now(),cells=r.k.area.map(([f,sd])=>[P.x+dx*f-dy*sd,P.y+dy*f+dx*sd]).filter(([x,y])=>!SOLID.includes(at(x,y)));
+    fx.push({t:"ar",c:cells,t0:now});cells.forEach(([x,y])=>burst(x*TS+8,y*TS+8,3,[acc,"#ffffff"],.03));
+    const hits=ens.filter(e=>e.hp>0&&cells.some(([x,y])=>x===e.x&&y===e.y));
+    hits.forEach(hit=>{hit.hp-=r.k.dmg;hit.flash=now;fx.push({t:"num",x:hit.x*TS+8,y:hit.y*TS-2,v:"-"+r.k.dmg,t0:now});burst(hit.x*TS+8,hit.y*TS+8,14,[acc,"#ffffff",mix(acc,"#ffffff",.5)],.09);
+      if(hit.hp<=0)burst(hit.x*TS+8,hit.y*TS+8,26,["#14101f","#3c2a63","#6b4bb8","#d8c8ff"],.05,.03)});
+    if(hits.length){shake=now;if(!ens.some(e=>e.hp>0))note("적을 모두 물리쳤어요")}else if(!cells.length)note("막혀 있어요");st()}
   // 적: 가까우면 쫓아오고, 붙으면 일정 시간마다 때려요. 대화 중엔 멈춰요
   function foes(now){ens.forEach(e=>{if(e.hp<=0)return;const ax=Math.abs(e.x-P.x),ay=Math.abs(e.y-P.y);
     if(ax+ay===1){if(now>=e.hit&&P.hp>0){e.hit=now+FOE.hitGap;e.lunge=now;P.hp=Math.max(0,P.hp-FOE.atk);P.hurt=now;hurtT=now;shake=now;fx.push({t:"num",x:P.x*TS+8,y:P.y*TS-6,v:"-"+FOE.atk,t0:now,me:true});burst(P.x*TS+8,P.y*TS+8,8,["#ff5a5a","#ffffff"],.06);st();if(P.hp<=0)die()}return}
@@ -2582,13 +2581,14 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
     {const k=P.mv?Math.min(1,(now-P.t0)/MS):1;glow(lgx,(P.fx+(P.x-P.fx)*k)*TS+8,(P.fy+(P.y-P.fy)*k)*TS+6,28,"120,140,200",.22)}
     glow(lgx,GM.x*TS+8,GM.y*TS+2,22,"190,200,255",.3);
     ens.forEach(e=>{if(e.hp>0){const x=lp(e.fx,e.x,e.t0),y=lp(e.fy,e.y,e.t0);glow(lgx,x*TS+8,y*TS+6,16,"150,100,255",.3)}});
-    fx.forEach(f=>{if(f.t==="ln"){const a=1-(now-f.t0)/300;if(a>0){const n=Math.max(1,Math.hypot(f.x1-f.x0,f.y1-f.y0)/8|0);for(let i=0;i<=n;i++)glow(lgx,f.x0+(f.x1-f.x0)*i/n,f.y0+(f.y1-f.y0)*i/n,22,"255,230,160",.45*a)}}});
+    fx.forEach(f=>{if(f.t==="ar"){const a=1-(now-f.t0)/300;if(a>0)f.c.forEach(([x,y])=>glow(lgx,x*TS+8,y*TS+8,20,"255,230,160",.4*a))}if(f.t==="ln"){const a=1-(now-f.t0)/300;if(a>0){const n=Math.max(1,Math.hypot(f.x1-f.x0,f.y1-f.y0)/8|0);for(let i=0;i<=n;i++)glow(lgx,f.x0+(f.x1-f.x0)*i/n,f.y0+(f.y1-f.y0)*i/n,22,"255,230,160",.45*a)}}});
     g.globalCompositeOperation="multiply";g.drawImage(lm,0,0);g.globalCompositeOperation="lighter";
     // 빛나는 것: 적 눈, 석등 불, 관리자 기운, 주문 빛줄기
     for(let ty=0;ty<H;ty++)for(let tx=0;tx<W;tx++)if(MAP[ty][tx]==="L"){glow(g,tx*TS+8,ty*TS+5,9,"255,140,50",.45+Math.random()*.1)}
     ens.forEach(e=>{if(e.hp<=0)return;const x=lp(e.fx,e.x,e.t0),y=lp(e.fy,e.y,e.t0),bob=Math.sin(now/220+e.ph)*1.5,X=Math.round(x*TS),Y=Math.round(y*TS-3+bob);glow(g,X+6,Y+8,4,"200,160,255",.6);glow(g,X+11,Y+8,4,"200,160,255",.6)});
     glow(g,GM.x*TS+8,GM.y*TS-4,10,"170,180,255",.12+Math.sin(now/600)*.05);
-    fx=fx.filter(f=>now-f.t0<(f.t==="ln"?300:800));
+    fx=fx.filter(f=>now-f.t0<(f.t==="ln"||f.t==="ar"?300:800));
+    fx.forEach(f=>{if(f.t!=="ar")return;const t=(now-f.t0)/300,a=Math.max(0,1-t),ac=hex(acc).join(",");f.c.forEach(([x,y])=>{const X=x*TS,Y=y*TS,in_=Math.round(t*4);g.fillStyle="rgba("+ac+","+(.35*a)+")";g.fillRect(X+1,Y+1,TS-2,TS-2);g.fillStyle="rgba(255,255,255,"+(.9*a)+")";g.fillRect(X+in_,Y+in_,TS-in_*2,1);g.fillRect(X+in_,Y+TS-1-in_,TS-in_*2,1);g.fillRect(X+in_,Y+in_,1,TS-in_*2);g.fillRect(X+TS-1-in_,Y+in_,1,TS-in_*2)})});
     fx.forEach(f=>{if(f.t!=="ln")return;const a=Math.max(0,1-(now-f.t0)/300),x0=Math.min(f.x0,f.x1),y0=Math.min(f.y0,f.y1),w=Math.abs(f.x1-f.x0),h=Math.abs(f.y1-f.y0);g.globalAlpha=a;const ac=hex(acc).join(",");
       g.fillStyle="rgba("+ac+",.55)";g.fillRect(x0-3,y0-3,w+6,h+6);g.fillStyle="rgba("+ac+",.9)";g.fillRect(x0-2,y0-2,w+4,h+4);g.fillStyle="#ffffff";g.fillRect(x0-1,y0-1,w+2,h+2);glow(g,f.x1,f.y1,14,ac,.8*a);g.globalAlpha=1});
     parts=parts.filter(p=>now-p.t0<p.life);parts.forEach(p=>{const t=now-p.t0,a=1-t/p.life;p.x+=p.vx*16;p.y+=p.vy*16;p.vy+=p.g*16;g.globalAlpha=a;R(g,Math.round(p.x),Math.round(p.y),1,1,p.c);g.globalAlpha=1});
