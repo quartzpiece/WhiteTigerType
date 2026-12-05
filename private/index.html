@@ -2444,14 +2444,14 @@ const CH=(()=>{const G={b:null,turn:"w",cs:"KQkq",ep:-1,hist:[],sel:-1,flip:fals
 // 판뒤집기(제작자 전용): 칸 단어를 치고 엔터·스페이스 → AI 색 칸이면 내 색으로 뒤집히고 단어가 바뀌어요. AI는 정해진 타수로 내 칸을 뒤집어요. 60초 뒤 칸이 많은 쪽이 이겨요
 // 모험(제작자만, 2026-12-05): 서쪽 백호 설산(밤). 방향키로 걷고, 주문 줄에 "방향 스킬 문구 (속성)"을 쳐서 엔터. 싸움은 지도 위 실시간
 // 그림: 320×224 도트 화면을 키워서 보여요. 타일 16px, 캐릭터는 부위별로 찍고 테두리·달빛 가장자리를 자동으로 넣어요. 빛 지도(곱하기) + 빛나는 것(더하기)
-const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
-  const MAP=["####################","#PP....P.....PP...P#","#P...........o.....#","#..........P.......#","#...oo.............#","#P........====....P#","#.L...L...====.....#","#.........====.....#","#P.............o..P#","#....P.............#","#..........P.......#","#P...o.............#","#PP.....P.....P.PPP#","####################"];
-  const SOLID="#PoL",START={x:3,y:7},GM={x:4,y:5},SPAWN=[[14,3],[16,7],[13,10]];
+const AD=(()=>{const TS=16,W=40,H=28,VW=20,VH=14,CW=VW*TS,CH=VH*TS,MW=W*TS,MH=H*TS,MS=150; // 지도 40×28칸, 화면은 20×14칸만 보이고 카메라가 주인공을 따라가요
+  const MAP=["########################################", "#######PP.PPPPPPPPPP.PP.##..P.P.P#######", "#######PP.......PP......##.......#######", "#######........P........##.............#", "#P.........o......P.P...##.....P.......#", "#PP..............P.P.P..##....======...#", "#P.......P....P.........##....======...#", "#.....PP..P.............##....======...#", "#.......................P.....======..P#", "#P............##....P..P...o..........P#", "#.............##.....o.................#", "#P..........P.##.P.........P...........#", "#P..L...L.....##........##..........o.P#", "#.......................##...........PP#", "#P............##.P...PP.##..P.P........#", "#P............##....P...##...P..P.....P#", "#.............##........##P...........P#", "#..P..o.......##........##..PP.......P.#", "#.P...........P.........##.....o..P....#", "#PP.....=====...........##.............#", "#.......=====....o..........P.....P....#", "#.......=====.....P................P...#", "#.......=====.P....P..P.....######....P#", "#...................P.......######..P.P#", "######...P..........P......P...PP.....P#", "######.......P....P................#####", "######PP.PP.PPP.P...PPPP.PPP.....P.#####", "########################################"];
+  const SOLID="#PoL",START={x:5,y:13},GM={x:6,y:11},SPAWN=[[20, 13], [31, 11], [29, 20], [18, 6], [35, 22]];
   // 임시: 적·스킬 내용은 아직 안 정함
   const FOE={hp:6,atk:2,hitGap:2200,stepGap:1300,see:6};
   const DW={"위":"u","아래":"d","왼쪽":"l","오른쪽":"r"},DIR={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
   const SK=[{ph:"공격",dirs:["위","아래","왼쪽","오른쪽"],area:[[1,-1],[2,-1],[1,0],[2,0],[1,1],[2,1]],dmg:3}];
-  let cv=null,cx=null,base=null,lm=null,lx=null,raf=0,acc="#FFD21F",held=null,dlg=null,fx=[],parts=[],prints=[],msg="",msgT=0,flakes=[],shake=0,hurtT=-1e9,SPR=null;
+  let camX=0,camY=0,camF=null,cv=null,cx=null,base=null,lm=null,lx=null,raf=0,acc="#FFD21F",held=null,dlg=null,fx=[],parts=[],prints=[],msg="",msgT=0,flakes=[],shake=0,hurtT=-1e9,SPR=null;
   const P={x:START.x,y:START.y,fx:START.x,fy:START.y,d:"d",t0:0,mv:false,hp:20,max:20,hurt:-1e9,step:0};let ens=[];
   const hs=(x,y,i)=>{let h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul((i|0)+1,1442695041))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296};
   const vn=(x,y,s)=>{const X=Math.floor(x),Y=Math.floor(y),fx=x-X,fy=y-Y,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=hs(X,Y,s),b=hs(X+1,Y,s),c=hs(X,Y+1,s),d=hs(X+1,Y+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
@@ -2500,8 +2500,8 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
     for(let v=0;v<3;v++)S.pine.push(mk(18,32,g=>pine(g,v)));S.rock=mk(16,14,rock);S.lan=mk(12,18,g=>lantern(g,true));return S}
   // 바닥: 눈(얕은 무늬·바람 결·반짝이), 얼음(가장자리 눈턱), 절벽(위 눈 덮개, 아래 벽면, 그림자)
   const at=(x,y)=>x<0||y<0||x>=W||y>=H?"#":MAP[y][x];
-  function mkBase(){base=document.createElement("canvas");base.width=CW;base.height=CH;const g=base.getContext("2d");
-    for(let py=0;py<CH;py++)for(let px=0;px<CW;px++){const tx=px>>4,ty=py>>4,t=at(tx,ty),lx=px&15,ly=py&15;let c;
+  function mkBase(){base=document.createElement("canvas");base.width=MW;base.height=MH;const g=base.getContext("2d");
+    for(let py=0;py<MH;py++)for(let px=0;px<MW;px++){const tx=px>>4,ty=py>>4,t=at(tx,ty),lx=px&15,ly=py&15;let c;
       if(t==="#"){const up=at(tx,ty-1)==="#",dn=at(tx,ty+1)==="#",rt=at(tx+1,ty)==="#",lf=at(tx-1,ty)==="#",n=vn(px/5,py/5,2),h=hs(px,py,1);
         c=n>.62?"#5c667f":n<.3?"#3c4459":"#4a536a";if(h>.93)c="#2e3446";if(((px*3+py*5)%17===0)&&n>.4)c="#2b3142";
         if(vn(px/6,py/4,8)>.7||ly<2&&!up)c=h>.3?"#dfe8f5":"#b9c7de";
@@ -2520,7 +2520,7 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
   function st(){const n=ens.filter(e=>e.hp>0).length;$("ad-hp").style.width=Math.max(0,P.hp/P.max*100)+"%";$("ad-hpt").textContent=P.hp+"/"+P.max;$("ad-en").textContent="적 "+n}
   function note(t){msg=t;msgT=performance.now();$("ad-msg").textContent=t}
   function spawn(){const now=performance.now();ens=SPAWN.map(([x,y],i)=>({x,y,fx:x,fy:y,t0:0,hp:FOE.hp,next:now+1500+i*400,hit:now+FOE.hitGap,flash:-1e9,ph:i}))}
-  function reset(){P.x=P.fx=START.x;P.y=P.fy=START.y;P.d="d";P.mv=false;P.hp=P.max;P.hurt=-1e9;held=null;dlg=null;fx=[];parts=[];prints=[];spawn();drawDlg();note("");st()}
+  function reset(){camF=null;P.x=P.fx=START.x;P.y=P.fy=START.y;P.d="d";P.mv=false;P.hp=P.max;P.hurt=-1e9;held=null;dlg=null;fx=[];parts=[];prints=[];spawn();drawDlg();note("");st()}
   function tryMove(d){if(dlg||P.hp<=0)return;P.d=d;const [dx,dy]=DIR[d],nx=P.x+dx,ny=P.y+dy;if(!free(nx,ny))return;P.fx=P.x;P.fy=P.y;P.x=nx;P.y=ny;P.t0=performance.now();P.mv=true;P.step++}
   // 관리자: 대사는 사용자가 써요(지금은 빈칸)
   const GM_L=[["관리자","(대사 자리)"]];
@@ -2559,7 +2559,9 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
     if(dlg&&!dlg.done)drawDlg();
     if(msg&&now-msgT>2500){msg="";$("ad-msg").textContent=""}
     if(!cx){raf=requestAnimationFrame(frame);return}
-    const g=cx,sk=now-shake<160?(Math.random()-.5)*3:0,sk2=now-shake<160?(Math.random()-.5)*3:0;g.save();g.translate(Math.round(sk),Math.round(sk2));g.drawImage(base,0,0);
+    {const k=P.mv?Math.min(1,(now-P.t0)/MS):1,tx=Math.max(0,Math.min(MW-CW,(P.fx+(P.x-P.fx)*k)*TS+8-CW/2)),ty=Math.max(0,Math.min(MH-CH,(P.fy+(P.y-P.fy)*k)*TS+4-CH/2));
+      if(!camF)camF=[tx,ty];else{camF[0]+=(tx-camF[0])*.2;camF[1]+=(ty-camF[1])*.2}camX=Math.round(camF[0]);camY=Math.round(camF[1])}
+    const g=cx,sk=now-shake<160?(Math.random()-.5)*3:0,sk2=now-shake<160?(Math.random()-.5)*3:0;g.save();g.translate(Math.round(sk)-camX,Math.round(sk2)-camY);g.drawImage(base,camX,camY,CW,CH,camX,camY,CW,CH);
     // 발자국(눈에 남았다가 사라져요)
     prints=prints.filter(p=>now-p.t0<14000);prints.forEach(p=>{const a=1-(now-p.t0)/14000;g.globalAlpha=a*.7;const o=p.s%2?2:-2;if(p.d==="u"||p.d==="d"){R(g,p.x+o-1,p.y-1,2,2,"#8d9dbd")}else{R(g,p.x-1,p.y+o/2-1,2,2,"#8d9dbd")}g.globalAlpha=1});
     // 얼음 반짝임
@@ -2576,13 +2578,13 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
     L.forEach(o=>{if(o.sh){g.fillStyle="rgba(24,30,58,.38)";g.beginPath();g.ellipse(o.sh[0]+1,o.sh[1],o.sh[2],2.2,0,0,7);g.fill()}const X=Math.round(o.x),Y=Math.round(o.yy);
       if(o.mir){g.save();g.translate(X+o.img.width,Y);g.scale(-1,1);g.drawImage(o.img,0,0);g.restore()}else g.drawImage(o.img,X,Y)});
     // 빛 지도: 달빛(왼쪽 위가 밝음) + 석등·주인공·관리자 빛을 곱해요
-    const lgx=lx;const amb=lgx.createLinearGradient(0,0,CW,CH);amb.addColorStop(0,"#c2cdee");amb.addColorStop(.55,"#8794c2");amb.addColorStop(1,"#4a557f");lgx.globalCompositeOperation="source-over";lgx.fillStyle=amb;lgx.fillRect(0,0,CW,CH);lgx.globalCompositeOperation="lighter";
+    const lgx=lx;const amb=lgx.createLinearGradient(0,0,CW,CH);amb.addColorStop(0,"#c2cdee");amb.addColorStop(.55,"#8794c2");amb.addColorStop(1,"#4a557f");lgx.globalCompositeOperation="source-over";lgx.fillStyle=amb;lgx.fillRect(0,0,CW,CH);lgx.globalCompositeOperation="lighter";lgx.setTransform(1,0,0,1,-camX,-camY);
     for(let ty=0;ty<H;ty++)for(let tx=0;tx<W;tx++)if(MAP[ty][tx]==="L"){const fl=.5+Math.sin(now/90+tx)*.04+Math.random()*.04;glow(lgx,tx*TS+8,ty*TS+4,44,"255,150,70",fl*.9)}
     {const k=P.mv?Math.min(1,(now-P.t0)/MS):1;glow(lgx,(P.fx+(P.x-P.fx)*k)*TS+8,(P.fy+(P.y-P.fy)*k)*TS+6,28,"120,140,200",.22)}
     glow(lgx,GM.x*TS+8,GM.y*TS+2,22,"190,200,255",.3);
     ens.forEach(e=>{if(e.hp>0){const x=lp(e.fx,e.x,e.t0),y=lp(e.fy,e.y,e.t0);glow(lgx,x*TS+8,y*TS+6,16,"150,100,255",.3)}});
     fx.forEach(f=>{if(f.t==="ar"){const a=1-(now-f.t0)/300;if(a>0)f.c.forEach(([x,y])=>glow(lgx,x*TS+8,y*TS+8,20,"255,230,160",.4*a))}if(f.t==="ln"){const a=1-(now-f.t0)/300;if(a>0){const n=Math.max(1,Math.hypot(f.x1-f.x0,f.y1-f.y0)/8|0);for(let i=0;i<=n;i++)glow(lgx,f.x0+(f.x1-f.x0)*i/n,f.y0+(f.y1-f.y0)*i/n,22,"255,230,160",.45*a)}}});
-    g.globalCompositeOperation="multiply";g.drawImage(lm,0,0);g.globalCompositeOperation="lighter";
+    lgx.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="multiply";g.drawImage(lm,camX,camY);g.globalCompositeOperation="lighter";
     // 빛나는 것: 적 눈, 석등 불, 관리자 기운, 주문 빛줄기
     for(let ty=0;ty<H;ty++)for(let tx=0;tx<W;tx++)if(MAP[ty][tx]==="L"){glow(g,tx*TS+8,ty*TS+5,9,"255,140,50",.45+Math.random()*.1)}
     ens.forEach(e=>{if(e.hp<=0)return;const x=lp(e.fx,e.x,e.t0),y=lp(e.fy,e.y,e.t0),bob=Math.sin(now/220+e.ph)*1.5,X=Math.round(x*TS),Y=Math.round(y*TS-3+bob);glow(g,X+6,Y+8,4,"200,160,255",.6);glow(g,X+11,Y+8,4,"200,160,255",.6)});
@@ -2594,7 +2596,7 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
     parts=parts.filter(p=>now-p.t0<p.life);parts.forEach(p=>{const t=now-p.t0,a=1-t/p.life;p.x+=p.vx*16;p.y+=p.vy*16;p.vy+=p.g*16;g.globalAlpha=a;R(g,Math.round(p.x),Math.round(p.y),1,1,p.c);g.globalAlpha=1});
     g.globalCompositeOperation="source-over";
     // 눈보라: 먼 눈(작고 느림)·가까운 눈(크고 빠름)
-    const wind=Math.sin(now/3000)*.4+.5;flakes.forEach(f=>{f.y+=f.v;f.x+=wind*f.v*.9+Math.sin(now/700+f.p)*.15;if(f.y>CH+2){f.y=-3;f.x=Math.random()*CW-20}if(f.x>CW+3)f.x=-3;g.fillStyle=f.n?"rgba(255,255,255,.95)":"rgba(225,235,255,.6)";g.fillRect(Math.round(f.x),Math.round(f.y),f.n?2:1,f.n?2:1)});
+    const wind=Math.sin(now/3000)*.4+.5;flakes.forEach(f=>{f.y+=f.v;f.x+=wind*f.v*.9+Math.sin(now/700+f.p)*.15;if(f.y>CH+2){f.y=-3;f.x=Math.random()*CW-20}if(f.x>CW+3)f.x=-3;g.fillStyle=f.n?"rgba(255,255,255,.95)":"rgba(225,235,255,.6)";g.fillRect(Math.round(f.x)+camX,Math.round(f.y)+camY,f.n?2:1,f.n?2:1)});
     // 체력 줄·숫자
     ens.forEach(e=>{if(e.hp<=0||e.hp>=FOE.hp)return;const x=lp(e.fx,e.x,e.t0),y=lp(e.fy,e.y,e.t0),X=Math.round(x*TS+2),Y=Math.round(y*TS-7);R(g,X-1,Y-1,14,4,"#0b0e1a");R(g,X,Y,12,2,"#3a2030");R(g,X,Y,Math.round(12*e.hp/FOE.hp),2,"#ff5a6a")});
     fx.forEach(f=>{if(f.t!=="num")return;const t=(now-f.t0)/800;g.globalAlpha=Math.min(1,2-t*2);num(g,f.v,f.x,f.y-t*10,f.me?"#ff6a6a":"#ffffff");g.globalAlpha=1});
