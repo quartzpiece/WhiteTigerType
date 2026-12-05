@@ -2448,7 +2448,7 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
   const MAP=["####################","#PP....P.....PP...P#","#P...........o.....#","#..........P.......#","#...oo.............#","#P........====....P#","#.L...L...====.....#","#.........====.....#","#P.............o..P#","#....P.............#","#..........P.......#","#P...o.............#","#PP.....P.....P.PPP#","####################"];
   const SOLID="#PoL",START={x:3,y:7},GM={x:4,y:5},SPAWN=[[14,3],[16,7],[13,10]];
   // 임시: 적·스킬 내용은 아직 안 정함
-  const FOE={hp:6,atk:2,hitGap:1300,stepGap:700,see:6};
+  const FOE={hp:6,atk:2,hitGap:2200,stepGap:1300,see:6};
   const DW={"위":"u","아래":"d","왼쪽":"l","오른쪽":"r"},DIR={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
   const SK=[{ph:"공격",dirs:["위","아래","왼쪽","오른쪽"],rng:6,dmg:3}];
   let cv=null,cx=null,base=null,lm=null,lx=null,raf=0,acc="#FFD21F",held=null,dlg=null,fx=[],parts=[],prints=[],msg="",msgT=0,flakes=[],shake=0,hurtT=-1e9,SPR=null;
@@ -2566,7 +2566,7 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
     // 얼음 반짝임
     const sh=(now/40)%(CW+CH);for(let ty=0;ty<H;ty++)for(let tx=0;tx<W;tx++)if(MAP[ty][tx]==="="){for(let k=0;k<16;k++){const x=tx*TS+k,y=ty*TS+((sh-x)%64+64)%64;if(y>=ty*TS+2&&y<ty*TS+14)R(g,x,y,1,1,"rgba(255,255,255,.55)")}}
     // 세워진 것들: 아래쪽이 앞에 오게
-    const L=[],lp=(a,b,t0)=>a+(b-a)*Math.min(1,(now-t0)/MS),wph=(now/260|0)%2;
+    const L=[],lp=(a,b,t0)=>a+(b-a)*Math.min(1,(now-t0)/320),wph=(now/260|0)%2;
     for(let ty=0;ty<H;ty++)for(let tx=0;tx<W;tx++){const t=MAP[ty][tx];if(t==="P")L.push({y:ty,img:SPR.pine[(tx*7+ty*3)%3],x:tx*TS-1,yy:ty*TS-16});else if(t==="o")L.push({y:ty,img:SPR.rock,x:tx*TS,yy:ty*TS+1});else if(t==="L")L.push({y:ty,img:SPR.lan,x:tx*TS+2,yy:ty*TS-3})}
     ens.forEach(e=>{if(e.hp<=0)return;const x=lp(e.fx,e.x,e.t0),y=lp(e.fy,e.y,e.t0),ln=e.lunge&&now-e.lunge<140?1:0,bob=Math.sin(now/220+e.ph)*1.5;
       L.push({y,sh:[x*TS+8,y*TS+14,6],img:(now-e.flash<110?SPR.en[0].flash:SPR.en[((now/150|0)+e.ph)%4]),x:x*TS+(ln?Math.sign(P.x-e.x):0)*3,yy:y*TS-3+bob+(ln?Math.sign(P.y-e.y)*3:0),e})});
