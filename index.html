@@ -2219,7 +2219,7 @@ const AD=(()=>{const TS=16,W=20,H=14,CW=W*TS,CH=H*TS,MS=150;
   // 임시: 적·스킬 내용은 아직 안 정함
   const FOE={hp:6,atk:2,hitGap:1300,stepGap:700,see:6};
   const DW={"위":"u","아래":"d","왼쪽":"l","오른쪽":"r"},DIR={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
-  const SK=[{ph:"공격",dirs:["위","아래","왼쪽","오른쪽"],rng:4,dmg:3}];
+  const SK=[{ph:"공격",dirs:["위","아래","왼쪽","오른쪽"],rng:6,dmg:3}];
   let cv=null,cx=null,base=null,lm=null,lx=null,raf=0,acc="#FFD21F",held=null,dlg=null,fx=[],parts=[],prints=[],msg="",msgT=0,flakes=[],shake=0,hurtT=-1e9,SPR=null;
   const P={x:START.x,y:START.y,fx:START.x,fy:START.y,d:"d",t0:0,mv:false,hp:20,max:20,hurt:-1e9,step:0};let ens=[];
   const hs=(x,y,i)=>{let h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul((i|0)+1,1442695041))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296};
