@@ -1230,27 +1230,26 @@ const AC_SHIP=["00000100000","00001110000","00001110000","01111111110","11111111
 const AC_COL=["#C77DFF","#FF5FD2","#5CFFA0","#FFD84D","#7DF9FF"];
 function acSprite(rows,col,s){const k=rows[0]+rows.length+col+s;if(AC.spr[k])return AC.spr[k];const c=document.createElement("canvas");c.width=rows[0].length*s;c.height=rows.length*s;const g=c.getContext("2d");g.fillStyle=col;
   rows.forEach((r,y)=>[...r].forEach((b,x)=>{if(b==="1")g.fillRect(x*s,y*s,s,s)}));AC.spr[k]=c;return c}
-// 적 자리: 화면 아래쪽(우주선 위) 띠에 줄 맞춰 놓아요. 창에 덜 가려요
-function acGrid(){const W=AC.W,H=AC.H,s=W<600?3:4,cw=s*11+(W<600?18:26),cols=Math.max(5,Math.min(13,Math.floor((W-40)/cw))),rows=W<600?3:4,rh=s*8+(W<600?18:22),x0=(W-cols*cw)/2+cw/2,y0=Math.max(80,H-110-rows*rh),P=[];
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)P.push({x:x0+c*cw,y:y0+r*rh,col:AC_COL[(r+c)%AC_COL.length]});AC.s=s;return P}
-function acFill(n){AC.n=n;AC.k=0;const P=acGrid(),now=performance.now(),cap=n?Math.min(n,P.length):Math.min(P.length,Math.round(P.length*.6));
-  const order=[...P.keys()].sort(()=>Math.random()-.5).slice(0,cap);AC.sl=P.map(p=>({...p,id:null,in:0,fl:-1e9,hit:0}));
-  order.forEach((pi,i)=>{const e=AC.sl[pi];e.id=n?i:-1;e.in=now+i*35});AC.nx=cap}
+// 적: 창 전체(우주선 위)를 제각각 떠다녀요. 벽에 닿으면 튕기고 가끔 방향을 틀어요
+function acBox(){const m=AC.s*8;return{x0:m,x1:AC.W-m,y0:m,y1:Math.max(m+40,AC.H-100)}}
+function acSpawn(e,now,dl){const B=acBox(),a=Math.random()*Math.PI*2,v=26+Math.random()*30;e.x=B.x0+Math.random()*(B.x1-B.x0);e.y=B.y0+Math.random()*(B.y1-B.y0);e.vx=Math.cos(a)*v;e.vy=Math.sin(a)*v;e.col=AC_COL[Math.random()*AC_COL.length|0];e.in=now+dl;e.fl=-1e9;e.hit=0;e.tt=now+1500+Math.random()*3000}
+function acFill(n){AC.n=n;AC.k=0;AC.s=AC.W<600?3:4;const M=AC.W<600?8:14,now=performance.now(),cap=n?Math.min(n,M):Math.round(M*.6);
+  AC.sl=[];for(let i=0;i<cap;i++){const e={id:n?i:-1};acSpawn(e,now,i*60);AC.sl.push(e)}AC.nx=cap}
 function acSync(){if(acOn()){if(AC.el)return;const d=document.createElement("div");d.className="acfx";d.setAttribute("aria-hidden","true");const cv=document.createElement("canvas");d.appendChild(cv);AC.cv=cv;
     const b=document.querySelector(".bgart");if(b)b.after(d);else document.body.prepend(d);AC.el=d;acSize();acFill(0);AC.bl=[];AC.pt=[];AC.last=performance.now();if(!AC.raf)AC.raf=requestAnimationFrame(acTick)}
   else{cancelAnimationFrame(AC.raf);AC.raf=0;if(AC.el){AC.el.remove();AC.el=null;AC.cv=null}if(AC.clr){AC.clr.remove();AC.clr=null}}}
 function acSize(){const c=AC.cv;if(!c)return;AC.W=innerWidth;AC.H=innerHeight;AC.dpr=Math.min(2,devicePixelRatio||1);c.width=Math.round(AC.W*AC.dpr);c.height=Math.round(AC.H*AC.dpr);
   AC.st=[];const N=Math.min(220,Math.round(AC.W*AC.H/6000));for(let i=0;i<N;i++){const z=Math.random();AC.st.push({x:Math.random()*AC.W,y:Math.random()*AC.H,z,r:z<.7?1:z<.93?1.6:2.2,v:8+z*z*70,p:Math.random()*6})}
   if(AC.ship.x<0)AC.ship.x=AC.W/2}
-let acRz=0;addEventListener("resize",()=>{if(!AC.el)return;acSize();clearTimeout(acRz);acRz=setTimeout(()=>{const P=acGrid();AC.sl.forEach((e,i)=>{if(P[i]){e.x=P[i].x;e.y=P[i].y}})},120)});
+addEventListener("resize",()=>{if(!AC.el)return;acSize();const B=acBox();AC.sl.forEach(e=>{e.x=Math.min(B.x1,Math.max(B.x0,e.x));e.y=Math.min(B.y1,Math.max(B.y0,e.y))})});
 const acTarget=()=>AC.n?AC.sl.find(e=>e.id===AC.k):null;
-// 줄 수만큼 적이 생겨요(화면에 다 안 들어가면 처치할 때마다 위에서 새로 날아와요)
+// 줄 수만큼 적이 생겨요(화면에 다 안 들어가면 처치할 때마다 새로 나타나요)
 function acBegin(n){if(!AC.el)return;if(AC.clr){AC.clr.remove();AC.clr=null}clearTimeout(AC.idleT);acFill(Math.max(1,n|0));AC.bl=[]}
 function acKey(){if(!acOn()||!AC.el)return;const t=acTarget();if(!t)return;const now=performance.now();
   if(cbRed()){t.fl=now;t.hit++;return}AC.bl.push({x0:AC.ship.x,y0:AC.H-58,t,t0:now,d:170+Math.random()*40});if(AC.bl.length>40)AC.bl.shift();AC.fire=now}
 function acBoom(e,now){const s=AC.s;for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,v=40+Math.random()*190;AC.pt.push({x:e.x+(Math.random()-.5)*s*8,y:e.y+(Math.random()-.5)*s*6,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:i%3?e.col:"#FFFFFF",sz:s*(Math.random()<.5?1:2)*.9,t0:now,life:450+Math.random()*450})}}
 function acStep(last){if(!acOn()||!AC.el||!AC.n)return;const now=performance.now(),e=acTarget();
-  if(e){if(!cbRed())acBoom(e,now);e.id=null;if(AC.nx<AC.n){e.id=AC.nx++;e.in=now+260;e.hit=0}}
+  if(e){if(!cbRed())acBoom(e,now);e.id=null;if(AC.nx<AC.n){e.id=AC.nx++;acSpawn(e,now,260)}}
   AC.k++;if(last||AC.k>=AC.n){AC.n=0;acClear()}}
 function acClear(){if(AC.clr)AC.clr.remove();const d=document.createElement("div");d.className="ac-clear";d.setAttribute("role","status");d.textContent="GAME CLEAR";document.body.appendChild(d);AC.clr=d;
   setTimeout(()=>{if(AC.clr===d)d.classList.add("out")},3200);setTimeout(()=>{if(AC.clr===d){d.remove();AC.clr=null}},4000);
@@ -1259,17 +1258,20 @@ function acTick(now){AC.raf=requestAnimationFrame(acTick);if(!AC.el||document.hi
   g.setTransform(AC.dpr,0,0,AC.dpr,0,0);g.imageSmoothingEnabled=false;const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#03020B");bg.addColorStop(.6,"#080522");bg.addColorStop(1,"#120A2E");g.fillStyle=bg;g.fillRect(0,0,W,H);
   // 별: 세 겹이 아래로 흘러요
   for(const s of AC.st){if(!red){s.y+=s.v*dt;if(s.y>H){s.y-=H;s.x=Math.random()*W}}g.globalAlpha=.35+.65*s.z*(.75+.25*Math.sin(now/600+s.p));g.fillStyle=s.z>.93?"#BFEFFF":"#FFFFFF";g.fillRect(Math.round(s.x),Math.round(s.y),s.r,s.r)}g.globalAlpha=1;
-  // 적: 다 같이 좌우로 천천히 움직이며 두 동작으로 꿈틀
-  const s=AC.s||4,sw=red?0:Math.sin(now/1600)*Math.min(40,W*.03),fr=red?0:(now/520|0)%2,tg=acTarget();
-  for(const e of AC.sl){if(e.id==null)continue;let y=e.y,a=1;if(now<e.in){a=0;}else if(!red&&now<e.in+420){const k=(now-e.in)/420;y=e.y-(1-k)*(1-k)*H*.25;a=k}if(a<=0)continue;
-    const img=acSprite(fr?AC_B:AC_A,now-e.fl<90?"#FFFFFF":e.col,s),x=e.x+sw+(now-e.fl<120?(Math.random()-.5)*4:0);g.globalAlpha=a*(e.id<0?.55:1);
+  // 적: 제각각 떠다니며 두 동작으로 꿈틀
+  const s=AC.s||4,fr=red?0:(now/520|0)%2,tg=acTarget(),B=acBox();
+  for(const e of AC.sl){if(e.id==null)continue;let a=1;if(now<e.in)a=0;else if(!red&&now<e.in+500)a=(now-e.in)/500;
+    if(!red&&a>0){if(now>e.tt){const an=Math.atan2(e.vy,e.vx)+(Math.random()-.5)*1.6,v=26+Math.random()*30;e.vx=Math.cos(an)*v;e.vy=Math.sin(an)*v;e.tt=now+1500+Math.random()*3000}
+      e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.x<B.x0){e.x=B.x0;e.vx=Math.abs(e.vx)}if(e.x>B.x1){e.x=B.x1;e.vx=-Math.abs(e.vx)}if(e.y<B.y0){e.y=B.y0;e.vy=Math.abs(e.vy)}if(e.y>B.y1){e.y=B.y1;e.vy=-Math.abs(e.vy)}}
+    if(a<=0)continue;const y=e.y;
+    const img=acSprite(fr?AC_B:AC_A,now-e.fl<90?"#FFFFFF":e.col,s),x=e.x+(now-e.fl<120?(Math.random()-.5)*4:0);g.globalAlpha=a*(e.id<0?.55:1);
     if(e===tg){g.globalAlpha=a*(.18+.1*Math.sin(now/150));g.fillStyle=e.col;g.fillRect(x-img.width/2-6,y-img.height/2-6,img.width+12,img.height+12);g.globalAlpha=a}
     g.drawImage(img,Math.round(x-img.width/2),Math.round(y-img.height/2))}g.globalAlpha=1;
   // 내 우주선: 지금 적 아래로 따라가요
-  const want=tg?tg.x+sw:W/2;AC.ship.x+=(want-AC.ship.x)*Math.min(1,dt*(red?60:6));const sh=acSprite(AC_SHIP,AC.acc,s);
+  const want=tg?tg.x:W/2;AC.ship.x+=(want-AC.ship.x)*Math.min(1,dt*(red?60:6));const sh=acSprite(AC_SHIP,AC.acc,s);
   const kick=now-(AC.fire||0)<60?2:0;g.drawImage(sh,Math.round(AC.ship.x-sh.width/2),Math.round(H-48-sh.height/2+kick));
   // 총알: 우주선에서 적까지 날아가 맞으면 번쩍
-  AC.bl=AC.bl.filter(b=>{const k=(now-b.t0)/b.d;const tx=b.t.x+sw,ty=b.t.y;if(k>=1){if(b.t.id!=null){b.t.fl=now;b.t.hit++;for(let i=0;i<5;i++){const an=Math.random()*Math.PI*2,v=30+Math.random()*90;AC.pt.push({x:tx,y:ty+s*3,vx:Math.cos(an)*v,vy:Math.sin(an)*v,c:"#FFFFFF",sz:s*.6,t0:now,life:220+Math.random()*160})}}return false}
+  AC.bl=AC.bl.filter(b=>{const k=(now-b.t0)/b.d;const tx=b.t.x,ty=b.t.y;if(k>=1){if(b.t.id!=null){b.t.fl=now;b.t.hit++;for(let i=0;i<5;i++){const an=Math.random()*Math.PI*2,v=30+Math.random()*90;AC.pt.push({x:tx,y:ty+s*3,vx:Math.cos(an)*v,vy:Math.sin(an)*v,c:"#FFFFFF",sz:s*.6,t0:now,life:220+Math.random()*160})}}return false}
     const x=b.x0+(tx-b.x0)*k,y=b.y0+(ty-b.y0)*k;g.fillStyle="#FFFFFF";g.fillRect(Math.round(x-1),Math.round(y-5),2,10);g.globalAlpha=.5;g.fillStyle=AC.acc;g.fillRect(Math.round(x-2),Math.round(y-3),4,12);g.globalAlpha=1;return true});
   AC.pt=AC.pt.filter(p=>{const t=now-p.t0;if(t>p.life)return false;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;g.globalAlpha=1-t/p.life;g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.sz,p.sz);return true});g.globalAlpha=1}
 const arOn=()=>document.documentElement.dataset.skin==="aurora";const AR={el:null,cv:null,au:null,raf:0,st:[],last:0,n:0,k:0,lv:.6,lt:.6,sg:-1e9,pl:-1e9,t:0,rgW:0,rg:null};
