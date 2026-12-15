@@ -298,6 +298,8 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .tb-burger{display:none;flex:none;width:42px;height:42px;border:1px solid var(--line);background:none;cursor:pointer;padding:0;align-content:center;justify-items:center;gap:5px}
 .tb-burger span{display:block;width:20px;height:2px;background:var(--fg);transition:transform .2s,opacity .2s}
 .topbar.open .tb-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}.topbar.open .tb-burger span:nth-child(2){opacity:0}.topbar.open .tb-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* 넓은 화면: 메뉴 버튼과 포인트를 한 줄에 섞어 "… 프로필 · 포인트 · 설정" 순으로 */
+@media (min-width:1025px){#topbar .tb-in{column-gap:2px}#topbar .tb-menu{display:contents}#topbar .tb-menu>.btn:first-child{margin-left:auto}#topbar h1{margin-right:12px}#topbar .pts{order:1;padding:0 10px}#topbar #setbtn{order:2}#topbar .tb-burger{order:3}}
 @media (max-width:1100px) and (min-width:1025px){#topbar .tb-menu .btn{padding:8px 7px}.tb-in{gap:10px}}
 @media (max-width:1024px){
   .tb-burger{display:grid}.topbar .pts{margin-left:auto}.topbar h1{font-size:1.35rem}.topbar h1 .ver{display:none}.tb-in{gap:10px}
@@ -397,7 +399,16 @@ button.sk-o.e.can{cursor:pointer}button.sk-o.e.can:hover,button.sk-o.e.pick{bord
 .sk-o.t{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg))}.sk-o.t .sk-g{font-size:.7rem;opacity:.75}.sk-o.t .sk-n{font-family:var(--display);font-size:1.2rem;color:var(--accent)}
 .sk-o.t.g3{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}.sk-o.t.g1{box-shadow:0 0 0 3px var(--accent-soft),0 0 14px var(--accent)}
 .sk-o .sk-c{position:absolute;right:-7px;top:-5px;min-width:22px;padding:1px 5px;background:var(--accent);color:var(--bg);font-size:.72rem;font-weight:700;text-align:center;border-radius:11px!important}
-.sk-toks{display:flex;flex-wrap:wrap;gap:14px 16px;padding:4px 2px}
+.sk-toks{display:grid;gap:12px;padding:4px 2px} /* 2026-12-15: 급수별 줄, 끌어서 슬롯에 장착 */
+.sk-grp{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px}.sk-gl{font-weight:700;min-width:3em;color:var(--muted,var(--fg));opacity:.8}
+.sk-tok{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.sk-ghost{position:fixed;z-index:120;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);opacity:.92;margin:0}
+.sk-tok.drag{opacity:.35}
+.sk-o.e.drop{border-color:var(--accent);border-style:solid}.sk-o.e.drop .sk-g{opacity:1;color:var(--accent)}.sk-o.e.hot{background:color-mix(in srgb,var(--accent) 22%,var(--bg));transform:scale(1.08)}
+.sk-dlg{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+.sk-dlg .box{background:var(--bg);border:1px solid var(--accent);padding:22px 22px 18px;max-width:380px;width:100%;display:grid;gap:14px}
+.sk-dlg p{margin:0;line-height:1.6;white-space:pre-line;font-weight:700}.sk-dlg .tk{font-weight:400;opacity:.8}
+.sk-dlg label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}.sk-dlg .act{display:flex;gap:8px;justify-content:flex-end}
 .sk-pick{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px dashed var(--line);padding-top:10px}.sk-pick .hint{flex-basis:100%}
 button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:480px){.sk-o{--d:54px}.sk-cells{gap:8px}.sk-row{gap:10px}.sk-slot{padding:10px 12px}.sk-h{min-width:4.6em}}
@@ -627,15 +638,15 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.7.35</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.7.36</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
-      <button class="btn acct" id="vsbtn" type="button" hidden>대전</button>
-      <button class="btn acct" id="frbtn" type="button" hidden>친구</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
+      <button class="btn acct" id="recbtn" type="button">기록</button>
+      <button class="btn acct" id="frbtn" type="button" hidden>친구</button>
+      <button class="btn acct" id="vsbtn" type="button" hidden>대전</button>
       <button class="btn acct" id="shopbtn" type="button">상점</button>
       <button class="btn acct" id="invbtn" type="button">인벤토리</button>
-      <button class="btn acct" id="recbtn" type="button">기록</button>
       <button class="btn acct" id="acct" type="button" hidden>로그인</button>
       <button class="btn" id="edit" type="button" hidden>지문 바꾸기</button>
       <button class="btn acct" id="setbtn" type="button" aria-expanded="false">설정</button>
@@ -2026,21 +2037,39 @@ function drawSkInv(li){const u=$("inv-sk"),box=$("inv-sks");u.innerHTML="";box.i
   {const c=document.createElement("span");c.className="pr";c.textContent=t+"장";const l=li(SKTICKET.name,c,"열기",t>0?openSkill:null);l.querySelector("button").id="sk-open";l.classList.add("tkrow");const b10=document.createElement("button");b10.type="button";b10.className="btn acct";b10.id="sk-open10";b10.textContent="10장 사용";if(t>=10)b10.onclick=openSkill10;else b10.disabled=true;l.appendChild(b10);$("inv-list").appendChild(l)} /* 스킬 티켓은 아이템 페이지의 티켓 칸에 */
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const orb=(k,tag)=>{const o=el(tag||"div","sk-o t g"+k[0]);o.append(el("span","sk-g",k[0]+"급"),el("span","sk-n",k[2]+"번"));o.setAttribute("aria-label",skName(k));o.title=skName(k);if(tag==="button")o.type="button";return o};
-  Object.keys(T).sort((a,b)=>b[0]-a[0]||a[2]-b[2]).forEach(k=>{const o=orb(k);o.classList.add("sk-tok");o.dataset.k=k;o.append(el("span","sk-c",String(T[k])));o.setAttribute("aria-label",skName(k)+" "+T[k]+"개");u.appendChild(o)});
+  ["3","2","1"].forEach(g=>{const ks=Object.keys(T).filter(k=>k[0]===g).sort((a,b)=>a[2]-b[2]);if(!ks.length)return;const row=el("div","sk-grp");row.append(el("span","sk-gl",g+"급"));
+    ks.forEach(k=>{const o=orb(k);o.classList.add("sk-tok");o.dataset.k=k;o.append(el("span","sk-c",String(T[k])));o.setAttribute("aria-label",skName(k)+" "+T[k]+"개");o.title=skName(k)+" · 끌어서 같은 급 빈 칸에 놓으면 장착";o.addEventListener("pointerdown",e=>skDrag(e,o,k));row.appendChild(o)});u.appendChild(row)});
   if(skPick&&(skPick.s>=L.length||L[skPick.s]["g"+skPick.g]||!Object.keys(T).some(k=>k[0]===String(skPick.g))))skPick=null;
   L.forEach((S,i)=>{const d=el("div","sk-slot"+(i===A?" on":""));d.dataset.s=i;const row=el("div","sk-row"),h=el("div","sk-h");h.append(el("span",null,"스킬 슬롯 "+(i+1)));const ub=el("button","btn acct sk-use");ub.type="button";
     if(i===A){ub.textContent="사용 중";ub.disabled=true}else{ub.textContent="사용";ub.onclick=()=>skDo({act:"use",s:i},ub)}h.append(ub);row.append(h);
     const cs=el("div","sk-cells");[3,2,1].forEach(g=>{const v=S["g"+g];
       if(v){const o=orb(g+"-"+v);o.classList.add("sk-cell","full");o.dataset.g=g;cs.appendChild(o);return}
-      const can=Object.keys(T).some(k=>k[0]===String(g)),o=el(can?"button":"div","sk-o e sk-cell"+(can?" can":"")+(skPick&&skPick.s===i&&skPick.g===g?" pick":""));o.dataset.g=g;o.append(el("span","sk-g",g+"급"));o.setAttribute("aria-label","슬롯 "+(i+1)+" "+g+"급 빈 칸");
+      const can=Object.keys(T).some(k=>k[0]===String(g)),o=el(can?"button":"div","sk-o e sk-cell"+(can?" can":"")+(skPick&&skPick.s===i&&skPick.g===g?" pick":""));o.dataset.g=g;o.dataset.s=i;o.classList.add("sk-empty");o.append(el("span","sk-g",g+"급"));o.setAttribute("aria-label","슬롯 "+(i+1)+" "+g+"급 빈 칸");
       if(can){o.type="button";o.onclick=()=>{skPick=skPick&&skPick.s===i&&skPick.g===g?null:{s:i,g};drawInv()}}cs.appendChild(o)});
     row.append(cs);d.appendChild(row);
-    if(skPick&&skPick.s===i){const g=skPick.g,pk=el("div","sk-pick");pk.append(el("span","hint",g+"급 칸에 끼울 토큰 · 두 번 누르면 장착, 한 번 끼우면 못 빼요"));
+    if(skPick&&skPick.s===i){const g=skPick.g,pk=el("div","sk-pick");pk.append(el("span","hint",g+"급 칸에 끼울 토큰"));
       Object.keys(T).filter(k=>k[0]===String(g)).sort().forEach(k=>{const o=orb(k,"button");o.classList.add("sk-eq");o.append(el("span","sk-c",String(T[k])));
-        o.onclick=()=>{if(o.dataset.ok!=="1"){pk.querySelectorAll(".arm").forEach(x=>{x.classList.remove("arm");x.dataset.ok=""});o.dataset.ok="1";o.classList.add("arm");pk.firstChild.textContent=skName(k)+"을 장착할까요? 한 번 더 누르면 끼워져요(못 빼요)";return}skPick=null;skDo({act:"equip",s:i,tok:k},o)};pk.appendChild(o)});
+        o.onclick=()=>skEquip(i,k,o);pk.appendChild(o)});
       const cx=el("button","btn acct","취소");cx.type="button";cx.onclick=()=>{skPick=null;drawInv()};pk.appendChild(cx);d.appendChild(pk)}
     box.appendChild(d)})}
 let skPick=null; // 스킬 탭: 토큰을 끼우려고 고른 빈 칸 {s 슬롯, g 급}
+// 장착: 처음엔 확인 창, "다시 보지 않기"를 고르면 다음부터 바로 장착
+function skEquip(s,k,b){const go=()=>{skPick=null;skDo({act:"equip",s,tok:k},b)};if(store.get("tt-sk-noask",false)){go();return}
+  const prev=document.activeElement,w=document.createElement("div");w.className="sk-dlg";w.innerHTML='<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="skd-t"><p id="skd-t">한 번 슬롯에 장착한 토큰은 다시 해제할 수 없습니다.\n장착하시겠습니까?</p><span class="tk"></span><label><input type="checkbox" id="skd-no">다시 보지 않기</label><div class="act"><button class="btn acct" type="button" id="skd-x">취소</button><button class="btn" type="button" id="skd-ok">장착하기</button></div></div>';
+  w.querySelector(".tk").textContent=skName(k)+" → 스킬 슬롯 "+(s+1);
+  const end=ok=>{if(ok&&w.querySelector("#skd-no").checked)store.set("tt-sk-noask",true);w.remove();document.removeEventListener("keydown",kd,true);if(ok)go();else if(prev&&prev.focus)try{prev.focus()}catch(e){}};
+  const kd=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();end(false)}else if(e.key==="Tab"){const f=[...w.querySelectorAll("input,button")],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+  w.addEventListener("click",e=>{if(e.target===w)end(false)});w.querySelector("#skd-x").onclick=()=>end(false);w.querySelector("#skd-ok").onclick=()=>end(true);
+  document.addEventListener("keydown",kd,true);document.body.appendChild(w);w.querySelector("#skd-ok").focus()}
+// 끌기: 토큰을 누른 채 움직이면 따라오고, 같은 급 빈 칸 위에서 놓으면 장착
+function skDrag(e,o,k){if(e.button>0)return;const g=k[0],x0=e.clientX,y0=e.clientY;let gh=null,hot=null;
+  const tg=()=>[...document.querySelectorAll('#inv-sks .sk-empty[data-g="'+g+'"]')];
+  const at=(x,y)=>{const t=document.elementFromPoint(x,y),c=t&&t.closest&&t.closest('#inv-sks .sk-empty[data-g="'+g+'"]');return c||null};
+  const mv=ev=>{if(!gh){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<6)return;gh=o.cloneNode(true);gh.classList.add("sk-ghost");gh.classList.remove("sk-tok");gh.removeAttribute("id");const r=o.getBoundingClientRect();gh.style.width=r.width+"px";gh.style.height=r.height+"px";document.body.appendChild(gh);o.classList.add("drag");tg().forEach(c=>c.classList.add("drop"))}
+    ev.preventDefault();gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px";const c=at(ev.clientX,ev.clientY);if(c!==hot){if(hot)hot.classList.remove("hot");hot=c;if(hot)hot.classList.add("hot")}};
+  const up=ev=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+    if(!gh)return;gh.remove();o.classList.remove("drag");tg().forEach(c=>c.classList.remove("drop","hot"));const c=ev.type==="pointerup"?at(ev.clientX,ev.clientY):null;if(c)skEquip(+c.dataset.s,k,null)};
+  document.addEventListener("pointermove",mv,{passive:false});document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)}
 async function skDo(o,b){if(!srvHooks.skill)return;if(b)b.disabled=true;const j=await srvHooks.skill(o);if(!j||j.err)$("gc-res").textContent=(j&&j.err)||"서버 연결 실패";else $("gc-res").textContent="";drawInv()}
 async function openSkill10(){if(!srvHooks.skill){$("gc-res").textContent="로그인해야 쓸 수 있어요";return}const r=$("gc-res");r.textContent="";const b=$("sk-open10");if(b)b.disabled=true;
   const blk=tkBlock();let j;try{j=await srvHooks.skill({act:"open",n:10})}finally{blk.remove()}
@@ -2650,9 +2679,9 @@ function EN(){
   function nextDlg(){if(!dlg)return;if(!dlg.done){dlg.t0=-1e9;drawDlg();return}dlg.i++;if(dlg.i>=dlg.L.length){const cb=dlg.cb;dlg=null;drawDlg();const now=performance.now();ens.forEach(e=>{e.next=Math.max(e.next,now+600);e.hit=Math.max(e.hit,now+e.T.hitGap)});if(cb)cb();return}dlg.t0=performance.now();dlg.n=-1;drawDlg()}
   function talk(){const [dx,dy]=DIR[P.d],tx=P.x+dx,ty=P.y+dy;if(GM&&tx===GM.x&&ty===GM.y){say(GM_L);return true}
     if(cur==="ct"&&CT_GO[tx+","+ty]){travel(CT_GO[tx+","+ty]);return true}return false}
-  // 주문: 방향 → 스킬 문구 → 추가 속성(선택, 아직 없음). 띄어쓰기는 없어도 돼요
+  // 주문: 방향 → 스킬 문구 → 추가 속성(선택, 아직 없음). 띄어쓰기는 친 쪽·스킬 문구 쪽 모두 무시해요
   const norm=t=>String(t).normalize("NFC").replace(/\s+/g,"");
-  function parse(v){const s=norm(v);for(const w of Object.keys(DW).sort((a,b)=>b.length-a.length)){if(!s.startsWith(w))continue;const rest=s.slice(w.length);for(const k of SK){if(rest===k.ph)return k.dirs.includes(w)?{k,d:DW[w]}:{err:"그 방향은 못 써요"}}return {err:"없는 주문"}}return {err:"방향부터 쳐요"}}
+  function parse(v){const s=norm(v);for(const w of Object.keys(DW).sort((a,b)=>b.length-a.length)){if(!s.startsWith(w))continue;const rest=s.slice(w.length);for(const k of SK){if(rest===norm(k.ph))return k.dirs.includes(w)?{k,d:DW[w]}:{err:"그 방향은 못 써요"}}return {err:"없는 주문"}}return {err:"방향부터 쳐요"}}
   function burst(x,y,n,cols,sp,up){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(.3+Math.random())*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(up||0),t0:performance.now(),life:350+Math.random()*450,c:cols[i%cols.length],g:up?-.002:.004})}}
   function cast(){const inp=$("ad-in");if(dlg){nextDlg();inp.blur();inp.value="";focusIn();return}if(P.hp<=0||busy)return;const v=inp.value;
     if(pick){const id=RNAME[norm(v)];inp.blur();inp.value="";focusIn();if(id)travel(id);else if(norm(v))note("백호·청룡·현무·주작 중 하나를 쳐요");return}
