@@ -2546,9 +2546,10 @@ function RG(){
   RGN.bh.rows=MAP_BH;const RNAME={"백호":"bh","청룡":"cl","현무":"hm","주작":"jj"};let cur="bh",pick=false,busy=false;
   let SOLID="#PoLC";const START={x:86,y:22},GM0={x:86,y:21};let GM=GM0;
   // 임시: 적·스킬 내용은 아직 안 정함
-  const FOE={max:20,every:3000}; // 적은 한 번에 최대 20마리(2026-12-16 사용자 "적을 좀 많이", 전엔 5), 모자라면 3초마다 한 마리씩 아무 데나 생겨요(화면 밖)
+  const FOE={max:20,every:3000,weak:0.25}; // 적 관리 페이지(2026-12-16)의 게임 설정: 최대 마릿수, 모자라면 몇 ms마다 한 마리(화면 밖), 한 단계 약한 적이 나올 확률
   // 적 단계(2026-12-15 사용자): 구역 입구에서 길 따라 먼 정도로 3단계. 초입 = 약한 적, 깊을수록 강한 적. 행동은 아직 같고 체력·공격·빠르기만 달라요(임시 수치)
-  const TIER=[{hp:5,atk:1,hitGap:2400,stepGap:1500,see:5},{hp:9,atk:2,hitGap:2200,stepGap:1300,see:6},{hp:14,atk:3,hitGap:2000,stepGap:1100,see:7}];
+  // 구역별 적 수치(2026-12-16 사용자 "넣어줘": 적 관리 페이지 값). [1단계,2단계,3단계], 게임에 안 넣은 적은 null(그 자리엔 안 생김)
+  const FOES={"bh":[{"nm":"서리토끼","hp":5,"atk":1,"hitGap":2400,"stepGap":1500,"see":5},{"nm":"얼음갈기 늑대","hp":9,"atk":2,"hitGap":2200,"stepGap":1300,"see":6},{"nm":"서리발톱 삵","hp":14,"atk":3,"hitGap":2000,"stepGap":900,"see":7}],"cl":[{"nm":"이끼 개구리","hp":18,"atk":3,"hitGap":2400,"stepGap":1500,"see":7},{"nm":"잎목도리 도마뱀","hp":25,"atk":4,"hitGap":2200,"stepGap":1300,"see":7},{"nm":"청비늘 큰뱀","hp":31,"atk":6,"hitGap":2000,"stepGap":1100,"see":7}],"hm":[{"nm":"이끼 덩이","hp":45,"atk":3,"hitGap":2400,"stepGap":1500,"see":5},{"nm":"얼음 골렘","hp":61,"atk":4,"hitGap":2200,"stepGap":1300,"see":6},{"nm":"바위 거북","hp":82,"atk":6,"hitGap":2000,"stepGap":1100,"see":7}],"jj":[{"nm":"불꼬리 사막여우","hp":30,"atk":5,"hitGap":2000,"stepGap":1500,"see":9},{"nm":"용암 바위","hp":40,"atk":8,"hitGap":2200,"stepGap":1300,"see":10},{"nm":"불새","hp":52,"atk":10,"hitGap":1600,"stepGap":1100,"see":11}]};
   // 구역별 적 디자인(초안). 각 4동작. mk()가 테두리·달빛 가장자리를 넣어요
 function EN(){
   const P=(g,x,y,c)=>R(g,x,y,1,1,c);
@@ -2844,7 +2845,7 @@ function EN(){
   let spT=0;
   function spot(){const sp=R_().sp;for(let k=0;k<400;k++){const x=1+Math.random()*(W-2)|0,y=1+Math.random()*(H-2)|0;if(!sp.includes(at(x,y))||enAt(x,y)||(GM&&x===GM.x&&y===GM.y)||tierAt(x,y)<0)continue;if(Math.abs(x-P.x)<=10&&Math.abs(y-P.y)<=7)continue;return [x,y]}return null}
   // 생기는 자리의 깊이로 단계가 정해져요(가끔 한 단계 약한 적)
-  function spawnOne(now){const q=spot();if(!q)return;const [x,y]=q;let t=tierAt(x,y);if(t>0&&Math.random()<.25)t--;const T=TIER[t];ens=ens.filter(e=>e.hp>0);
+  function spawnOne(now){const q=spot();if(!q)return;const [x,y]=q;let t=tierAt(x,y);if(t>0&&Math.random()<FOE.weak)t--;const T=(FOES[cur]||[])[t];if(!T)return;ens=ens.filter(e=>e.hp>0);
     ens.push({x,y,fx:x,fy:y,t0:0,tier:t,T,sp:SPR.foe[cur][t],hp:T.hp,max:T.hp,face:-1,next:now+1500+Math.random()*800,hit:now+T.hitGap,flash:-1e9,ph:Math.random()*8|0,born:now});st()}
   function spawn(){const now=performance.now();ens=[];for(let i=0;i<FOE.max;i++)spawnOne(now);spT=now+FOE.every}
   function respawn(now){if(ens.filter(e=>e.hp>0).length>=FOE.max){spT=now+FOE.every;return}if(now>=spT){spawnOne(now);spT=now+FOE.every}}
