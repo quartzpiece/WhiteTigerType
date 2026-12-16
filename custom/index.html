@@ -460,6 +460,25 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 .rank-list li .nm.egg,.btn.acct.egg{color:var(--accent);font-weight:700}
 .btn.acct.egg{border-color:var(--accent)}
 .rank-list li .pt{font-family:var(--display);color:var(--accent)}
+/* 프로필 카드(2026-12-15, 아직 안 올림) */
+.pc-on :is(.rank-list li[data-uid] .nm,.fr-l .nm[data-uid]){cursor:pointer}
+.pc-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pc-card{position:relative;width:min(340px,100%);background:var(--bg);color:var(--fg);border:1px solid var(--accent);box-shadow:0 10px 40px rgba(0,0,0,.55);outline:none;animation:pcIn .18s ease-out}
+@keyframes pcIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.pc-card{animation:none}}
+.pc-x{position:absolute;right:6px;top:4px;z-index:1;background:none;border:0;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer;padding:4px 8px}
+.pc-top{padding:26px 20px 20px;border-bottom:1px solid var(--line);background:var(--accent-soft);text-align:center}
+.pc-nm{font-size:1.35rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-nm .ttl{font-size:.8rem;vertical-align:3px}
+.pc-g{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+.pc-g>div{padding:14px 8px 16px;text-align:center}.pc-g>div+div{border-left:1px solid var(--line)}
+.pc-g dt{color:var(--muted);font-size:.78rem;margin-bottom:6px}
+.pc-g dd{margin:0;font-family:var(--display);font-size:1.25rem;color:var(--accent)}
+:root:root .pc-top.rfx-egg{background:linear-gradient(90deg,rgba(255,90,90,.2),rgba(255,177,61,.2),rgba(255,229,61,.2),rgba(75,224,138,.2),rgba(79,195,247,.2),rgba(122,140,255,.2),rgba(199,125,255,.2))}
+:root:root .pc-top.rfx-nx-glow{background:color-mix(in srgb,var(--nc,var(--accent)) 18%,transparent);box-shadow:inset 0 0 18px color-mix(in srgb,var(--nc,var(--accent)) 45%,transparent)}
+:root:root .pc-top.rfx-nx-stars{background:radial-gradient(circle at 12% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 38% 75%,#C9D8FF 0 .8px,transparent 1.4px),radial-gradient(circle at 63% 25%,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 86% 65%,#fff 0 .8px,transparent 1.4px),linear-gradient(90deg,#0D1328,#16204A)}
+:root:root .pc-top.rfx-nx-gold{background:linear-gradient(100deg,rgba(176,128,42,.25),rgba(247,224,138,.3) 30%,rgba(201,149,47,.22) 55%,rgba(255,244,194,.3) 75%,rgba(176,128,42,.25)) 0 50%/200% 100%}
+:root:root .pc-top.rfx-nx-arcade{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),radial-gradient(circle at 16% 32%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 44% 72%,#FFD84D 0 1px,transparent 1.5px),radial-gradient(circle at 71% 26%,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 91% 64%,#FF5FD2 0 1px,transparent 1.5px),linear-gradient(90deg,#0B0620,#1A0B3A)}
 .rank-list li.me{border-color:var(--accent);background:var(--accent-soft)}
 :root:root .rank-list li.rfx-egg{border-color:#C77DFF;background:linear-gradient(90deg,rgba(255,90,90,.2),rgba(255,177,61,.2),rgba(255,229,61,.2),rgba(75,224,138,.2),rgba(79,195,247,.2),rgba(122,140,255,.2),rgba(199,125,255,.2))}
 :root:root .rank-list li.rfx-nx-glow{border-color:var(--nc,var(--accent));background:color-mix(in srgb,var(--nc,var(--accent)) 18%,transparent);box-shadow:inset 0 0 14px color-mix(in srgb,var(--nc,var(--accent)) 45%,transparent),0 0 10px color-mix(in srgb,var(--nc,var(--accent)) 35%,transparent)}
@@ -1885,6 +1904,8 @@ const NICKPASS={id:"nickpass",name:"닉네임 변경권",pr:1000};
 const eggNick=()=>store.get("tt-egg",false)===true&&store.get("tt-eggoff",false)!==true;
 const colOk=c=>typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c);
 // 3.6.1 닉네임 효과: 티켓으로 얻고(inv) 인벤토리에서 하나 달아요(서버 pts.nfx, 랭킹 rank.fx). 제작자는 셋 다 쓸 수 있어요
+const PCARD_ON="admin"; // 프로필 카드: "admin" = 제작자 계정만(2026-12-16 사용자 "일단 제작자 계정에는 올려 봐"), 전체 공개는 true
+const pcOn=()=>PCARD_ON===true||(PCARD_ON==="admin"&&typeof shopFree!=="undefined"&&!!shopFree);
 const NFX=[{id:"nx-glow",name:"닉네임 효과: 발광"},{id:"nx-stars",name:"닉네임 효과: 별자리"},{id:"nx-gold",name:"닉네임 효과: 금박"},{id:"nx-arcade",name:"닉네임 효과: 슈팅 아케이드"}],nfxOk=id=>NFX.some(x=>x.id===id);
 const paintNick=(e,c,fx)=>{if(!e)return;if(colOk(c))e.style.color=c;NFX.forEach(x=>e.classList.remove(x.id));const bt=e.tagName==="BUTTON",inner=bt&&e.querySelector(":scope > span.nx-gold");if(inner)e.textContent=e.textContent;
   if(!nfxOk(fx))return;if(bt&&fx==="nx-gold"){const t=e.textContent,sp=document.createElement("span");sp.className="nx-gold";sp.textContent=t;e.textContent="";e.appendChild(sp)}else e.classList.add(fx)}; // 금색은 버튼 안에서는 글자만 감싸서 반짝여요(버튼 바탕은 그대로)
@@ -3208,11 +3229,32 @@ async function initCloud(){if(!FB_CONFIG)return;
     try{const d=await FS.getDoc(FS.doc(fdb,"rank",id));if(d.exists()){const v=d.data()||{};if(v.nick)m[id]={n:String(v.nick),egg:v.egg===true,tt:typeof v.tt==="string"?v.tt:"",c:v.c,fx:v.fx}}}catch(e){}}));return m}
   // 3.6.6 랭킹의 내 줄: 단 닉네임 효과(없으면 무지개)에 맞춰 배경이 바뀌어요
   const meRow=li=>{li.className="me";const f=nfxOk(SRV.nfx)?SRV.nfx:eggNick()?"egg":"";if(f)li.classList.add("rfx-"+f);if(colOk(SRV.col))li.style.setProperty("--nc",SRV.col)};
-  const rowFx=(li,id,o)=>{if(id===uid){meRow(li);return}if(!o)return;const f=nfxOk(o.fx)?o.fx:o.egg===true?"egg":"";if(f)li.classList.add("rfx-"+f);if(colOk(o.c))li.style.setProperty("--nc",o.c)};
+  const rowFx=(li,id,o)=>{if(id)li.dataset.uid=id;if(id===uid){meRow(li);return}if(!o)return;const f=nfxOk(o.fx)?o.fx:o.egg===true?"egg":"";if(f)li.classList.add("rfx-"+f);if(colOk(o.c))li.style.setProperty("--nc",o.c)};
   const nmEl=(mk,o,v,id)=>{const e=mk("nm",o?o.n:String(v.nick||"이름 없음"));if(o&&o.egg)e.classList.add("egg");if(o)paintNick(e,id===uid&&SRV.col?SRV.col:o.c,id===uid?SRV.nfx:o.fx);addTtl(e,o&&o.tt);addFm(e,id);return e};
   // 친구 메모(3.5.2): 랭킹에서도 닉네임 오른쪽에 회색 작은 글자로
   const addFm=(el,id)=>{const m=id&&id!==uid&&fmGet()[id];if(!m)return;const s=document.createElement("span");s.className="fm";s.textContent=m;el.appendChild(s)};
   const addTtl=(el,id)=>{const n=titleName(id||"");if(!n)return;const b=document.createElement("span");b.className="ttl"+(ACH_FX[id]?" afx-"+ACH_FX[id]:"");b.textContent=n;el.prepend(b)};
+  // 프로필 카드(2026-12-15 사용자 요청, 아직 안 올림 → PCARD_ON=false면 아무것도 안 바뀌어요): 랭킹·친구 목록에서 닉네임을 누르면 팝업. 닉네임·누적 포인트·최고 타수·포인트 랭킹 순위(rank/{uid}에서 읽고, 순위는 나보다 많은 사람 수 + 1)
+  async function pcRankOf(pt){const q=FS.query(FS.collection(fdb,"rank"),FS.where("pt",">",pt));try{if(FS.getCountFromServer){const c=await FS.getCountFromServer(q);return c.data().count+1}}catch(e){}
+    const sn=await FS.getDocs(q);return sn.size+1}
+  function pcClose(){const o=document.querySelector(".pc-ov");if(!o)return;o.remove();if(pcClose.back&&pcClose.back.isConnected)try{pcClose.back.focus()}catch(e){}}
+  async function pcOpen(id,from){if(!pcOn()||!id)return;pcClose();pcClose.back=from||null;
+    const ov=document.createElement("div");ov.className="pc-ov";const cd=document.createElement("div");cd.className="pc-card";cd.setAttribute("role","dialog");cd.setAttribute("aria-modal","true");cd.setAttribute("aria-label","프로필 카드");cd.tabIndex=-1;
+    const x=document.createElement("button");x.type="button";x.className="pc-x";x.setAttribute("aria-label","닫기");x.textContent="×";x.onclick=pcClose;
+    const top=document.createElement("div");top.className="pc-top";const nm=document.createElement("div");nm.className="pc-nm";nm.textContent=" ";top.appendChild(nm);
+    const g=document.createElement("dl");g.className="pc-g";const cell=(k)=>{const w=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent="…";w.append(dt,dd);g.appendChild(w);return dd};
+    const cPt=cell("누적 포인트"),cB=cell("최고 타수"),cR=cell("랭킹");cd.append(x,top,g);ov.appendChild(cd);
+    ov.addEventListener("click",e=>{if(e.target===ov)pcClose()});document.body.appendChild(ov);cd.focus();
+    try{const d=await FS.getDoc(FS.doc(fdb,"rank",id));if(!ov.isConnected)return;const v=d.exists()?(d.data()||{}):{};
+      const me=id===uid,pt=Math.floor(Number(me&&SRV.tot!==null?SRV.tot:v.pt)||0),b=Math.floor(Number(v.b)||0);
+      nm.textContent=String(v.nick||"이름 없음");if(v.egg===true)nm.classList.add("egg");paintNick(nm,me?SRV.col:v.c,me?SRV.nfx:v.fx);addTtl(nm,typeof v.tt==="string"?v.tt:"");
+      const f=me?(nfxOk(SRV.nfx)?SRV.nfx:eggNick()?"egg":""):(nfxOk(v.fx)?v.fx:v.egg===true?"egg":"");if(f)top.classList.add("rfx-"+f);const c=me?SRV.col:v.c;if(colOk(c))top.style.setProperty("--nc",c);
+      cPt.textContent=pt.toLocaleString("ko-KR");cB.textContent=b?String(b):"—";cR.textContent=d.exists()?(await pcRankOf(Number(v.pt)||0))+"위":"—"}
+    catch(e){if(ov.isConnected){nm.textContent="불러오지 못했어요";[cPt,cB,cR].forEach(c=>{if(c.textContent==="…")c.textContent="—"})}}}
+  document.addEventListener("click",e=>{if(!pcOn())return;const n=e.target.closest&&e.target.closest(".rank-list li[data-uid] .nm, .fr-l .nm[data-uid]");if(!n)return;const id=n.dataset.uid||n.closest("li").dataset.uid;pcOpen(id,n)});
+  document.addEventListener("keydown",e=>{if(!pcOn())return;if(e.key==="Escape"&&document.querySelector(".pc-ov")){e.preventDefault();pcClose();return}
+    if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".rank-list li[data-uid] .nm, .fr-l .nm[data-uid]")){e.preventDefault();e.target.click()}});
+  if(PCARD_ON)new MutationObserver(()=>{const on=pcOn();document.documentElement.classList.toggle("pc-on",on);if(!on)return;document.querySelectorAll(".rank-list li[data-uid] .nm:not([tabindex]), .fr-l .nm[data-uid]:not([tabindex])").forEach(n=>{n.tabIndex=0;n.setAttribute("role","button");n.title="프로필 보기"})}).observe(document.body,{childList:true,subtree:true});
   const rankCard=$("rank"),rankBtn=$("rankbtn");rankBtn.hidden=false;
   let rTab="pt",rFo=false;try{rFo=localStorage.getItem("tt-rfo")==="1"}catch(e){}$("rank-fo").setAttribute("aria-pressed",String(rFo));
   const frIds=()=>uid?[uid].concat(FR.f.map(x=>x.id)):[],foOn=()=>rFo&&!!uid; // 친구만 보기(3.5.1): 나와 친구 기록만
@@ -3474,7 +3516,7 @@ async function initCloud(){if(!FB_CONFIG)return;
   const frV=id=>id===uid?{nick:nick,egg:eggNick(),tt:store.get("tt-title",""),pt:SRV.tot!==null?SRV.tot:Math.floor(getTot()),b:bstGet(),a:Object.keys(achGet())}:((FR.info[id]||{}).v||{});
   const frNick=(id,fb)=>{const v=frV(id);return v.nick?String(v.nick):(fb||"이름 없음")};
   // 닉네임 오른쪽에 내 메모(회색 작은 글자)
-  function frName(id,fb){const e=document.createElement("span");e.className="nm";const v=frV(id);e.textContent=frNick(id,fb);if(v.egg===true)e.classList.add("egg");paintNick(e,id===uid?SRV.col:v.c,id===uid?SRV.nfx:v.fx);addTtl(e,typeof v.tt==="string"?v.tt:"");
+  function frName(id,fb){const e=document.createElement("span");e.className="nm";if(id)e.dataset.uid=id;const v=frV(id);e.textContent=frNick(id,fb);if(v.egg===true)e.classList.add("egg");paintNick(e,id===uid?SRV.col:v.c,id===uid?SRV.nfx:v.fx);addTtl(e,typeof v.tt==="string"?v.tt:"");
     const m=id!==uid&&fmGet()[id];if(m){const s=document.createElement("span");s.className="fm";s.textContent=m;e.appendChild(s)}return e}
   const frSt=t=>{const e=document.createElement("span");e.className="st";e.textContent=t||"";return e};
   const frLi=(nm,st,bts)=>{const li=document.createElement("li"),bt=document.createElement("span");bt.className="bt";bts.forEach(b=>bt.appendChild(b));li.append(nm,st,bt);return li};
