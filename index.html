@@ -463,24 +463,20 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 /* 프로필 카드(2026-12-15, 아직 안 올림) */
 .pc-on :is(.rank-list li[data-uid] .nm,.fr-l .nm[data-uid]){cursor:pointer}
 .pc-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px}
-/* 2026-12-16 사용자 "수집 요소로 쓸 거라 카드 디자인이 보이게, 모서리는 실제 카드 규격" → "이전 것과 비슷하게, 명함 느낌으로": 명함 90×50mm 비율, 모서리 반지름 3mm(폭의 3.33%). 위 칸(.pc-art)이 카드 디자인 자리, 디자인은 data-design(지금은 basic 하나) */
-.pc-card{--cw:min(420px,calc(100vw - 48px));position:relative;width:var(--cw);aspect-ratio:90/50;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--fg);border:1px solid var(--accent);border-radius:calc(var(--cw)*.0333)!important;box-shadow:0 12px 40px rgba(0,0,0,.55);outline:none;animation:pcIn .18s ease-out}
+/* 2026-12-16 사용자 "수집 요소로 쓸 거라 카드 디자인이 보이게, 모서리는 실제 카드 규격" → "이전 것과 비슷하게, 명함 느낌으로" → "테마 상관없이 같은 디자인, 기본 선은 흰색"(색은 테마 변수 안 씀): 명함 90×50mm 비율, 모서리 반지름 3mm(폭의 3.33%). 위 칸(.pc-art)이 카드 디자인 자리, 디자인은 data-design(지금은 basic 하나) */
+.pc-card{--cw:min(420px,calc(100vw - 48px));--pc-l:#fff;--pc-m:rgba(255,255,255,.62);position:relative;width:var(--cw);aspect-ratio:90/50;display:flex;flex-direction:column;overflow:hidden;background:#121315;color:#fff;border:1px solid var(--pc-l);border-radius:calc(var(--cw)*.0333)!important;box-shadow:0 12px 40px rgba(0,0,0,.55);outline:none;animation:pcIn .18s ease-out}
 @keyframes pcIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){.pc-card{animation:none}}
-.pc-x{position:absolute;right:calc(var(--cw)*.02);top:calc(var(--cw)*.012);z-index:2;background:none;border:0;color:var(--muted);font-size:1.25rem;line-height:1;cursor:pointer;padding:4px 8px}
-.pc-art{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--cw)*.05) calc(var(--cw)*.06) calc(var(--cw)*.03);border-bottom:1px solid var(--line);background:var(--accent-soft)}
-.pc-hd{position:absolute;left:calc(var(--cw)*.045);top:calc(var(--cw)*.035);font-family:var(--display);font-size:calc(var(--cw)*.026);letter-spacing:.16em;color:var(--muted)}
+.pc-x{position:absolute;right:calc(var(--cw)*.02);top:calc(var(--cw)*.012);z-index:2;background:none;border:0;color:var(--pc-m);font-size:1.25rem;line-height:1;cursor:pointer;padding:4px 8px}.pc-x:hover{color:#fff}
+.pc-art{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--cw)*.05) calc(var(--cw)*.06) calc(var(--cw)*.03);border-bottom:1px solid var(--pc-l);background:#121315}
+.pc-hd{position:absolute;left:calc(var(--cw)*.045);top:calc(var(--cw)*.035);font-family:var(--display);font-size:calc(var(--cw)*.026);letter-spacing:.16em;color:var(--pc-m)}
 .pc-nm{max-width:100%;font-size:calc(var(--cw)*.06);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .pc-nm .ttl{font-size:calc(var(--cw)*.03);vertical-align:3px}
 .pc-g{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
-.pc-g>div{padding:calc(var(--cw)*.028) 4px calc(var(--cw)*.032);text-align:center}.pc-g>div+div{border-left:1px solid var(--line)}
-.pc-g dt{color:var(--muted);font-size:calc(var(--cw)*.03);margin-bottom:4px;white-space:nowrap}
-.pc-g dd{margin:0;font-family:var(--display);font-size:calc(var(--cw)*.05);color:var(--accent);white-space:nowrap}
-:root:root .pc-art.rfx-egg{background:linear-gradient(90deg,rgba(255,90,90,.2),rgba(255,177,61,.2),rgba(255,229,61,.2),rgba(75,224,138,.2),rgba(79,195,247,.2),rgba(122,140,255,.2),rgba(199,125,255,.2))}
-:root:root .pc-art.rfx-nx-glow{background:color-mix(in srgb,var(--nc,var(--accent)) 18%,transparent);box-shadow:inset 0 0 18px color-mix(in srgb,var(--nc,var(--accent)) 45%,transparent)}
-:root:root .pc-art.rfx-nx-stars{background:radial-gradient(circle at 12% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 38% 75%,#C9D8FF 0 .8px,transparent 1.4px),radial-gradient(circle at 63% 25%,#fff 0 1.1px,transparent 1.7px),radial-gradient(circle at 86% 65%,#fff 0 .8px,transparent 1.4px),linear-gradient(90deg,#0D1328,#16204A)}
-:root:root .pc-art.rfx-nx-gold{background:linear-gradient(100deg,rgba(176,128,42,.25),rgba(247,224,138,.3) 30%,rgba(201,149,47,.22) 55%,rgba(255,244,194,.3) 75%,rgba(176,128,42,.25)) 0 50%/200% 100%}
-:root:root .pc-art.rfx-nx-arcade{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),radial-gradient(circle at 16% 32%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 44% 72%,#FFD84D 0 1px,transparent 1.5px),radial-gradient(circle at 71% 26%,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 91% 64%,#FF5FD2 0 1px,transparent 1.5px),linear-gradient(90deg,#0B0620,#1A0B3A)}
+.pc-g>div{padding:calc(var(--cw)*.028) 4px calc(var(--cw)*.032);text-align:center}.pc-g>div+div{border-left:1px solid var(--pc-l)}
+.pc-g dt{color:var(--pc-m);font-size:calc(var(--cw)*.03);margin-bottom:4px;white-space:nowrap}
+.pc-g dd{margin:0;font-family:var(--display);font-size:calc(var(--cw)*.05);color:#fff;white-space:nowrap}
+:root:root .pc-card .ttl:not(.afx-stars):not(.afx-gold){border-color:#fff;color:#fff;-webkit-text-fill-color:#fff}
 .rank-list li.me{border-color:var(--accent);background:var(--accent-soft)}
 :root:root .rank-list li.rfx-egg{border-color:#C77DFF;background:linear-gradient(90deg,rgba(255,90,90,.2),rgba(255,177,61,.2),rgba(255,229,61,.2),rgba(75,224,138,.2),rgba(79,195,247,.2),rgba(122,140,255,.2),rgba(199,125,255,.2))}
 :root:root .rank-list li.rfx-nx-glow{border-color:var(--nc,var(--accent));background:color-mix(in srgb,var(--nc,var(--accent)) 18%,transparent);box-shadow:inset 0 0 14px color-mix(in srgb,var(--nc,var(--accent)) 45%,transparent),0 0 10px color-mix(in srgb,var(--nc,var(--accent)) 35%,transparent)}
@@ -687,7 +683,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.8.4</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.8.5</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -3261,7 +3257,7 @@ async function initCloud(){if(!FB_CONFIG)return;
     try{const d=await FS.getDoc(FS.doc(fdb,"rank",id));if(!ov.isConnected)return;const v=d.exists()?(d.data()||{}):{};
       const me=id===uid,pt=Math.floor(Number(me&&SRV.tot!==null?SRV.tot:v.pt)||0),b=Math.floor(Number(v.b)||0);
       nm.textContent=String(v.nick||"이름 없음");if(v.egg===true)nm.classList.add("egg");paintNick(nm,me?SRV.col:v.c,me?SRV.nfx:v.fx);addTtl(nm,typeof v.tt==="string"?v.tt:"");
-      const f=me?(nfxOk(SRV.nfx)?SRV.nfx:eggNick()?"egg":""):(nfxOk(v.fx)?v.fx:v.egg===true?"egg":"");if(f)top.classList.add("rfx-"+f);const c=me?SRV.col:v.c;if(colOk(c))top.style.setProperty("--nc",c);
+      
       cPt.textContent=pt.toLocaleString("ko-KR");cB.textContent=b?String(b):"—";{const rk=d.exists()?await pcRankOf(Number(v.pt)||0):0;cR.textContent=rk?rk+"위":"—"}}
     catch(e){if(ov.isConnected){nm.textContent="불러오지 못했어요";[cPt,cB,cR].forEach(c=>{if(c.textContent==="…")c.textContent="—"})}}}
   document.addEventListener("click",e=>{if(!pcOn())return;const n=e.target.closest&&e.target.closest(".rank-list li[data-uid] .nm, .fr-l .nm[data-uid]");if(!n)return;const id=n.dataset.uid||n.closest("li").dataset.uid;pcOpen(id,n)});
