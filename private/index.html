@@ -473,10 +473,11 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 .pc-nb{width:fit-content;min-width:58%;max-width:100%;display:flex;align-items:center;justify-content:center;padding:calc(var(--cw)*.012) calc(var(--cw)*.04);border:1px solid var(--pc-l);background:rgba(255,255,255,.03)} /* 닉네임 칸: 랭킹 줄처럼 닉네임 효과 배경(rfx-*)이 이 칸 안에만 */
 .pc-nm{max-width:100%;font-size:calc(var(--cw)*.048);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .pc-nm .ttl{font-size:calc(var(--cw)*.03);vertical-align:3px}
-.pc-g{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
-.pc-g>div{padding:calc(var(--cw)*.028) 4px calc(var(--cw)*.032);text-align:center}.pc-g>div+div{border-left:1px solid var(--pc-l)}
-.pc-g dt{color:var(--pc-m);font-size:calc(var(--cw)*.03);margin-bottom:4px;white-space:nowrap}
-.pc-g dd{margin:0;font-family:var(--display);font-size:calc(var(--cw)*.05);color:#fff;white-space:nowrap}
+.pc-g{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--cw)*.022) calc(var(--cw)*.04);margin:0;padding:calc(var(--cw)*.04) calc(var(--cw)*.06) calc(var(--cw)*.045)} /* 2026-12-16 사용자 "아래 요소를 칸 나누지 말고 사진 같은 느낌으로": 아이콘 + 글, 두 줄 두 칸, 나누는 선 없음 */
+.pc-g>div{display:flex;align-items:center;gap:calc(var(--cw)*.022);min-width:0;font-size:calc(var(--cw)*.036);white-space:nowrap}
+.pc-g svg{flex:none;width:calc(var(--cw)*.054);height:calc(var(--cw)*.054);color:rgba(255,255,255,.82)}
+.pc-g dt{color:var(--pc-m);margin:0}
+.pc-g dd{margin:0;font-family:var(--display);color:#fff;overflow:hidden;text-overflow:ellipsis}
 :root:root .pc-card .ttl:not(.afx-stars):not(.afx-gold){border-color:#fff;color:#fff;-webkit-text-fill-color:#fff}
 .rank-list li.me{border-color:var(--accent);background:var(--accent-soft)}
 :root:root :is(.rank-list li,.pc-nb).rfx-egg{border-color:#C77DFF;background:linear-gradient(90deg,rgba(255,90,90,.2),rgba(255,177,61,.2),rgba(255,229,61,.2),rgba(75,224,138,.2),rgba(79,195,247,.2),rgba(122,140,255,.2),rgba(199,125,255,.2))}
@@ -684,7 +685,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.8.7</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.8.8</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -3483,8 +3484,12 @@ async function initCloud(){if(!FB_CONFIG)return;
     const x=document.createElement("button");x.type="button";x.className="pc-x";x.setAttribute("aria-label","닫기");x.textContent="×";x.onclick=pcClose;
     const E=(t,c,tx)=>{const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e};cd.dataset.design="basic";
     const top=E("div","pc-art"),nb=E("div","pc-nb"),nm=E("div","pc-nm"," ");nb.appendChild(nm);top.append(E("span","pc-hd","BAEKHO TYPING"),nb);
-    const g=E("dl","pc-g"),cell=k=>{const w=E("div"),dd=E("dd",null,"…");w.append(E("dt",null,k),dd);g.appendChild(w);return dd};
-    const cPt=cell("누적 포인트"),cB=cell("최고 타수"),cR=cell("랭킹");cd.append(x,top,g);ov.appendChild(cd);
+    const IC={b:'<rect x="2" y="6" width="20" height="12" rx="2" fill="currentColor"/><path d="M5 9h2v2H5zM9 9h2v2H9zM13 9h2v2h-2zM17 9h2v2h-2zM7 14h10v1.6H7z" fill="#121315"/>',
+      fame:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/>',
+      pt:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M10 17V7.5h3a2.6 2.6 0 0 1 0 5.2h-3" fill="none" stroke="#121315" stroke-width="2"/>',
+      rk:'<path d="M7 3h10v5a5 5 0 0 1-10 0zM11 12.5h2V17h-2zM8 17h8v3.5H8z" fill="currentColor"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="currentColor" stroke-width="1.7"/>'};
+    const g=E("dl","pc-g"),cell=(k,ic,v)=>{const w=E("div"),dd=E("dd",null,v==null?"…":v);w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg>';w.append(E("dt",null,v===""?k:k+" :"));if(v!=="")w.appendChild(dd);g.appendChild(w);return dd};
+    const cB=cell("최고 타수","b"),cFame=cell("명성","fame",""),cPt=cell("누적 포인트","pt"),cR=cell("랭킹","rk");cd.append(x,top,g);ov.appendChild(cd);
     ov.addEventListener("click",e=>{if(e.target===ov)pcClose()});document.body.appendChild(ov);cd.focus();
     try{const d=await FS.getDoc(FS.doc(fdb,"rank",id));if(!ov.isConnected)return;const v=d.exists()?(d.data()||{}):{};
       const me=id===uid,pt=Math.floor(Number(me&&SRV.tot!==null?SRV.tot:v.pt)||0),b=Math.floor(Number(v.b)||0);
