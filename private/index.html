@@ -462,7 +462,11 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 .rank-list li .pt{font-family:var(--display);color:var(--accent)}
 /* 프로필 카드(2026-12-15, 아직 안 올림) */
 .pc-on :is(.rank-list li[data-uid] .nm,.fr-l .nm[data-uid]){cursor:pointer}
-.pc-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+.pc-ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:24px}
+.pc-act{--cw:min(420px,calc(100vw - 48px));width:var(--cw);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:#121315;border:1px solid #fff;border-radius:calc(var(--cw)*.0333)!important;color:#fff;font-size:.88rem} /* 3.8.9 평가서로 명성 올리기·내리기(카드 밖 아래) */
+.pc-rv{margin-right:auto;color:rgba(255,255,255,.75)}
+.pc-fb{flex:none;min-width:6.6em;background:#121315;color:#fff;border:1px solid #fff;border-radius:0;padding:5px 10px;font:inherit;cursor:pointer}.pc-fb:hover:not(:disabled){background:#fff;color:#121315}.pc-fb:disabled{opacity:.4;cursor:default}.pc-fb[data-ok="1"]{background:#fff;color:#121315}
+.pc-msg{flex-basis:100%;text-align:right;color:rgba(255,255,255,.75);font-size:.82rem}.pc-msg:empty{display:none}
 /* 2026-12-16 사용자 "수집 요소로 쓸 거라 카드 디자인이 보이게, 모서리는 실제 카드 규격" → "이전 것과 비슷하게, 명함 느낌으로" → "테마 상관없이 같은 디자인, 기본 선은 흰색"(색은 테마 변수 안 씀): 명함 90×50mm 비율, 모서리 반지름 3mm(폭의 3.33%). 위 칸(.pc-art)이 카드 디자인 자리, 디자인은 data-design(지금은 basic 하나) */
 .pc-card{--cw:min(420px,calc(100vw - 48px));--pc-l:#fff;--pc-m:rgba(255,255,255,.62);position:relative;width:var(--cw);aspect-ratio:90/50;display:flex;flex-direction:column;overflow:hidden;background:#121315;color:#fff;border:1px solid var(--pc-l);border-radius:calc(var(--cw)*.0333)!important;box-shadow:0 12px 40px rgba(0,0,0,.55);outline:none;animation:pcIn .18s ease-out}
 @keyframes pcIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
@@ -685,7 +689,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.8.8</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.8.9</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -2131,6 +2135,8 @@ function tkOdds(mk){const o=document.querySelector(".tk-pop"),same=o&&o._mk===mk
   setTimeout(()=>{const off=ev=>{if(!p.isConnected){document.removeEventListener("pointerdown",off);return}if(!p.contains(ev.target)&&!ev.target.closest(".i-mk")){close();document.removeEventListener("pointerdown",off)}};document.addEventListener("pointerdown",off)},0)}
 // 3.5.26 닉네임 변경권: 상점 1000포인트(여러 장 가능), 닉네임을 바꿀 때 1장씩 써요(서버 pts.nc)
 const NICKPASS={id:"nickpass",name:"닉네임 변경권",pr:1000};
+// 3.8.9 평가서: 상점 100포인트(여러 장), 남의 프로필 카드에서 1장 써서 그 사람 명성을 1 올리거나 내려요(서버 pts.rv, 명성은 fame/{uid}.fm)
+const REVIEW={id:"review",name:"평가서",pr:100};
 // 닉네임 색상(서버 pts.col → 랭킹 rank.c): 색이 있으면 닉네임 글자를 그 색으로
 // 무지개 닉네임(무지갯빛 이스터에그로 얻는 닉네임 강조)은 인벤토리에서 빼고 달 수 있어요(서버 pts.eo가 기준, tt-eggoff는 그 복사본)
 const eggNick=()=>store.get("tt-egg",false)===true&&store.get("tt-eggoff",false)!==true;
@@ -2375,13 +2381,18 @@ function drawShop(){const pt=Number(store.get("tt-pt",0))||0,skin=store.get("tt-
     else if(isEtc){b.textContent="설정에서 쓰기";b.onclick=()=>{$("shop").hidden=true;$("setbtn").click()}}
     else{b.textContent=on?"빼기":"달기";b.onclick=()=>{store.set("tt-title",on?"":it.id);drawShop();if(rankHook)rankHook()}}
     li.appendChild(b);el.appendChild(li)})};
-  mk(SHOP_THEMES,$("shop-themes"),true);mk(SHOP_FONTS,$("shop-fonts"),false,true);mk(SHOP_ETC,$("shop-etc"),false,false,true);mk(BOOKS.map(b=>({id:b.id,name:b.title+(b.author?" · "+b.author:""),pr:b.pr,book:1})),$("shop-books"),false,false,true);mk(SHOP_TITLES,$("shop-titles"),false);shopNick(pt);
+  mk(SHOP_THEMES,$("shop-themes"),true);mk(SHOP_FONTS,$("shop-fonts"),false,true);mk(SHOP_ETC,$("shop-etc"),false,false,true);mk(BOOKS.map(b=>({id:b.id,name:b.title+(b.author?" · "+b.author:""),pr:b.pr,book:1})),$("shop-books"),false,false,true);mk(SHOP_TITLES,$("shop-titles"),false);shopNick(pt);shopReview(pt);
   [["shop-th-l","shop-themes",SHOP_THEMES],["shop-ft-l","shop-fonts",SHOP_FONTS],["shop-etc-l","shop-etc",SHOP_ETC],["shop-bk-l","shop-books",BOOKS],["shop-tt-l","shop-titles",SHOP_TITLES]].forEach(([l,u,L])=>{$(l).hidden=$(u).hidden=!L.length});$("shop-empty").hidden=!!(SHOP_THEMES.length||SHOP_FONTS.length||SHOP_ETC.length||SHOP_TITLES.length);drawGacha();drawSkShop()}
 // 3.5.26 닉네임 변경권: 상점 "기타"에 한 칸(여러 장), 인벤토리에 장수, 로그인 칸에 남은 장수
 function shopNick(pt){const u=$("shop-etc"),li=document.createElement("li"),n=document.createElement("span");n.className="nm";n.textContent=NICKPASS.name;li.appendChild(n);
   const p=document.createElement("span");p.className="pr";p.textContent=NICKPASS.pr;li.appendChild(p);
   const b=document.createElement("button");b.type="button";b.className="btn acct";b.id="nc-buy";b.textContent="구매";b.disabled=!shopFree&&pt<NICKPASS.pr;
   b.onclick=()=>{if(!srvHooks.buy||!srvHooks.buy(NICKPASS))$("shop-msg").textContent="로그인해야 살 수 있어요"};li.appendChild(b);u.appendChild(li)}
+function shopReview(pt){
+  const u=$("shop-etc"),li=document.createElement("li"),n=document.createElement("span");n.className="nm";n.textContent=REVIEW.name;li.appendChild(n);
+  const p=document.createElement("span");p.className="pr";p.textContent=REVIEW.pr;li.appendChild(p);
+  const b=document.createElement("button");b.type="button";b.className="btn acct";b.id="rv-buy";b.textContent="구매";b.disabled=!shopFree&&pt<REVIEW.pr;
+  b.onclick=()=>{if(!srvHooks.buy||!srvHooks.buy(REVIEW))$("shop-msg").textContent="로그인해야 살 수 있어요"};li.appendChild(b);u.appendChild(li)}
 function ncDraw(){const e=$("lg-nc");if(!e)return;const n=srvHooks.nc?srvHooks.nc():0;e.textContent=shopFree?"":"변경권 "+n+"장";const b=$("lg-nickset");if(b)b.disabled=!shopFree&&n<1;if(!$("inv").hidden)drawInv()}
 // 3.5.26 티켓: 상점에서는 다른 물건처럼 사고, 산 티켓은 인벤토리에 보관해요(사용도 인벤토리에서)
 const tkOn=()=>TICKET.sale||shopFree;let tkQty=1;
@@ -2468,6 +2479,7 @@ function drawInv(){const tk=tkOn()?srvHooks.tk():0,u=$("inv-list");u.innerHTML="
   drawSkInv(li);
   /* 테마·글꼴·배경 사진은 설정에만 있어요(사용자 요청) */
   const et=$("inv-etc");et.innerHTML="";const nc=srvHooks.nc?srvHooks.nc():0;if(srvHooks.on&&srvHooks.on()&&!shopFree||nc>0){/* 로그인하면 0장이어도 보여요(제작자는 공짜라 있을 때만) */const c=document.createElement("span");c.className="pr";c.textContent=nc+"장";et.appendChild(li(NICKPASS.name,c,"쓰기",nc<1?null:()=>{$("inv").hidden=true;$("acct").click();setTimeout(()=>{try{$("lg-nick2").focus()}catch(e){}},50)}))}
+  {const rv=srvHooks.rv?srvHooks.rv():null;if(rv!==null){const c=document.createElement("span");c.className="pr";c.textContent=rv+"장";const l=li(REVIEW.name,c,"쓰기",rv<1?null:()=>{$("inv").hidden=true;$("rankbtn").click()});l.title="랭킹·친구 목록에서 닉네임을 눌러 프로필 카드에서 써요";et.appendChild(l)}}
   const cc=srvHooks.cc?srvHooks.cc():0;if(cc>0){const c=document.createElement("span");c.className="pr";c.textContent=cc+"장";et.appendChild(li("닉네임 색상 변경권",c,"사용",useColor))}
   const nx=$("inv-nx");nx.innerHTML=""; /* 3.6.4 닉네임 효과는 따로(무지개도 여기) */
   if(store.get("tt-egg",false)===true){const on=eggNick(),l=li("무지개",null,on?"빼기":"달기",async()=>{if(!srvHooks.eggoff)return;const j=await srvHooks.eggoff(on);if(!j||j.err){$("gc-res").textContent=(j&&j.err)||"서버 연결 실패";return}store.set("tt-eggoff",on);if(eggHook)eggHook();if(srvHooks.rank)srvHooks.rank();if(rankHook)rankHook();drawInv()},on);nx.appendChild(l)}
@@ -3377,7 +3389,7 @@ async function initCloud(){if(!FB_CONFIG)return;
     if(typeof j.egg==="boolean"){SRV.egg=j.egg;if(j.egg!==(store.get("tt-egg",false)===true)){store.set("tt-egg",j.egg);applyHolo();if(eggHook)eggHook()}}
     if(j.eg&&typeof j.eg==="object")[["snow",applySnow],["rain",applyRain],["piano",applyPiano]].forEach(([k,fn])=>{const v=j.eg[k]===true;if(v!==(store.get("tt-"+k,false)===true)){store.set("tt-"+k,v);if(v)store.set("tt-"+k+"fx",true);try{fn()}catch(e){}}}); /* 3.5.24 이스터에그는 서버 값만 */
     if(Number.isFinite(j.bst))SRV.bst=j.bst;
-    if(Number.isFinite(j.cc))SRV.cc=j.cc;if(Number.isFinite(j.lk))SRV.lk=j.lk;if(typeof j.nfx==="string"&&j.nfx!==SRV.nfx){SRV.nfx=nfxOk(j.nfx)?j.nfx:"";lastRank="";try{paintNick(acct,SRV.col,SRV.nfx)}catch(e){}}if(Number.isFinite(j.ul))SRV.ul=j.ul;if(typeof j.eo==="boolean"&&j.eo!==(store.get("tt-eggoff",false)===true)){store.set("tt-eggoff",j.eo);lastRank="";if(eggHook)eggHook()}if(colOk(j.col)&&j.col!==SRV.col){SRV.col=j.col;lastRank="";try{paintNick(acct,SRV.col,SRV.nfx)}catch(e){}}if(Number.isFinite(j.nc)){SRV.nc=j.nc;try{ncDraw()}catch(e){}}if(Number.isFinite(j.tk)){SRV.tk=j.tk;try{if(!$("inv").hidden)drawInv()}catch(e){}}
+    if(Number.isFinite(j.cc))SRV.cc=j.cc;if(Number.isFinite(j.lk))SRV.lk=j.lk;if(typeof j.nfx==="string"&&j.nfx!==SRV.nfx){SRV.nfx=nfxOk(j.nfx)?j.nfx:"";lastRank="";try{paintNick(acct,SRV.col,SRV.nfx)}catch(e){}}if(Number.isFinite(j.ul))SRV.ul=j.ul;if(typeof j.eo==="boolean"&&j.eo!==(store.get("tt-eggoff",false)===true)){store.set("tt-eggoff",j.eo);lastRank="";if(eggHook)eggHook()}if(colOk(j.col)&&j.col!==SRV.col){SRV.col=j.col;lastRank="";try{paintNick(acct,SRV.col,SRV.nfx)}catch(e){}}if(Number.isFinite(j.nc)){SRV.nc=j.nc;try{ncDraw()}catch(e){}}if(Number.isFinite(j.rv)){SRV.rv=j.rv;try{if(!$("inv").hidden)drawInv()}catch(e){}}if(Number.isFinite(j.tk)){SRV.tk=j.tk;try{if(!$("inv").hidden)drawInv()}catch(e){}}
     if(typeof j.nick==="string"){SRV.nick=j.nick;if(j.nick&&uid&&auth.currentUser&&j.nick!==nick){nick=j.nick;lastRank="";showNick(auth.currentUser.email.split("@")[0]);cloudHook()}} /* 서버 닉네임이 기준(관리자가 바꿨을 수도 있어요) */
     try{shopSkins();if(!$("shop").hidden)drawShop();applyBg()}catch(e){}pushRank()}
   async function srvInit(){const me=uid;if(!me)return;let j=null;
@@ -3405,7 +3417,7 @@ async function initCloud(){if(!FB_CONFIG)return;
   srvHooks.buy=(it,n)=>{if(!srvOn())return false;const m=$("shop-msg");if(buying){m.textContent="구매 중";return true}buying=true;m.textContent="구매 중";const tk0=SRV.tk||0,sk0=SRV.skt||0;
     api("/buy",n>1?{id:it.id,n}:{id:it.id}).then(j=>{buying=false;if(j&&!j.err){srvApply(j);const got=it.id===TICKET.id&&Number.isFinite(j.tk)?j.tk-tk0:0;m.textContent=it.id===SKTICKET.id&&Number.isFinite(j.skt)?it.name+" "+(j.skt-sk0)+"장 구매 완료"+(n>1&&j.skt-sk0<n?" (서버가 예전 버전이라 "+(j.skt-sk0)+"장만)":""):it.id===TICKET.id?it.name+" "+got+"장 구매 완료"+(n>1&&got<n?" (서버가 예전 버전이라 "+got+"장만)":""):it.name+" 구매 완료";drawList();applyBg();drawShop()}else m.textContent=(j&&j.err)||"서버 연결 실패"});return true};
   srvHooks.wx=(lat,lon)=>{if(!srvOn())return;api("/wx",{lat,lon}).then(j=>{if(j&&!j.err)srvApply(j)})};
-  srvHooks.gst=()=>srvOn()?{inv:Array.isArray(SRV.inv)?SRV.inv:[],cc:SRV.cc||0,nc:SRV.nc||0}:null; /* 3.7.17 확률표가 내 상태로 계산 */srvHooks.tk=()=>srvOn()?SRV.tk:0;srvHooks.nc=()=>srvOn()?SRV.nc:0;srvHooks.nfx=()=>srvOn()?SRV.nfx:"";srvHooks.setNfx=id=>api("/nfx",{id}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.lk=()=>srvOn()?SRV.lk:0;srvHooks.ul=()=>srvOn()?SRV.ul:0;srvHooks.cc=()=>srvOn()?SRV.cc:0;srvHooks.col=()=>srvOn()?SRV.col:"";srvHooks.ncolor=()=>api("/ncolor",{});srvHooks.apply=j=>{if(j&&!j.err)srvApply(j)}; /* 3.6.8: 색은 연출이 끝난 뒤 apply로 적용 */srvHooks.on=()=>srvOn();srvHooks.rank=()=>{lastRank="";pushRank().catch(()=>{})};srvHooks.eggoff=off=>api("/eggoff",{off}).then(j=>{if(j&&!j.err)srvApply(j);return j});
+  srvHooks.gst=()=>srvOn()?{inv:Array.isArray(SRV.inv)?SRV.inv:[],cc:SRV.cc||0,nc:SRV.nc||0}:null; /* 3.7.17 확률표가 내 상태로 계산 */srvHooks.tk=()=>srvOn()?SRV.tk:0;srvHooks.rv=()=>srvOn()?(Number(SRV.rv)||0):null;srvHooks.fame=(to,act)=>api("/fame",{act,to}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.nc=()=>srvOn()?SRV.nc:0;srvHooks.nfx=()=>srvOn()?SRV.nfx:"";srvHooks.setNfx=id=>api("/nfx",{id}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.lk=()=>srvOn()?SRV.lk:0;srvHooks.ul=()=>srvOn()?SRV.ul:0;srvHooks.cc=()=>srvOn()?SRV.cc:0;srvHooks.col=()=>srvOn()?SRV.col:"";srvHooks.ncolor=()=>api("/ncolor",{});srvHooks.apply=j=>{if(j&&!j.err)srvApply(j)}; /* 3.6.8: 색은 연출이 끝난 뒤 apply로 적용 */srvHooks.on=()=>srvOn();srvHooks.rank=()=>{lastRank="";pushRank().catch(()=>{})};srvHooks.eggoff=off=>api("/eggoff",{off}).then(j=>{if(j&&!j.err)srvApply(j);return j});
   srvHooks.skt=()=>srvOn()?SRV.skt:0;srvHooks.skk=()=>srvOn()?SRV.skk:{};srvHooks.sks=()=>srvOn()?SRV.sks:[];srvHooks.ska=()=>srvOn()?SRV.ska:0;srvHooks.skill=o=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/skill",o).then(j=>{if(j&&!j.err)srvApply(j);return j})};
   srvHooks.gacha=n=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/gacha",n>1?{n}:{}).then(j=>{if(j&&!j.err)srvApply(j);return j})};
   srvHooks.fb=()=>{if(!srvOn())return;api("/fb",{}).then(j=>{if(j&&!j.err)srvApply(j)})};
@@ -3489,7 +3501,17 @@ async function initCloud(){if(!FB_CONFIG)return;
       pt:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M10 17V7.5h3a2.6 2.6 0 0 1 0 5.2h-3" fill="none" stroke="#121315" stroke-width="2"/>',
       rk:'<path d="M7 3h10v5a5 5 0 0 1-10 0zM11 12.5h2V17h-2zM8 17h8v3.5H8z" fill="currentColor"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="currentColor" stroke-width="1.7"/>'};
     const g=E("dl","pc-g"),cell=(k,ic,v)=>{const w=E("div"),dd=E("dd",null,v==null?"…":v);w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg>';w.append(E("dt",null,v===""?k:k+" :"));if(v!=="")w.appendChild(dd);g.appendChild(w);return dd};
-    const cB=cell("최고 타수","b"),cFame=cell("명성","fame",""),cPt=cell("누적 포인트","pt"),cR=cell("랭킹","rk");cd.append(x,top,g);ov.appendChild(cd);
+    const cB=cell("최고 타수","b"),cFame=cell("명성","fame"),cPt=cell("누적 포인트","pt"),cR=cell("랭킹","rk");cd.append(x,top,g);ov.appendChild(cd);
+    const fmShow=v=>{cFame.textContent=Number.isFinite(v)?v.toLocaleString("ko-KR"):"—"};
+    FS.getDoc(FS.doc(fdb,"fame",id)).then(f=>{if(ov.isConnected)fmShow(f.exists()?Math.trunc(Number((f.data()||{}).fm)||0):0)}).catch(()=>{if(ov.isConnected)fmShow(NaN)});
+    if(id!==uid&&srvHooks.on&&srvHooks.on()&&srvHooks.rv&&srvHooks.rv()!==null){ /* 3.8.9 남의 카드: 평가서로 명성 올리기·내리기 */
+      const ar=E("div","pc-act"),cnt=E("span","pc-rv"),msg=E("span","pc-msg"),bt=(t,a)=>{const b=E("button","pc-fb",t);b.type="button";b.dataset.t=t;b.onclick=async()=>{
+          if(b.dataset.ok!=="1"){ar.querySelectorAll(".pc-fb").forEach(o=>{o.dataset.ok="";o.textContent=o.dataset.t});b.dataset.ok="1";b.textContent="다시 눌러 확인";b.title="평가서 1장을 써요";clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.ok="";b.textContent=t},3000);return}
+          clearTimeout(b._t);b.dataset.ok="";b.textContent=t;ar.querySelectorAll(".pc-fb").forEach(o=>o.disabled=true);msg.textContent="쓰는 중";
+          const j=await srvHooks.fame(id,a);if(!ov.isConnected)return;
+          if(j&&!j.err&&Number.isFinite(j.fm)){fmShow(j.fm);msg.textContent=a==="up"?"명성을 올렸어요":"명성을 내렸어요"}else msg.textContent=(j&&j.err)||"서버 연결 실패";draw()};return b},
+        up=bt("명성 올리기","up"),dn=bt("명성 내리기","down"),draw=()=>{const n=srvHooks.rv()||0;cnt.textContent=REVIEW.name+" "+n+"장";up.disabled=dn.disabled=n<1;if(n<1)up.title=dn.title="상점에서 살 수 있어요"};
+      ar.append(cnt,up,dn,msg);draw();ov.appendChild(ar)}
     ov.addEventListener("click",e=>{if(e.target===ov)pcClose()});document.body.appendChild(ov);cd.focus();
     try{const d=await FS.getDoc(FS.doc(fdb,"rank",id));if(!ov.isConnected)return;const v=d.exists()?(d.data()||{}):{};
       const me=id===uid,pt=Math.floor(Number(me&&SRV.tot!==null?SRV.tot:v.pt)||0),b=Math.floor(Number(v.b)||0);
