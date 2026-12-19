@@ -3026,7 +3026,10 @@ const FL=(()=>{const N=36,SEC=60,LV=[{s:200},{s:300},{s:400}];let lv=Math.min(2,
   return {G,open,start,stop,word}})();
 // 디펜스(2026-12-19 사용자 "중앙에 내가 있고 사방에서 적들이 와, 단어를 쳐서 적들을 공격해 나를 지키는 거야"). 제작자만. 이름·수치는 임시
 const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000;
-  const POOL=(typeof HIST_W!=="undefined"&&HIST_W.length>=80?HIST_W:["하늘","바다","구름","바람","나무","노을","햇살","이슬","별빛","달빛","안개","냇물","들꽃","숲길","바위","모래","사과","포도","수박","딸기","앵두","자두","참외","감귤","연필","공책","책상","의자","창문","시계","거울","우산","기차","버스","택시","배낭","지도","편지","엽서","선물","가족","친구","이웃","마을","학교","교실","운동","노래"]).filter(w=>w.length>=2&&w.length<=5);
+  // 단어(2026-12-19 사용자 "기본 지문의 모든 단어, 필사 지문의 모든 단어 중 랜덤"): 띄어쓰기로 나눈 어절에서 안 쳐도 되는 글자(문장부호·숫자·한자 등 SKIP)를 빼고 2~6자만, 겹치는 건 하나로
+  const POOL=(()=>{const set=new Set(),add=t=>{for(const r of String(t||"").split(/\s+/)){const w=[...r].filter(ch=>!SKIP.test(ch)).join("");if(w.length>=2&&w.length<=6&&/^[가-힣A-Za-z]+$/.test(w))set.add(w)}};
+    try{PRESETS.forEach(p=>add(p.text))}catch(e){}try{BOOKS.forEach(b=>(b.paras||[]).forEach(add))}catch(e){}
+    const a=[...set];return a.length>=40?a:["하늘","바다","구름","바람","나무","노을","햇살","이슬","별빛","달빛","안개","냇물","들꽃","숲길","바위","모래"]})();
   const G={on:false,es:[],bs:[],ps:[],hp:HP,k:0,el:0,keys:0,next:0,res:"",over:null,hurt:-1e9,raf:0,last:0,typed:""};
   const cv=$("df-cv"),cx=cv.getContext("2d");let col={},font="sans-serif",hud="";
   function colors(){const cs=getComputedStyle(document.documentElement),g=(k,d)=>cs.getPropertyValue(k).trim()||d;col={bg:g("--bg","#0A0A08"),fg:g("--fg","#F5F5F0"),ac:g("--accent","#FFD21F"),mu:g("--muted","#9A9A92"),ln:g("--line","#3A3A34"),ty:g("--typo","#F0362B")};font=getComputedStyle(document.body).fontFamily||"sans-serif"}
