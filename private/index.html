@@ -697,7 +697,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.8.13</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.8.14</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -867,7 +867,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
     <ul class="shop-list" id="shop-titles"></ul>
     <span class="set-l" id="shop-tk-l" hidden>티켓<span class="hint" id="gc-test"> · 시험 중 (제작자만 보여요)</span></span>
     <ul class="shop-list" id="shop-tk" hidden></ul>
-    <span class="set-l" id="shop-sk-l" hidden>스킬<span class="hint"> · 시험 중 (제작자만 보여요)</span></span>
+    <span class="set-l" id="shop-sk-l" hidden>스킬</span>
     <ul class="shop-list" id="shop-sk" hidden></ul>
     <p class="shop-empty" id="shop-empty">준비 중</p>
     <p class="hint" id="shop-msg" aria-live="polite"></p>
@@ -2123,7 +2123,7 @@ const SHOP_TITLES=[];
 // GACHA 항목: {id:"g-…",name:"보이는 이름",w:뽑힐 무게,item:"상점 물건 id"} 또는 {id,name,w,pt:쓸 수 있는 포인트}. 이미 가진 물건은 빼고 뽑아요
 const TICKET={id:"ticket",name:"티켓",pr:100,sale:true};
 // 스킬(제작자 시험 중, sale:false 동안 제작자만): 스킬 티켓을 열면 토큰 하나(3급 70%, 2급 27%, 1급 3%), 토큰은 스킬 슬롯의 같은 급 칸에 끼워요(못 빼요). 슬롯은 처음 1칸, 더 살 수 있고 1개만 써요. 값은 임시
-const SKTICKET={id:"skticket",name:"스킬 티켓",pr:300,sale:false},SKSLOT={id:"skslot",name:"스킬 슬롯",pr:1000};
+const SKTICKET={id:"skticket",name:"스킬 티켓",pr:300,sale:true} /* 3.8.14(2026-12-21 사용자 "스킬토큰과 스킬 슬롯은 공개해줘"): 스킬 티켓·토큰·슬롯 모두 공개 */,SKSLOT={id:"skslot",name:"스킬 슬롯",pr:1000};
 const skOn=()=>SKTICKET.sale||shopFree,skName=k=>k[0]+"급 스킬 토큰("+k[2]+"번 스킬)"; // 3.6.0 공개(사용자 요청)
 // 사용자 지정(2026-11-18): 1000포인트 1%, 닉네임 변경권 5%, 특별 테마 1%, 특별 폰트 1%, 닉네임 색상 변경권 5%, 꽝 87%
 // hold = 아직 없는 상품(이름만 보이고 서버 pts.pz에 세어 둠, 나중에 만들면 줄 것), cc = 닉네임 색상 변경권(서버 pts.cc, 쓰는 기능은 아직)
