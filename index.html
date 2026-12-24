@@ -3091,7 +3091,13 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
   const lvAt=el=>1+Math.floor(el/LVMS);
   // 단계마다 더 자주, 더 빨리(임시): 생기는 간격 2.3초 → 최소 0.65초, 빠르기 초당 18 → 단계마다 +2.6. 3단계부터 체력 2, 7단계부터 3, 11단계부터 4인 적도 섞여요
   const pace=lv=>({gap:Math.max(650,2300-(lv-1)*190),sp:18+(lv-1)*2.6});
-  function ehp(s){const r=Math.random(),p4=s>=11?.1:0,p3=s>=7?Math.min(.25,.1+.02*(s-7)):0,p2=s>=3?Math.min(.45,.15+.04*(s-3)):0;return r<p4?4:r<p4+p3?3:r<p4+p3+p2?2:1}
+  // 체력 5~10은 14단계부터 3단계마다 하나씩 더 센 적이 섞여요(임시)
+  function ehp(s){let r=Math.random();for(let h=10;h>=2;h--){const at=h>4?14+3*(h-5):[3,7,11][h-2];if(s<at)continue;const q=h>4?Math.min(.08,.03+.01*(s-at)):h===4?.1:h===3?Math.min(.25,.1+.02*(s-7)):Math.min(.45,.15+.04*(s-3));if(r<q)return h;r-=q}return 1}
+  // 적 모양(2026-12-25 사용자): 최대 체력 1 원, 2 삼각형, 3 사각형, 4 오각형, 5 육각형, 6 칠각형(안 정해 줘서 내가 정함), 7 삼각별, 8 사각별, 9 오각별, 10 육각별
+  const STAR={3:.3,4:.45,5:.5,6:.58},esz=(e,U)=>(12+1.1*(e.max-1))*(e.max===2?1.35:e.max===3?1.15:e.max===7?1.35:e.max>7?1.2:1)*U;
+  function shape(x,y,R,hp){cx.beginPath();if(hp<=1){cx.arc(x,y,R,0,Math.PI*2);return}const st=hp>=7,n=st?hp-4:hp+1,m=st?n*2:n,a0=-Math.PI/2+(n===4&&!st?Math.PI/4:0);
+    for(let i=0;i<m;i++){const a=a0+i*Math.PI*2/m,q=st&&i%2?R*STAR[n]:R;cx[i?"lineTo":"moveTo"](x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath()}
+  const hpText=h=>String(Math.max(.1,Math.ceil(h*10-1e-6)/10)); // 남은 체력(소수 첫째 자리까지)
   const need=pl=>3+2*(pl-1);
   const keys=w=>[...w].reduce((a,ch)=>a+strokes(ch),0)+1;
   const alive=()=>G.es.filter(e=>!e.dead);
@@ -3170,16 +3176,17 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
       if(f.t==="guard"){cx.strokeStyle=col.fg;cx.lineWidth=3;cx.globalAlpha=1-k;cx.beginPath();cx.arc(C,C,RIN+9+k*40,0,Math.PI*2);cx.stroke()}
       if(f.t==="lv"){cx.globalAlpha=1-k;cx.fillStyle=col.ac;cx.textAlign="center";cx.textBaseline="middle";cx.font="700 "+Math.round(16*U)+"px "+font;cx.fillText(f.s,C,C-RIN-18-k*30)}}
     cx.globalAlpha=1;
-    // 적(체력 많은 적은 더 크게)
-    for(const e of G.es){const [x,y]=pos(e),m=e.dead?0:pre(e.w),near=e.r<RIN+70,an=e.a+Math.PI,w=Math.sin(now/160+e.ph)*1.2,z=1+.22*(e.max-1);
-      cx.save();cx.translate(x,y);cx.rotate(an);cx.scale(z,z);cx.fillStyle=e.dead?col.ac:m?col.ac:near?col.ty:col.fg;cx.beginPath();cx.moveTo(10,0);cx.lineTo(-7,-7-w);cx.lineTo(-3,0);cx.lineTo(-7,7+w);cx.closePath();cx.fill();cx.restore();if(e.amp){cx.strokeStyle=col.ty;cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,13*z,0,Math.PI*2);cx.stroke()}}
-    // 단어 표(적 위, 화면 밖으로 안 나가게). 체력 2 이상이면 표 아래에 남은 체력 칸
+    // 적: 최대 체력마다 다른 도형, 가운데에 남은 체력
+    cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";
+    for(const e of G.es){const [x,y]=pos(e),m=e.dead?0:pre(e.w),R=esz(e,U),f=e.dead||m?col.ac:e.r<RIN+70?col.ty:col.fg;
+      cx.fillStyle=f;shape(x,y,R,e.max);cx.fill();if(e.amp){cx.strokeStyle=col.ty;cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,R+4,0,Math.PI*2);cx.stroke()}
+      const t=hpText(e.hp);cx.font="700 "+Math.round((t.length>1&&e.max===1?11:12.5)*U)+"px "+font;cx.strokeStyle=f;cx.lineWidth=3*U;cx.strokeText(t,x,y+1);cx.fillStyle=col.bg;cx.fillText(t,x,y+1)}
+    // 단어 표(적 위, 화면 밖으로 안 나가게)
     cx.font="600 "+Math.round(15*U)+"px "+font;cx.textBaseline="middle";
     const lab=G.es.filter(e=>!e.dead).map(e=>({e,m:pre(e.w)})).sort((a,b)=>(a.m>0)-(b.m>0));
-    for(const {e,m} of lab){const [x,y]=pos(e),tw=cx.measureText(e.w).width,pw=tw+14*U,ph=22*U;let lx=Math.min(L-pw/2-4,Math.max(pw/2+4,x)),ly=y<40*U?y+22*U:y-22*U;ly=Math.min(L-ph/2-8,Math.max(ph/2+4,ly));
+    for(const {e,m} of lab){const [x,y]=pos(e),tw=cx.measureText(e.w).width,pw=tw+14*U,ph=22*U;let lx=Math.min(L-pw/2-4,Math.max(pw/2+4,x)),oy=esz(e,U)+(e.amp?5:1)+13*U,ly=y<oy+13*U?y+oy:y-oy;ly=Math.min(L-ph/2-8,Math.max(ph/2+4,ly));
       cx.globalAlpha=.86;cx.fillStyle=col.bg;cx.fillRect(lx-pw/2,ly-ph/2,pw,ph);cx.globalAlpha=1;cx.strokeStyle=m?col.ac:e.r<RIN+70?col.ty:col.ln;cx.lineWidth=1;cx.strokeRect(lx-pw/2+.5,ly-ph/2+.5,pw-1,ph-1);
-      let tx=lx-tw/2;cx.textAlign="left";if(m){const a=e.w.slice(0,m);cx.fillStyle=col.ac;cx.fillText(a,tx,ly+1);tx+=cx.measureText(a).width}cx.fillStyle=col.fg;cx.fillText(e.w.slice(m),tx,ly+1);
-      if(e.max>1){const q=5*U,g=3*U,W=e.max*q+(e.max-1)*g;for(let i=0;i<e.max;i++){cx.fillStyle=i<e.hp-e.inc?col.ty:col.ln;cx.fillRect(lx-W/2+i*(q+g),ly+ph/2+2,q,3*U)}}}
+      let tx=lx-tw/2;cx.textAlign="left";if(m){const a=e.w.slice(0,m);cx.fillStyle=col.ac;cx.fillText(a,tx,ly+1);tx+=cx.measureText(a).width}cx.fillStyle=col.fg;cx.fillText(e.w.slice(m),tx,ly+1);}
     // 조각
     for(const p of G.ps){cx.globalAlpha=Math.max(0,1-p.t/p.life);cx.fillStyle=p.c;cx.fillRect(p.x-1.5,p.y-1.5,3,3)}cx.globalAlpha=1;
     cx.setTransform(S,0,0,S,0,0);
