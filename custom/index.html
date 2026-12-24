@@ -3091,11 +3091,11 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
   const lvAt=el=>1+Math.floor(el/LVMS);
   // 단계마다 더 자주, 더 빨리(임시): 생기는 간격 2.3초 → 최소 0.65초, 빠르기 초당 18 → 단계마다 +2.6. 3단계부터 체력 2, 7단계부터 3, 11단계부터 4인 적도 섞여요
   const pace=lv=>({gap:Math.max(650,2300-(lv-1)*190),sp:18+(lv-1)*2.6});
-  // 체력 5~10은 14단계부터 3단계마다 하나씩 더 센 적이 섞여요(임시)
-  function ehp(s){let r=Math.random();for(let h=10;h>=2;h--){const at=h>4?14+3*(h-5):[3,7,11][h-2];if(s<at)continue;const q=h>4?Math.min(.08,.03+.01*(s-at)):h===4?.1:h===3?Math.min(.25,.1+.02*(s-7)):Math.min(.45,.15+.04*(s-3));if(r<q)return h;r-=q}return 1}
-  // 적 모양(2026-12-25 사용자): 최대 체력 1 원, 2 삼각형, 3 사각형, 4 오각형, 5 육각형, 6 칠각형(안 정해 줘서 내가 정함), 7 삼각별, 8 사각별, 9 오각별, 10 육각별
-  const STAR={3:.3,4:.45,5:.5,6:.58},esz=(e,U)=>(12+1.1*(e.max-1))*(e.max===2?1.35:e.max===3?1.15:e.max===7?1.35:e.max>7?1.2:1)*U;
-  function shape(x,y,R,hp){cx.beginPath();if(hp<=1){cx.arc(x,y,R,0,Math.PI*2);return}const st=hp>=7,n=st?hp-4:hp+1,m=st?n*2:n,a0=-Math.PI/2+(n===4&&!st?Math.PI/4:0);
+  // 체력 5~9는 14단계부터 3단계마다 하나씩 더 센 적이 섞여요(임시)
+  function ehp(s){let r=Math.random();for(let h=9;h>=2;h--){const at=h>4?14+3*(h-5):[3,7,11][h-2];if(s<at)continue;const q=h>4?Math.min(.08,.03+.01*(s-at)):h===4?.1:h===3?Math.min(.25,.1+.02*(s-7)):Math.min(.45,.15+.04*(s-3));if(r<q)return h;r-=q}return 1}
+  // 적 모양(2026-12-25 사용자): 최대 체력 1 원, 2 삼각형, 3 사각형, 4 오각형, 5 육각형, 6 삼각별, 7 사각별, 8 오각별, 9 육각별
+  const STAR={3:.3,4:.45,5:.5,6:.58},esz=(e,U)=>(12+1.1*(e.max-1))*(e.max===2?1.35:e.max===3?1.15:e.max===6?1.35:e.max>6?1.2:1)*U;
+  function shape(x,y,R,hp){cx.beginPath();if(hp<=1){cx.arc(x,y,R,0,Math.PI*2);return}const st=hp>=6,n=st?hp-3:hp+1,m=st?n*2:n,a0=-Math.PI/2+(n===4&&!st?Math.PI/4:0);
     for(let i=0;i<m;i++){const a=a0+i*Math.PI*2/m,q=st&&i%2?R*STAR[n]:R;cx[i?"lineTo":"moveTo"](x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath()}
   const hpText=h=>String(Math.max(.1,Math.ceil(h*10-1e-6)/10)); // 남은 체력(소수 첫째 자리까지)
   const need=pl=>3+2*(pl-1);
