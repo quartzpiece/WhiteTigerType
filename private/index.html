@@ -362,7 +362,7 @@ h1{font-family:var(--display);font-weight:400;font-size:2.1rem;margin:0;line-hei
 .tkfx-t::before{content:"";position:absolute;left:72%;top:8px;bottom:8px;border-left:2px dashed var(--accent)}
 .tkfx.go .tkfx-t{animation:tkGo .45s ease-in forwards}
 .tkfx.sk .tkfx-t{width:200px;padding-right:56px;white-space:nowrap}#shop-sk .nm{white-space:nowrap} /* 스킬 티켓: 글자가 점선 왼쪽에 들어가게 */
-.tkfx.ss .tkfx-t{width:246px;padding-right:58px;white-space:nowrap}.tkfx.ss .tkfx-t::before{left:78%}.tk10-t.ss:not(.open){font-size:.86rem} /* 3.10.9 시즌 한정 티켓: 이름이 길어서 넓게 */
+.tkfx.ss .tkfx-t{width:246px;padding-right:58px;white-space:nowrap}.tkfx.ss .tkfx-t::before{left:78%}.tk10-t.ss:not(.open){font-size:.86rem} /* 3.11.0 시즌 한정 티켓: 이름이 길어서 넓게 */
 .tk10-t.sk:not(.open){padding-right:30%}.tk10-t.sk:not(.open)::before{content:"";position:absolute;left:72%;top:6px;bottom:6px;border-left:2px dashed var(--accent)}
 .tkfx-r{width:44px;height:44px;border:3px solid var(--accent);opacity:0}
 .tkfx.go .tkfx-r{animation:tkRing .6s .3s ease-out forwards}
@@ -478,7 +478,7 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 .shop-list li.tok{font-weight:700}.shop-list li.tok.lk{color:#E8C15A;border-color:#E8C15A;background:rgba(232,193,90,.1);box-shadow:0 0 10px rgba(232,193,90,.3)}.shop-list li.tok.ul{color:#8E8E89;border-color:#6A6A66;background:rgba(142,142,137,.08)}.shop-list li.tok .pr{color:inherit}
 .shop-list .btn{padding:6px 12px;font-size:.85rem}
 .shop-list .tks{padding:6px 9px;min-width:0}.shop-list .tkn{width:52px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:5px 4px;text-align:center;border-radius:0;-moz-appearance:textfield}.shop-list .tkn::-webkit-inner-spin-button,.shop-list .tkn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-#shop-tk,#shop-sk{grid-template-columns:minmax(0,420px)}:is(.shop-list li.tkrow,#shop-tk li,#shop-sk li){flex-wrap:wrap;justify-content:flex-end}:is(.shop-list li.tkrow,#shop-tk li,#shop-sk li) .nm{flex:1 0 auto;white-space:nowrap}:is(#shop-tk,#shop-sk) .btn{white-space:nowrap}@media (max-width:520px){:is(#shop-tk,#shop-sk) li{column-gap:6px}:root .shop-list:is(#shop-tk,#inv-list) li[data-ss] .nm{flex-basis:100%}}@media (max-width:370px){.shop-list .tkn{width:36px}:root .shop-list:is(#shop-tk,#shop-sk,#inv-list,#inv-sk) li:is(.tkrow,#shop-tk>li,#shop-sk>li) .nm{flex-basis:100%}} /* 3.10.9 좁은 화면에서 티켓 이름과 장수·버튼이 안 겹치게 줄을 나눠요 */
+#shop-tk,#shop-sk{grid-template-columns:minmax(0,420px)}:is(.shop-list li.tkrow,#shop-tk li,#shop-sk li){flex-wrap:wrap;justify-content:flex-end}:is(.shop-list li.tkrow,#shop-tk li,#shop-sk li) .nm{flex:1 0 auto;white-space:nowrap}:is(#shop-tk,#shop-sk) .btn{white-space:nowrap}@media (max-width:520px){:is(#shop-tk,#shop-sk) li{column-gap:6px}:root .shop-list:is(#shop-tk,#inv-list) li[data-ss] .nm{flex-basis:100%}}@media (max-width:370px){.shop-list .tkn{width:36px}:root .shop-list:is(#shop-tk,#shop-sk,#inv-list,#inv-sk) li:is(.tkrow,#shop-tk>li,#shop-sk>li) .nm{flex-basis:100%}} /* 3.11.0 좁은 화면에서 티켓 이름과 장수·버튼이 안 겹치게 줄을 나눠요 */
 .shop-list li.on{border-color:var(--accent);background:var(--accent-soft)}
 .ttl{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--accent);color:var(--accent);font-size:.75rem;font-weight:700;vertical-align:1px}
 :root:root .ttl:not(.afx-stars):not(.afx-gold){border-color:var(--fg);color:var(--fg);-webkit-text-fill-color:var(--fg);background:none;text-shadow:none;animation:none} /* 3.6.12: 다른 칭호는 포인트색 말고 기본 닉네임 색(--fg) */
@@ -769,7 +769,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.10.9</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.11.0</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -2330,7 +2330,7 @@ const GACHA=[{id:"pt1000",name:"1000포인트",w:1,pt:1000},{id:"nick1",name:"�
   {id:"nx-arcade",name:"닉네임 효과: 슈팅 아케이드",w:0.125,sp:"nx-arcade",grp:"nick-fx"},{id:"intro1",name:"자기소개서",w:4,im:1},{id:"review1",name:"평가서",w:3,rv:1},{id:"ul1",name:"불운의 징표",w:0.5,ul:1},
   {id:"lk1",name:"행운의 징표",w:0.5,lk:1},
   ...Array.from({length:70},(x,i)=>({id:"rp"+(i+1),name:(i+1)+"포인트",w:1,pt:i+1,rp:1}))]; // 2026-12-25 티켓 확률표 관리 페이지에서 옮김(srv.json gacha와 같아야 해요)
-// 시즌(3.10.9, 2026-12-25 사용자): 시즌마다 한정 티켓이 하나씩 있어요. 기간(한국 날짜) 안에만 살 수 있고, 산 티켓은 시즌이 끝나도 쓸 수 있어요(서버 pts.stk {"s01": 장수})
+// 시즌(3.11.0, 2026-12-25 사용자): 시즌마다 한정 티켓이 하나씩 있어요. 기간(한국 날짜) 안에만 살 수 있고, 산 티켓은 시즌이 끝나도 쓸 수 있어요(서버 pts.stk {"s01": 장수})
 // 시즌 01 = 26년 12월 ~ 27년 2월. 상품은 기존 티켓에서 1000포인트·징표·특별 상품을 빼고 시즌 한정 네 가지를 1%씩(srv.json seasons와 같아야 해요). 새 시즌은 여기 하나 더 넣으면 돼요
 const SEASONS=[{id:"s01",no:"시즌 01",name:"시즌 01 한정 티켓",pr:100,from:"2026-12-01",to:"2027-02-28",gacha:[
   {id:"s01-theme",name:"시즌 한정 테마: 크리스마스",w:1,sp:"xmas",grp:"ss-theme"},{id:"s01-font",name:"시즌 한정 글꼴: 크리스마스",w:1,sp:"f-xmas",grp:"ss-font"},{id:"s01-nfx",name:"시즌 한정 닉네임 효과: 크리스마스",w:1,sp:"nx-xmas",grp:"ss-nfx"},{id:"s01-card",name:"시즌 한정 프로필 카드: 크리스마스",w:1,sp:"pc-xmas",grp:"ss-card"},
@@ -2638,7 +2638,7 @@ function drawGacha(){const on=tkOn();$("shop-tk-l").hidden=$("shop-tk").hidden=!
   q.oninput=upd;q.onchange=()=>{upd();q.value=String(tkQty[T.id]||1)};upd();
   b.onclick=()=>{upd();if(!srvHooks.buy||!srvHooks.buy(T,tkQty[T.id]))$("shop-msg").textContent="로그인해야 살 수 있어요"};
   li.append(st(-1,"−"),q,st(1,"+"),pr,b);u.appendChild(li)};
-  row(TICKET,null,"gc-buy");const ss=ssNow();if(ss)srvHooks.ssOk(ok=>{if(ok&&!$("gcs-buy"))row(ss,ss,"gcs-buy")}); /* 3.10.9 지금 시즌의 한정 티켓(서버가 시즌을 알 때만) */
+  row(TICKET,null,"gc-buy");const ss=ssNow();if(ss)srvHooks.ssOk(ok=>{if(ok&&!$("gcs-buy"))row(ss,ss,"gcs-buy")}); /* 3.11.0 지금 시즌의 한정 티켓(서버가 시즌을 알 때만) */
   if(!$("inv").hidden)drawInv()}
 // 스킬(제작자 시험 중): 상점에 스킬 티켓·스킬 슬롯, 인벤토리에 티켓 열기·토큰·슬롯(같은 급 칸에 장착, 못 빼요, 1개만 사용)
 function drawSkShop(){const on=skOn(),u=$("shop-sk");$("shop-sk-l").hidden=u.hidden=!on;u.innerHTML="";if(!on)return;const pt=Number(store.get("tt-pt",0))||0;
@@ -2706,7 +2706,7 @@ function drawInv(){const tk=tkOn()?srvHooks.tk():0,u=$("inv-list");u.innerHTML="
     if(right){l.appendChild(right)}const b=document.createElement("button");b.type="button";b.className="btn acct";b.textContent=btxt;if(fn)b.onclick=fn;else b.disabled=true;l.appendChild(b);return l};
   const lk=tkOn()&&srvHooks.lk?srvHooks.lk():0,ul=tkOn()&&srvHooks.ul?srvHooks.ul():0;
   if(tk>0||lk>0||ul>0){const c=document.createElement("span");c.className="pr"+(drop?" tkdrop":"");c.textContent=tk+"장";const l=li(TICKET.name,c,"사용",tk>0?()=>useTicket():null);l.querySelector("button").id="gc-go";l.classList.add("tkrow");tkMark(l.querySelector(".nm"));{const b10=document.createElement("button");b10.type="button";b10.className="btn acct";b10.id="gc-go10";b10.textContent="10장 사용";if(tk>=10)b10.onclick=()=>useTicket10();else b10.disabled=true;l.appendChild(b10)}u.appendChild(l)}
-  SEASONS.forEach(s=>{const n=srvHooks.stk(s.id);if(n<1){invStk[s.id]=0;return}const c=document.createElement("span");c.className="pr"+(invStk[s.id]>n?" tkdrop":"");invStk[s.id]=n;c.textContent=n+"장"; /* 3.10.9 시즌 한정 티켓 */
+  SEASONS.forEach(s=>{const n=srvHooks.stk(s.id);if(n<1){invStk[s.id]=0;return}const c=document.createElement("span");c.className="pr"+(invStk[s.id]>n?" tkdrop":"");invStk[s.id]=n;c.textContent=n+"장"; /* 3.11.0 시즌 한정 티켓 */
     const l=li(s.name,c,"사용",()=>useTicket(s,l.querySelector("button")));l.classList.add("tkrow");l.dataset.ss=s.id;tkMark(l.querySelector(".nm"),s);const b10=document.createElement("button");b10.type="button";b10.className="btn acct";b10.textContent="10장 사용";if(n>=10)b10.onclick=()=>useTicket10(s,b10);else b10.disabled=true;l.appendChild(b10);u.appendChild(l)});
   [[lk,"행운의 징표","lk"],[ul,"불운의 징표","ul"]].forEach(([v,t,k])=>{if(v<1)return;const l=document.createElement("li");l.className="tok "+k;const n=document.createElement("span");n.className="nm";n.textContent=t;const c=document.createElement("span");c.className="pr";c.textContent=v+"개";l.append(n,c);u.appendChild(l)}); /* 3.5.36 징표는 티켓 칸 옆에 황금색·회색 */
   drawSkInv(li);
