@@ -3295,20 +3295,26 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
   const POOL=(()=>{const set=new Set(),add=id=>String(DF_SRC[id]||"").split(" ").forEach(w=>{if(w)set.add(w)});
     try{PRESETS.forEach(p=>add(p.id))}catch(e){}try{BOOKS.forEach(b=>add(b.id))}catch(e){}
     const a=[...set];return a.length>=40?a:["하늘","바다","구름","바람","나무","노을","햇살","이슬","별빛","달빛","안개","냇물","들꽃","숲길","바위","모래"]})();
-  // 카드: max = 최대 단계(0이면 몇 번이든), d(l) = l단계일 때 효과
+  // 카드(2026-12-24 스킬 관리 아티팩트에서 옮김): max = 최대 단계(0이면 몇 번이든), d(l) = l단계일 때 효과, off = 게임에 안 넣음, tk = 그 스킬 토큰("급-번")을 쓰는 슬롯에 장착했을 때만 나와요
+  const WAVE=120,powD=l=>1+.5*l,chD=l=>1+.5*Math.floor(l/2),chN=l=>1+Math.floor((l-1)/2),wvD=l=>1+.5*(l-1); // 파동 범위 120은 임시
   const CARDS=[
-    {id:"pow",n:"공격력",max:3,d:l=>"단어 하나에 피해 "+(1+l)},
-    {id:"chain",n:"연쇄 번개",max:5,d:l=>"처치하면 가까운 적 "+l+"마리에게 번개(피해 1)"},
-    {id:"boom",n:"폭발",max:5,d:l=>"처치한 자리 둘레 "+(40+15*l)+" 안의 적에게 피해 1"},
-    {id:"frost",n:"서리",max:5,d:l=>"모든 적이 "+(10*l)+"% 느려져요"},
-    {id:"push",n:"밀쳐내기",max:5,d:l=>"맞고 버틴 적이 "+(15+15*l)+"만큼 밀려나요"},
-    {id:"turret",n:"자동 포탑",max:5,d:l=>(9-1.4*l).toFixed(1)+"초마다 가장 가까운 적에게 피해 1"},
+    {id:"pow",n:"공격력",max:10,d:l=>"단어 하나에 피해 "+powD(l)},
+    {id:"chain",n:"연쇄 공격",max:6,d:l=>"처치하면 가까운 적 "+chN(l)+"마리에게 피해 "+chD(l)},
+    {id:"boom",off:1,n:"폭발",max:5,d:l=>"처치한 자리 둘레 "+(40+15*l)+" 안의 적에게 피해 1"},
+    {id:"frost",n:"이동속도",max:5,d:l=>"모든 적이 "+(10*l)+"% 느려져요"},
+    {id:"push",n:"밀어내기",max:5,d:l=>"맞고 버틴 적이 "+(15+15*l)+"만큼 밀려나요"},
+    {id:"turret",n:"자동 공격",max:5,d:l=>(9-1.4*l).toFixed(1)+"초마다 가장 가까운 적에게 피해 1"},
     {id:"guard",n:"보호막",max:5,d:l=>(26-4*l)+"초마다 한 번 막아 줘요"},
-    {id:"heart",n:"튼튼함",max:5,d:()=>"최대 체력 +1, 1 회복"},
-    {id:"wis",n:"지혜",max:5,d:l=>"경험치 +"+(25*l)+"%"},
-    {id:"heal",n:"회복",max:0,d:()=>"체력 2 회복"}];
+    {id:"heart",n:"최대 체력",max:5,d:()=>"최대 체력 +1, 1 회복"},
+    {id:"wis",off:1,n:"지혜",max:5,d:l=>"경험치 +"+(25*l)+"%"},
+    {id:"heal",n:"회복",max:0,d:()=>"체력 2 회복"},
+    {id:"t31",tk:"3-1",n:"3급 1번",max:3,d:l=>"공격할 때마다 다른 적 "+l+"마리에게 추가 탄환(기본 공격의 절반)"},
+    {id:"t32",tk:"3-2",n:"3급 2번",max:3,d:l=>"공격할 때마다 파동, 둘레 "+WAVE+" 안의 적에게 피해 "+wvD(l)},
+    {id:"t33",tk:"3-3",n:"3급 3번",max:3,d:l=>"공격한 적이 그 뒤로 받는 피해 +"+50*l+"%"}].filter(c=>!c.off);
+  // 쓰는 슬롯에 장착한 토큰들("급-번"). 시작할 때 한 번 읽어요
+  function toks(){try{const on=srvHooks.on&&srvHooks.on(),S=on&&(srvHooks.sks()||[])[srvHooks.ska()||0];return S?[3,2,1].filter(g=>S["g"+g]).map(g=>g+"-"+S["g"+g]):[]}catch(e){return []}}
   const CD=Object.fromEntries(CARDS.map(c=>[c.id,c]));
-  const G={on:false,es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:0,res:"",over:null,hurt:-1e9,raf:0,last:0,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0};
+  const G={on:false,es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:0,res:"",over:null,hurt:-1e9,raf:0,last:0,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0,tk:[]};
   const cv=$("df-cv"),cx=cv.getContext("2d");let col={},font="sans-serif",hud="";
   function colors(){const cs=getComputedStyle(document.documentElement),g=(k,d)=>cs.getPropertyValue(k).trim()||d;col={bg:g("--bg","#0A0A08"),fg:g("--fg","#F5F5F0"),ac:g("--accent","#FFD21F"),mu:g("--muted","#9A9A92"),ln:g("--line","#3A3A34"),ty:g("--typo","#F0362B")};font=getComputedStyle(document.body).fontFamily||"sans-serif"}
   function fit(){const d=Math.min(2,window.devicePixelRatio||1),w=Math.round(L*d);if(cv.width!==w){cv.width=w;cv.height=w}}
@@ -3340,7 +3346,7 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     G.over={t:G.el,k:G.k,v:tpm(),pl:G.pl,best,bt:best?G.el:(Number(b.t)||0)};G.res="막아낸 시간 "+fmt(G.el)+" · 레벨 "+G.pl+" · 처치 "+G.k;$("df-in").value="";G.typed="";ui()}
   // 레벨업
   function gain(n){G.xp+=n*(1+.25*cl("wis"));while(G.xp>=need(G.pl)){G.xp-=need(G.pl);G.pl++;G.q++}if(G.q&&!G.pick)offer()}
-  function offer(){const ok=CARDS.filter(c=>(c.max===0||cl(c.id)<c.max)&&(c.id!=="heal"||G.hp<G.mhp));const a=[];while(a.length<3&&ok.length)a.push(ok.splice(Math.random()*ok.length|0,1)[0].id);
+  function offer(){const ok=CARDS.filter(c=>(!c.tk||G.tk.includes(c.tk))&&(c.max===0||cl(c.id)<c.max)&&(c.id!=="heal"||G.hp<G.mhp));const a=[];while(a.length<3&&ok.length)a.push(ok.splice(Math.random()*ok.length|0,1)[0].id);
     if(!a.length){G.q=0;return}G.q--;G.pick=a;const el=$("df-pick");el.innerHTML="";const h=document.createElement("h3");h.textContent="레벨 "+G.pl+"!";const t=document.createElement("p");t.className="hint";t.textContent="카드 번호나 이름을 치고 스페이스";el.append(h,t);
     a.forEach((id,i)=>{const c=CD[id],l=cl(id)+1,b=document.createElement("button");b.type="button";b.className="df-card";const n=document.createElement("span");n.className="n";n.textContent=i+1;const nm=document.createElement("b");nm.textContent=c.n;if(c.max){const sm=document.createElement("small");sm.textContent=l+"단계";nm.append(sm)}const d=document.createElement("span");d.textContent=c.d(l);b.append(n,nm,d);b.onclick=()=>choose(id);el.append(b)});
     el.hidden=false;$("df-in").value="";G.typed=""}
@@ -3350,11 +3356,17 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     G.fx.push({t:"lv",t0:performance.now(),s:c.n});G.last=0;if(G.q)offer();try{$("df-in").focus({preventScroll:true})}catch(e){}return true}
   // 피해·처치
   function kill(e,src){if(e.gone)return;e.gone=true;e.dead=true;G.es=G.es.filter(z=>z!==e);const [x,y]=pos(e);burst(x,y,16+e.max*4,col.ac,110);burst(x,y,6,col.fg,60);G.k++;
-    if(src==="shot"){const n=cl("chain");if(n){alive().filter(z=>!z.gone).sort((a,b)=>dist(a,e)-dist(b,e)).slice(0,n).forEach(z=>{if(dist(z,e)>260)return;const [x1,y1]=pos(z);G.fx.push({t:"zap",x0:x,y0:y,x1,y1,t0:performance.now()});dmg(z,1,"chain")})}
-      const b=cl("boom");if(b){const R=40+15*b;G.fx.push({t:"ring",x,y,r:R,t0:performance.now()});G.es.filter(z=>!z.gone&&z!==e).forEach(z=>{const [x1,y1]=pos(z);if(Math.hypot(x1-x,y1-y)<=R)dmg(z,1,"boom")})}}
+    if(src==="shot"){const cn=cl("chain"),n=cn&&chN(cn);if(n){alive().filter(z=>!z.gone).sort((a,b)=>dist(a,e)-dist(b,e)).slice(0,n).forEach(z=>{if(dist(z,e)>260)return;const [x1,y1]=pos(z);G.fx.push({t:"zap",x0:x,y0:y,x1,y1,t0:performance.now()});dmg(z,amp(z,chD(cn)),"chain")})}
+      const b=cl("boom");if(b){const R=40+15*b;G.fx.push({t:"ring",x,y,r:R,t0:performance.now()});G.es.filter(z=>!z.gone&&z!==e).forEach(z=>{const [x1,y1]=pos(z);if(Math.hypot(x1-x,y1-y)<=R)dmg(z,amp(z,1),"boom")})}}
     gain(e.max)}
   function dmg(e,d,src){if(e.gone)return;e.hp-=d;if(e.hp<=0){kill(e,src);return}const p=cl("push");e.r=Math.min(ROUT,e.r+(src==="shot"?10+(p?15+15*p:0):6));if(e.hp-e.inc<=0)e.dead=true;const [x,y]=pos(e);burst(x,y,8,col.fg,70)}
-  function fire(e,d,src){e.inc+=d;if(e.hp-e.inc<=0)e.dead=true;else if(src==="shot")e.w=pick();G.bs.push({e,t:0,d,src,x:C,y:C})}
+  // 피해 증폭(3급 3번): 한 번 공격한 적은 그 뒤로 받는 모든 피해가 커져요
+  const amp=(e,d)=>d*(1+(e.amp||0));
+  // 단어로 공격: 탄환 → 토큰 스킬(증폭 → 추가 탄환 → 파동)
+  function attack(e){const d=powD(cl("pow")),l3=cl("t33"),l1=cl("t31"),l2=cl("t32");fire(e,d,"shot");if(l3)e.amp=.5*l3;
+    if(l1)alive().filter(z=>z!==e).sort((a,b)=>dist(a,e)-dist(b,e)).slice(0,l1).forEach(z=>fire(z,d/2,"extra"));
+    if(l2){G.fx.push({t:"ring",x:C,y:C,r:WAVE,t0:performance.now()});alive().filter(z=>z.r<=WAVE).forEach(z=>dmg(z,amp(z,wvD(l2)),"wave"))}}
+  function fire(e,d,src){d=amp(e,d);e.inc+=d;if(e.hp-e.inc<=0)e.dead=true;else if(src==="shot")e.w=pick();G.bs.push({e,t:0,d,src,x:C,y:C})}
   function hurt(e){if(G.sh){G.sh=false;G.shT=G.el+(26-4*cl("guard"))*1000;G.fx.push({t:"guard",t0:performance.now()});e.gone=true;G.es=G.es.filter(z=>z!==e);const [x,y]=pos(e);burst(x,y,12,col.fg,90);return}
     e.gone=true;e.dead=true;G.hp--;G.hurt=performance.now();const [x,y]=pos(e);burst(x,y,14,col.ty,90);G.es=G.es.filter(z=>z!==e);if(G.hp<=0)finish()}
   function step(dt){if(!G.on||G.pick)return;G.el+=dt*1000;if(G.el>=G.next){spawn();G.next=G.el+pace(lvAt(G.el)).gap*(.8+Math.random()*.4)}
@@ -3382,7 +3394,7 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     if(G.sh){cx.strokeStyle=col.fg;cx.lineWidth=1.5;cx.globalAlpha=.55+pu*.3;cx.setLineDash([5,4]);cx.beginPath();cx.arc(C,C,RIN+9,now/900,now/900+Math.PI*2);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1}
     if(cl("turret")){const a=now/700;cx.fillStyle=col.fg;cx.beginPath();cx.arc(C+Math.cos(a)*(RIN+16),C+Math.sin(a)*(RIN+16),3.5,0,Math.PI*2);cx.fill()}
     // 총알
-    cx.lineCap="round";for(const b of G.bs){const k=Math.min(1,b.t/SHOT),x=C+(b.x-C)*k,y=C+(b.y-C)*k,x0=C+(b.x-C)*Math.max(0,k-.35),y0=C+(b.y-C)*Math.max(0,k-.35);cx.strokeStyle=b.src==="turret"?col.fg:col.ac;cx.lineWidth=b.src==="turret"?2:3;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x,y);cx.stroke();cx.fillStyle=col.fg;cx.beginPath();cx.arc(x,y,3,0,Math.PI*2);cx.fill()}
+    cx.lineCap="round";for(const b of G.bs){const k=Math.min(1,b.t/SHOT),x=C+(b.x-C)*k,y=C+(b.y-C)*k,x0=C+(b.x-C)*Math.max(0,k-.35),y0=C+(b.y-C)*Math.max(0,k-.35);cx.strokeStyle=b.src!=="shot"?col.fg:col.ac;cx.lineWidth=b.src!=="shot"?2:3;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x,y);cx.stroke();cx.fillStyle=col.fg;cx.beginPath();cx.arc(x,y,3,0,Math.PI*2);cx.fill()}
     // 번개·폭발·보호막 효과
     for(const f of G.fx){const k=(now-f.t0)/900;if(f.t==="zap"&&k<.4){cx.strokeStyle=col.fg;cx.lineWidth=2;cx.globalAlpha=1-k/.4;cx.beginPath();cx.moveTo(f.x0,f.y0);const n=6;for(let i=1;i<n;i++){const t=i/n;cx.lineTo(f.x0+(f.x1-f.x0)*t+(Math.random()-.5)*14,f.y0+(f.y1-f.y0)*t+(Math.random()-.5)*14)}cx.lineTo(f.x1,f.y1);cx.stroke()}
       if(f.t==="ring"&&k<.5){cx.strokeStyle=col.ac;cx.lineWidth=2;cx.globalAlpha=1-k/.5;cx.beginPath();cx.arc(f.x,f.y,f.r*(.4+k*1.2),0,Math.PI*2);cx.stroke()}
@@ -3391,7 +3403,7 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     cx.globalAlpha=1;
     // 적(체력 많은 적은 더 크게)
     for(const e of G.es){const [x,y]=pos(e),m=e.dead?0:pre(e.w),near=e.r<RIN+70,an=e.a+Math.PI,w=Math.sin(now/160+e.ph)*1.2,z=1+.22*(e.max-1);
-      cx.save();cx.translate(x,y);cx.rotate(an);cx.scale(z,z);cx.fillStyle=e.dead?col.ac:m?col.ac:near?col.ty:col.fg;cx.beginPath();cx.moveTo(10,0);cx.lineTo(-7,-7-w);cx.lineTo(-3,0);cx.lineTo(-7,7+w);cx.closePath();cx.fill();cx.restore()}
+      cx.save();cx.translate(x,y);cx.rotate(an);cx.scale(z,z);cx.fillStyle=e.dead?col.ac:m?col.ac:near?col.ty:col.fg;cx.beginPath();cx.moveTo(10,0);cx.lineTo(-7,-7-w);cx.lineTo(-3,0);cx.lineTo(-7,7+w);cx.closePath();cx.fill();cx.restore();if(e.amp){cx.strokeStyle=col.ty;cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,13*z,0,Math.PI*2);cx.stroke()}}
     // 단어 표(적 위, 화면 밖으로 안 나가게). 체력 2 이상이면 표 아래에 남은 체력 칸
     cx.font="600 "+Math.round(15*U)+"px "+font;cx.textBaseline="middle";
     const lab=G.es.filter(e=>!e.dead).map(e=>({e,m:pre(e.w)})).sort((a,b)=>(a.m>0)-(b.m>0));
@@ -3407,13 +3419,13 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
       cx.fillStyle=col.fg;cx.font="600 "+Math.round(18*U)+"px "+font;cx.fillText("레벨 "+o.pl+" · 처치 "+o.k+" · 타수 "+o.v,C,C+8*U);cx.fillStyle=col.mu;cx.font="500 "+Math.round(15*U)+"px "+font;cx.fillText(o.best?"최고 기록":"최고 "+fmt(o.bt),C,C+40*U)}
     else if(!G.on){cx.textAlign="center";cx.fillStyle=col.mu;cx.font="500 "+Math.round(15*U)+"px "+font;const b=store.get("tt-dfbest",null);if(b&&b.t)cx.fillText("최고 "+fmt(b.t),C,C+62)}}
   function loop(){if(!G.raf){G.last=0;G.raf=requestAnimationFrame(tick)}}
-  function reset(){Object.assign(G,{es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:600,res:"",over:null,hurt:-1e9,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0});$("df-pick").hidden=true;hud=""}
+  function reset(){Object.assign(G,{es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:600,res:"",over:null,hurt:-1e9,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0,tk:toks()});$("df-pick").hidden=true;hud=""}
   function start(){colors();reset();G.on=true;ui();const inp=$("df-in");inp.value="";try{inp.focus({preventScroll:true})}catch(e){}loop()}
   function stop(){G.on=false;G.pick=null;$("df-pick").hidden=true;if(G.raf)cancelAnimationFrame(G.raf);G.raf=0;ui()}
   function open(){stop();colors();reset();ui();loop()}
   function word(t){if(!G.on)return false;
     if(G.pick){const i=Number(t)-1,id=G.pick[i]||G.pick.find(id=>CD[id].n.replace(/\s/g,"")===t.replace(/\s/g,""));return id?choose(id):false}
-    const c=alive().filter(e=>e.w===t).sort((a,b)=>a.r-b.r)[0];if(!c)return false;G.keys+=keys(t);fire(c,1+cl("pow"),"shot");return true}
+    const c=alive().filter(e=>e.w===t).sort((a,b)=>a.r-b.r)[0];if(!c)return false;G.keys+=keys(t);attack(c);return true}
   {const inp=$("df-in");let bz=0,bt=0;const bad=()=>{inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");clearTimeout(bt);bt=setTimeout(()=>inp.classList.remove("bad"),600)};
     const clr=()=>{bz=1;setTimeout(()=>{inp.value="";G.typed="";bz=0},0)};
     const go=()=>{const t=inp.value.trim();if(!t){if(inp.value)inp.value="";G.typed="";return}if(!word(t))bad();clr()};
