@@ -702,7 +702,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.10.1</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.10.2</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -2320,6 +2320,7 @@ const ACH=[{id:"p-mine",name:"커스텀",desc:"내 지문 1회 연습 완료하�
   {id:"p-100",name:"집념의 화신",desc:"한 지문 100번 연습하기",goal:100,cnt:R=>pcBest(R).n,lab:R=>pcBest(R).t}, // 3.4.32
   {id:"b-10",name:"집념의 광인",desc:"한 책 10번 필사 완료하기",goal:10,cnt:()=>bkBest().n,lab:()=>bkBest().t}, // 3.5.5: 모든 문단을 실제로 쳐야 1번(bkMark)
   {id:"p-both",name:"만능",desc:"두벌식과 세벌식 모두에서 300타 이상 달성하기",ok:()=>{const R=runsGet();return R.some(x=>!x.k&&!x.z&&x.s>=300)&&R.some(x=>x.k==="390"&&!x.z&&x.s>=300)}}, // 3.4.33. 평균 타수 기준, 세벌식은 390·390(내 입력기) 둘 다
+  {id:"s-10",name:"생존자",desc:"타자게임 '생존'에서 10단계까지 생존하세요"}, // 3.10.2: 11단계로 넘어갈 때(DF step → srvHooks.svWin, 서버 /surv)
   {id:"t-cinder",name:"신데렐라",desc:"밤 11시 59분에 시작해서 12시를 넘겨 끝내기",hide:1}, // 3.4.35. 달성 전엔 "???"(사용자 요청). 한국 시간, 연습 시작 23:59 + 끝낸 날짜가 다음 날
   {id:"g-lucky",name:"천우신조",desc:"???"},{id:"g-stars",name:"은하수를 여행하는",desc:"???"},{id:"g-gold",name:"재벌 3세",desc:"???"}, // 3.5.37 티켓으로 행운의 징표, 특별 테마 별자리·금박을 얻으면(서버 /gacha가 줘요). 설명은 사용자가 정한 "???"
   {id:"e-fb",name:"불만스런",desc:"건의 1회 보내기",hide:1}, // 3.5.10: 건의를 보내면(예전에 보낸 건의도 로그인 때 확인)
@@ -3408,7 +3409,7 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
   function breakCh(){const b=G.boss,[x,y]=pos(b);G.ch=null;b.stun=G.el+2500;b.at=b.stun+1200;G.fx.push({t:"ring",x,y,r:90,t0:performance.now()});dmg(b,amp(b,powD(cl("pow"))*2),"break")}
   function step(dt){if(!G.on||G.pick)return;G.el+=dt*1000;
     // 단계가 넘어가면(2026-12-25 사용자): 가운데서 물결이 퍼지고 "N단계"가 크게 떴다 사라져요
-    const st=stg();if(G.boss)G.hold+=dt*1000;if(st!==G.st){G.st=st;const bo=st%5===0;if(bo)spawnBoss(st/5);G.fx.push({t:"stage",t0:performance.now(),s:bo?"보스 등장":st+"단계",bo});const b=$("df-lv");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}if(!G.boss&&G.el>=G.next){spawn();G.next=G.el+pace(stg()).gap*(.8+Math.random()*.4)}
+    const st=stg();if(G.boss)G.hold+=dt*1000;if(st!==G.st){G.st=st;if(st===11)try{achGrant(["s-10"]);if(srvHooks.svWin)srvHooks.svWin()}catch(e){}const bo=st%5===0;if(bo)spawnBoss(st/5);G.fx.push({t:"stage",t0:performance.now(),s:bo?"보스 등장":st+"단계",bo});const b=$("df-lv");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}if(!G.boss&&G.el>=G.next){spawn();G.next=G.el+pace(stg()).gap*(.8+Math.random()*.4)}
     const sl=1-.1*cl("frost");for(const e of [...G.es]){if(e.dead||!G.on)continue;if(e.boss&&(G.ch||e.wu||G.el<e.stun))continue;e.r-=e.sp*sl*dt;if(e.r<=RIN+(e.boss?38:6))hurt(e)}
     if(G.boss&&G.on)bossStep(G.boss);if(!G.on)return;
     if(cl("guard")&&!G.sh&&G.el>=G.shT)G.sh=true;
@@ -3493,7 +3494,7 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     else if(!G.on){cx.textAlign="center";cx.fillStyle=col.mu;cx.font="500 "+Math.round(15*U)+"px "+font;const b=store.get("tt-dfbest",null);if(b&&b.t)cx.fillText("최고 "+fmt(b.t),C,C+62)}}
   function loop(){if(!G.raf){G.last=0;G.raf=requestAnimationFrame(tick)}}
   function reset(){Object.assign(G,{es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:600,res:"",over:null,hurt:-1e9,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0,tk:toks(),st:1,hold:0,boss:null,ch:null});$("df-pick").hidden=true;hud=""}
-  function start(){colors();reset();G.on=true;ui();const inp=$("df-in");inp.value="";try{inp.focus({preventScroll:true})}catch(e){}loop()}
+  function start(){colors();reset();G.on=true;ui();try{if(srvHooks.svGo)srvHooks.svGo()}catch(e){}const inp=$("df-in");inp.value="";try{inp.focus({preventScroll:true})}catch(e){}loop()}
   function stop(){G.on=false;G.pick=null;$("df-pick").hidden=true;if(G.raf)cancelAnimationFrame(G.raf);G.raf=0;ui()}
   function open(){stop();colors();reset();ui();loop()}
   function word(t){if(!G.on)return false;
@@ -3657,13 +3658,18 @@ async function initCloud(){if(!FB_CONFIG)return;
   // 서버(3.5.16~): 포인트·상점·업적은 워커 서버(pts/{uid})가 정해요. 랭킹 문서는 서버 값(SRV)만 쓸 수 있어요(규칙)
   const API="https://whitetigertype.suchanunity.workers.dev",SRV={tot:null,al:[],inv:[],egg:false,bst:0,frozen:null,nick:null,tk:0,nc:0,cc:0,col:"",lk:0,ul:0,nfx:"",s8:{},skt:0,skk:{},sks:[],ska:0};
   async function api(p,b){const u=auth.currentUser;if(!u)return null;try{const tk=await u.getIdToken(),r=await fetch(API+p,{method:"POST",headers:{authorization:"Bearer "+tk,"content-type":"application/json"},body:JSON.stringify(b||{})});let j=null;try{j=await r.json()}catch(e){}return r.ok?j:{err:(j&&j.err)||"서버 오류",code:r.status}}catch(e){return null}}
+  // 생존자(3.10.2): 시작할 때 서버 표를 받고(svtk), 11단계에 닿으면 보여 줘요. 못 받으면 tt-sv에 남겨 두고 다음 로그인이나 다음 판에 다시 해요
+  const svGet=()=>{const v=store.get("tt-sv",{});return v&&typeof v==="object"&&!Array.isArray(v)&&v.u===uid?v:{}};
+  function svClaim(){const v=svGet(),me=uid;if(!v.at||!v.tk||!srvOn())return;api("/surv",{act:"win",tk:v.tk}).then(j=>{if(me===uid&&j&&!j.err)srvApply(j)})}
+  srvHooks.svGo=()=>{if(!srvOn()||(achHas("s-10")&&!svGet().at))return;const me=uid;svClaim();api("/surv",{act:"go"}).then(j=>{if(me===uid&&j&&j.svtk){const v=svGet();if(!v.at||!v.tk)store.set("tt-sv",{...v,u:me,tk:j.svtk})}})};
+  srvHooks.svWin=()=>{if(!uid||SRV.al.includes("s-10"))return;const v=svGet();store.set("tt-sv",{u:uid,at:v.at||Date.now(),tk:v.tk||""});svClaim()};
   // 서버가 준 값을 사이트에 반영: 포인트·산 것·업적(서버가 준 것만 남아요)
   function srvApply(j){if(!j||j.err)return;if(j.att&&typeof j.att==="object"&&!Array.isArray(j.att)){SRV.att=j.att;try{if(REC_AT&&!$("rec").hidden)drawAtt()}catch(e){}}if(j.s8&&typeof j.s8==="object"&&!Array.isArray(j.s8))SRV.s8=j.s8; /* 3.6.18 실력 점수 기록 */if(Number.isFinite(j.tot)){ /* 스킬: 서버 값(처음 읽은 문서엔 없을 수도) */SRV.skt=Math.floor(Number(j.skt)||0);const K={},x=j.skk&&typeof j.skk==="object"?j.skk:{};for(const k in x)if(/^[123]-[123]$/.test(k)&&Math.floor(Number(x[k]))>0)K[k]=Math.floor(Number(x[k]));SRV.skk=K;SRV.sks=(Array.isArray(j.sks)&&j.sks.length?j.sks:[{}]).slice(0,10).map(o=>{const r={};[3,2,1].forEach(g=>{const v=Math.floor(Number(o&&o["g"+g])||0);r["g"+g]=v>=1&&v<=3?v:0});return r});const a=Math.floor(Number(j.ska)||0);SRV.ska=a>=0&&a<SRV.sks.length?a:0;
     SRV.tot=j.tot;SRV.frozen=null;store.set("tt-tot",j.tot)}
     if(Number.isFinite(j.pt)){store.set("tt-pt",j.pt);showPts()}
     if(Array.isArray(j.inv)){SRV.inv=j.inv.slice();store.set("tt-inv",j.inv.slice())}
     if(Number.isFinite(j.bgs))store.set("tt-bgslots",j.bgs);
-    if(j.ach&&typeof j.ach==="object"){const old=achGet(),A={};ACH.forEach(a=>{if(Number(j.ach[a.id])>0)A[a.id]=Number(j.ach[a.id])});const nw=ACH.filter(a=>A[a.id]&&!old[a.id]);store.set("tt-ach",A);SRV.al=Array.isArray(j.al)?j.al.slice():Object.keys(j.ach).sort();if(nw.length&&!achQuiet)achToast(nw);try{if(!$("rec").hidden)drawAch()}catch(e){}}
+    if(j.ach&&typeof j.ach==="object"){const old=achGet(),A={};ACH.forEach(a=>{if(Number(j.ach[a.id])>0)A[a.id]=Number(j.ach[a.id])});{const v=svGet();if(A["s-10"]){if(v.at)store.set("tt-sv",{})}else if(v.at&&v.u===uid)A["s-10"]=v.at} /* 3.10.2 생존자: 서버가 확인하기 전엔 이 기기에 남겨 둬요 */const nw=ACH.filter(a=>A[a.id]&&!old[a.id]);store.set("tt-ach",A);SRV.al=Array.isArray(j.al)?j.al.slice():Object.keys(j.ach).sort();if(nw.length&&!achQuiet)achToast(nw);try{if(!$("rec").hidden)drawAch()}catch(e){}}
     if(typeof j.egg==="boolean"){SRV.egg=j.egg;if(j.egg!==(store.get("tt-egg",false)===true)){store.set("tt-egg",j.egg);applyHolo();if(eggHook)eggHook()}}
     if(j.eg&&typeof j.eg==="object")[["snow",applySnow],["rain",applyRain],["piano",applyPiano]].forEach(([k,fn])=>{const v=j.eg[k]===true;if(v!==(store.get("tt-"+k,false)===true)){store.set("tt-"+k,v);if(v)store.set("tt-"+k+"fx",true);try{fn()}catch(e){}}}); /* 3.5.24 이스터에그는 서버 값만 */
     if(Number.isFinite(j.bst))SRV.bst=j.bst;
@@ -3676,7 +3682,7 @@ async function initCloud(){if(!FB_CONFIG)return;
     if(me!==uid)return;
     if(j){ /* 3.5.19: 닉네임은 서버가 정해요(랭킹 규칙이 pts.nick과 같은지 봐요) */
       if(nick&&!j.nick){const r=await api("/nick",{nick});if(me!==uid)return;if(r&&!r.err&&typeof r.nick==="string")j.nick=r.nick;else if(r&&r.code===409)toast("닉네임이 다른 사람과 겹쳐요. 로그인 칸에서 새 닉네임으로 바꿔 주세요")}
-      srvApply(j);srvPrize();return}
+      srvApply(j);srvPrize();svClaim();return}
     /* 서버가 안 되면 랭킹 문서는 닉네임만 바꿔요(나머지는 그대로여야 규칙이 받아요) */
     try{const d=await FS.getDoc(FS.doc(fdb,"rank",me));SRV.frozen=d.exists()?(d.data()||{}):{pt:0};SRV.tot=Math.floor(Number(SRV.frozen.pt)||0);lastRank="";pushRank()}catch(e){}}
   function srvPrize(){if(!uid||SRV.tot===null||SRV.frozen)return;const me=uid;
