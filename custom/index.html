@@ -362,6 +362,7 @@ h1{font-family:var(--display);font-weight:400;font-size:2.1rem;margin:0;line-hei
 .tkfx-t::before{content:"";position:absolute;left:72%;top:8px;bottom:8px;border-left:2px dashed var(--accent)}
 .tkfx.go .tkfx-t{animation:tkGo .45s ease-in forwards}
 .tkfx.sk .tkfx-t{width:200px;padding-right:56px;white-space:nowrap}#shop-sk .nm{white-space:nowrap} /* 스킬 티켓: 글자가 점선 왼쪽에 들어가게 */
+.tkfx.ss .tkfx-t{width:246px;padding-right:58px;white-space:nowrap}.tkfx.ss .tkfx-t::before{left:78%}.tk10-t.ss:not(.open){font-size:.86rem} /* 3.10.9 시즌 한정 티켓: 이름이 길어서 넓게 */
 .tk10-t.sk:not(.open){padding-right:30%}.tk10-t.sk:not(.open)::before{content:"";position:absolute;left:72%;top:6px;bottom:6px;border-left:2px dashed var(--accent)}
 .tkfx-r{width:44px;height:44px;border:3px solid var(--accent);opacity:0}
 .tkfx.go .tkfx-r{animation:tkRing .6s .3s ease-out forwards}
@@ -477,7 +478,7 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 .shop-list li.tok{font-weight:700}.shop-list li.tok.lk{color:#E8C15A;border-color:#E8C15A;background:rgba(232,193,90,.1);box-shadow:0 0 10px rgba(232,193,90,.3)}.shop-list li.tok.ul{color:#8E8E89;border-color:#6A6A66;background:rgba(142,142,137,.08)}.shop-list li.tok .pr{color:inherit}
 .shop-list .btn{padding:6px 12px;font-size:.85rem}
 .shop-list .tks{padding:6px 9px;min-width:0}.shop-list .tkn{width:52px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:5px 4px;text-align:center;border-radius:0;-moz-appearance:textfield}.shop-list .tkn::-webkit-inner-spin-button,.shop-list .tkn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-#shop-tk,#shop-sk{grid-template-columns:minmax(0,420px)}
+#shop-tk,#shop-sk{grid-template-columns:minmax(0,420px)}:is(.shop-list li.tkrow,#shop-tk li,#shop-sk li){flex-wrap:wrap;justify-content:flex-end}:is(.shop-list li.tkrow,#shop-tk li,#shop-sk li) .nm{flex:1 0 auto;white-space:nowrap}:is(#shop-tk,#shop-sk) .btn{white-space:nowrap}@media (max-width:520px){:is(#shop-tk,#shop-sk) li{column-gap:6px}:root .shop-list:is(#shop-tk,#inv-list) li[data-ss] .nm{flex-basis:100%}}@media (max-width:370px){.shop-list .tkn{width:36px}:root .shop-list:is(#shop-tk,#shop-sk,#inv-list,#inv-sk) li:is(.tkrow,#shop-tk>li,#shop-sk>li) .nm{flex-basis:100%}} /* 3.10.9 좁은 화면에서 티켓 이름과 장수·버튼이 안 겹치게 줄을 나눠요 */
 .shop-list li.on{border-color:var(--accent);background:var(--accent-soft)}
 .ttl{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--accent);color:var(--accent);font-size:.75rem;font-weight:700;vertical-align:1px}
 :root:root .ttl:not(.afx-stars):not(.afx-gold){border-color:var(--fg);color:var(--fg);-webkit-text-fill-color:var(--fg);background:none;text-shadow:none;animation:none} /* 3.6.12: 다른 칭호는 포인트색 말고 기본 닉네임 색(--fg) */
@@ -621,7 +622,7 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 .rtabs{position:relative}.rtabs .rfo{margin-left:auto}
 .i-mk{display:inline-grid;place-items:center;width:1.4em;height:1.4em;margin-left:3px;border:1.5px solid #8E8E89;border-radius:50%!important;color:#8E8E89;-webkit-text-fill-color:#8E8E89;text-shadow:none;font-size:.68em;font-weight:700;font-style:italic;line-height:1;vertical-align:super;cursor:pointer;font-family:Georgia,serif}
 .i-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:20;max-width:min(320px,100%);background:var(--surface);color:var(--fg);border:1px solid var(--accent);padding:10px 30px 10px 12px;font-size:.85rem;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.tk-pop{position:fixed;z-index:9999;right:auto;width:min(300px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);overflow:auto}.tk-pop table{width:100%;border-collapse:collapse;font-size:.82rem}.tk-pop td{padding:2px 0}.tk-pop td+td{text-align:right;padding-left:10px;white-space:nowrap}.tk-pop .hint{margin-top:6px;font-size:.75rem}
+.tk-pop{position:fixed;z-index:9999;right:auto;width:min(300px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);overflow:auto}.tk-pop table{width:100%;border-collapse:collapse;font-size:.82rem}.tk-pop td{padding:2px 0}.tk-pop td+td{text-align:right;padding-left:10px;white-space:nowrap}.tk-pop .tk-ss{margin:0 24px 6px 0;font-size:.82rem;font-weight:700;color:var(--accent)}.tk-pop .hint{margin-top:6px;font-size:.75rem}
 .i-pop .i-x{position:absolute;right:4px;top:2px;background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:2px 6px}.rtab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
 .admin-box{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
 #admin-list{min-height:220px;font-size:.95rem}
@@ -768,7 +769,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.10.8</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.10.9</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -827,7 +828,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
         <button class="skin" type="button" data-skin="cube" data-shop="1" hidden aria-label="큐브 테마" style="--sw-point:transparent;--sw-base:#0A0A08"></button>
         <button class="skin" type="button" data-skin="glitch" data-shop="1" hidden aria-label="글리치 테마" style="--sw-point:transparent;--sw-base:#030806"></button>
         <button class="skin" type="button" data-skin="arcade" data-sp="1" hidden aria-label="특별 테마: 슈팅 아케이드" style="--sw-point:transparent;--sw-base:#05030F"></button>
-        <button class="skin" type="button" data-skin="xmas" data-sp="1" hidden aria-label="특별 테마: 크리스마스" style="--sw-point:transparent;--sw-base:#0B2A1E"></button>
+        <button class="skin" type="button" data-skin="xmas" data-sp="1" hidden aria-label="시즌 한정 테마: 크리스마스" style="--sw-point:transparent;--sw-base:#0B2A1E"></button>
         <button class="skin" type="button" data-skin="stars" data-sp="1" hidden aria-label="특별 테마: 별자리" style="--sw-point:transparent;--sw-base:#060914"></button>
         <button class="skin" type="button" data-skin="gold" data-sp="1" hidden aria-label="특별 테마: 금박" style="--sw-point:transparent;--sw-base:#0B0906"></button>
         <button class="skin" type="button" data-skin="lumi" data-sp="1" hidden aria-label="특별 테마: 발광" style="--sw-point:transparent;--sw-base:#04070A"></button>
@@ -1157,7 +1158,7 @@ function cbTick(now){if(!CB.run)return;requestAnimationFrame(cbTick);if(document
       ctx.fillStyle="rgb("+C.map(x=>Math.min(255,Math.round(x*g))).join(",")+")";const sp2=quad(hs);ctx.beginPath();sp2.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}}}
 let cloudHook=null,eggHook=null,rankHook=null,achStatsHook=null,achQuiet=null,shopFree=false; // shopFree: 제작자(admin)는 포인트 없이 사요
 // 특별 테마(3.5.32): 상점에는 없고 제작자 계정에서만 보여요(설정·인벤토리)
-const SP_THEMES=[{id:"stars",name:"특별 테마: 별자리"},{id:"gold",name:"특별 테마: 금박"},{id:"lumi",name:"특별 테마: 발광"},{id:"aurora",name:"특별 테마: 오로라"},{id:"arcade",name:"특별 테마: 슈팅 아케이드"},{id:"xmas",name:"특별 테마: 크리스마스"}];
+const SP_THEMES=[{id:"stars",name:"특별 테마: 별자리"},{id:"gold",name:"특별 테마: 금박"},{id:"lumi",name:"특별 테마: 발광"},{id:"aurora",name:"특별 테마: 오로라"},{id:"arcade",name:"특별 테마: 슈팅 아케이드"},{id:"xmas",name:"시즌 한정 테마: 크리스마스"}];
 const spOk=k=>SP_THEMES.some(t=>t.id===k)&&(shopFree||owned(k)); // 3.5.36 티켓으로 얻으면 누구나
 // 별자리 테마(3.5.34): 실제 별자리(적경 시, 적위 도, 등급)와 선. 지문 줄 수에 맞춰 별자리를 여러 개 고르고, 한 줄에 별 하나씩 켜요.
 // 별자리 하나를 다 켜면 선을 잇고 작게 줄여 빈 곳으로 옮기고, 지문을 다 치면 이름이 나와요
@@ -2098,24 +2099,31 @@ const GACHA=[{id:"pt1000",name:"1000포인트",w:1,pt:1000},{id:"nick1",name:"�
   {id:"nx-arcade",name:"닉네임 효과: 슈팅 아케이드",w:0.125,sp:"nx-arcade",grp:"nick-fx"},{id:"intro1",name:"자기소개서",w:4,im:1},{id:"review1",name:"평가서",w:3,rv:1},{id:"ul1",name:"불운의 징표",w:0.5,ul:1},
   {id:"lk1",name:"행운의 징표",w:0.5,lk:1},
   ...Array.from({length:70},(x,i)=>({id:"rp"+(i+1),name:(i+1)+"포인트",w:1,pt:i+1,rp:1}))]; // 2026-12-25 티켓 확률표 관리 페이지에서 옮김(srv.json gacha와 같아야 해요)
+// 시즌(3.10.9, 2026-12-25 사용자): 시즌마다 한정 티켓이 하나씩 있어요. 기간(한국 날짜) 안에만 살 수 있고, 산 티켓은 시즌이 끝나도 쓸 수 있어요(서버 pts.stk {"s01": 장수})
+// 시즌 01 = 26년 12월 ~ 27년 2월. 상품은 기존 티켓에서 1000포인트·징표·특별 상품을 빼고 시즌 한정 네 가지를 1%씩(srv.json seasons와 같아야 해요). 새 시즌은 여기 하나 더 넣으면 돼요
+const SEASONS=[{id:"s01",no:"시즌 01",name:"시즌 01 한정 티켓",pr:100,from:"2026-12-01",to:"2027-02-28",gacha:[
+  {id:"s01-theme",name:"시즌 한정 테마: 크리스마스",w:1,sp:"xmas",grp:"ss-theme"},{id:"s01-font",name:"시즌 한정 글꼴: 크리스마스",w:1,sp:"f-xmas",grp:"ss-font"},{id:"s01-nfx",name:"시즌 한정 닉네임 효과: 크리스마스",w:1,sp:"nx-xmas",grp:"ss-nfx"},{id:"s01-card",name:"시즌 한정 프로필 카드: 크리스마스",w:1,sp:"pc-xmas",grp:"ss-card"},
+  {id:"nick1",name:"닉네임 변경권",w:4,nc:1},{id:"ncolor1",name:"닉네임 색상 변경권",w:15,cc:1},{id:"intro1",name:"자기소개서",w:4,im:1},{id:"review1",name:"평가서",w:3,rv:1},
+  ...Array.from({length:70},(x,i)=>({id:"rp"+(i+1),name:(i+1)+"포인트",w:1,pt:i+1,rp:1}))]}];
+const ssDay=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10),ssNow=()=>{const d=ssDay();return SEASONS.find(s=>d>=s.from&&d<=s.to)||null},ssTerm=s=>s.no+" · "+[s.from,s.to].map(d=>d.slice(2,4)+"년 "+Number(d.slice(5,7))+"월").join(" ~ ");
 // 3.7.12 티켓 확률표: 티켓 이름 옆 i를 누르면 팝업(상점·인벤토리)
-function tkMark(n){const m=document.createElement("sup");m.className="i-mk";m.textContent="i";m.title="확률표";m.setAttribute("role","button");m.tabIndex=0;m.setAttribute("aria-label","티켓 확률표");
-  const go=e=>{e.preventDefault();e.stopPropagation();tkOdds(m)};m.onclick=go;m.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")go(e)};n.appendChild(m)}
+function tkMark(n,ss){const m=document.createElement("sup");m.className="i-mk";m.textContent="i";m.title="확률표";m.setAttribute("role","button");m.tabIndex=0;m.setAttribute("aria-label",(ss?ss.name:"티켓")+" 확률표");
+  const go=e=>{e.preventDefault();e.stopPropagation();tkOdds(m,ss)};m.onclick=go;m.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")go(e)};n.appendChild(m)}
 // 3.7.16 팝업은 body에 붙여 화면 맨 위에 띄워요(창 안에서 잘리지 않게). i 아래 자리가 모자라면 위로, 화면 밖으로 안 나가게
-function tkOdds(mk){const o=document.querySelector(".tk-pop"),same=o&&o._mk===mk;if(o)o.remove();if(same||!mk)return;
-  const p=document.createElement("div");p.className="i-pop tk-pop";p.setAttribute("role","dialog");p.setAttribute("aria-label","티켓 확률표");
+function tkOdds(mk,ss){const o=document.querySelector(".tk-pop"),same=o&&o._mk===mk;if(o)o.remove();if(same||!mk)return;
+  const p=document.createElement("div");p.className="i-pop tk-pop";p.setAttribute("role","dialog");p.setAttribute("aria-label",(ss?ss.name:"티켓")+" 확률표");
   const t=document.createElement("table"),row=(a,b)=>{const r=t.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b};
   // 3.7.17 서버(워커 gachaPool)와 같은 방식으로 내 상태에서 확률 계산: 이미 가진 특별 상품·999장 찬 변경권(3.7.18, 전엔 99)은 빠지고, 묶음 무게는 남은 것끼리, 묶음을 다 가지면 그 무게를 랜덤 포인트 빼고 나머지가 제 무게대로 나눠 가져요
   const st=(srvHooks.gst&&srvHooks.gst())||{inv:[],cc:0,nc:0},free=typeof shopFree!=="undefined"&&shopFree;
   const ok=g=>g.none||g.hold||g.lk>0||g.ul>0?true:g.sp?!free&&!st.inv.includes(g.sp):g.cc>0?st.cc<999:g.nc>0?st.nc<999:g.rv>0?(st.rv||0)<999:g.im>0?(st.im||0)<999:g.item?!st.inv.includes(g.item):g.pt>0;
-  const out=[],G={};let extra=0;GACHA.forEach(g=>{if(g.grp){const x=G[g.grp]=G[g.grp]||{w:0,m:[]};x.w+=g.w;if(ok(g))x.m.push(g)}else if(ok(g))out.push({g,w:g.w})});
+  const out=[],G={};let extra=0;(ss?ss.gacha:GACHA).forEach(g=>{if(g.grp){const x=G[g.grp]=G[g.grp]||{w:0,m:[]};x.w+=g.w;if(ok(g))x.m.push(g)}else if(ok(g))out.push({g,w:g.w})});
   for(const k in G){const x=G[k];if(x.m.length)x.m.forEach(g=>out.push({g,w:x.w/x.m.length}));else extra+=x.w}
   if(extra>0){const S=out.filter(o=>!o.g.rp&&!o.g.none),sm=S.reduce((a,o)=>a+o.w,0);if(sm>0)S.forEach(o=>{o.w+=extra*o.w/sm})}
   const W=out.reduce((a,o)=>a+o.w,0),pc=w=>(Math.round(w/W*10000)/100)+"%",rows=[],gi={};let rp=null;
   out.forEach(o=>{if(o.g.rp){rp=rp||{n:o.g.name,w:0,each:o.w,v:[]};rp.w+=o.w;rp.v.push(o.g.pt);return}if(o.g.grp){const k=o.g.grp;if(!gi[k]){gi[k]={n:o.g.name.split(":")[0].trim(),w:0};rows.push(gi[k])}gi[k].w+=o.w;return}rows.push({n:o.g.name,w:o.w})});
   if(rp)rows.push({n:Math.min(...rp.v)+"~"+Math.max(...rp.v)+"포인트 (각 "+pc(rp.each)+")",w:rp.w});
   rows.sort((a,b)=>b.w-a.w).forEach(r=>row(r.n,pc(r.w)));if(!rows.length)row("상품 없음","");
-  const x=document.createElement("button");x.type="button";x.className="i-x";x.setAttribute("aria-label","닫기");x.textContent="×";x.onclick=()=>close();p.append(t,x);p._mk=mk;document.body.appendChild(p);
+  const x=document.createElement("button");x.type="button";x.className="i-x";x.setAttribute("aria-label","닫기");x.textContent="×";x.onclick=()=>close();if(ss){const h=document.createElement("p");h.className="tk-ss";h.textContent=ssTerm(ss);p.append(h)}p.append(t,x);p._mk=mk;document.body.appendChild(p);
   const place=()=>{if(!mk.isConnected||!mk.offsetParent){close();return}const r=mk.getBoundingClientRect(),VW=innerWidth,VH=innerHeight,pw=p.offsetWidth,ph=p.offsetHeight,g=8;
     p.style.left=Math.max(g,Math.min(VW-pw-g,r.left-pw/2))+"px";p.style.top=(r.bottom+6+ph<=VH-g?r.bottom+6:Math.max(g,r.top-6-ph))+"px"};
   const close=()=>{p.remove();removeEventListener("scroll",place,true);removeEventListener("resize",place)};place();addEventListener("scroll",place,{capture:true,passive:true});addEventListener("resize",place);
@@ -2133,7 +2141,7 @@ const colOk=c=>typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c);
 // 3.6.1 닉네임 효과: 티켓으로 얻고(inv) 인벤토리에서 하나 달아요(서버 pts.nfx, 랭킹 rank.fx). 제작자는 셋 다 쓸 수 있어요
 const PCARD_ON=true; // 프로필 카드: "admin" = 제작자 계정만(2026-12-16 사용자 "일단 제작자 계정에는 올려 봐"), 전체 공개는 true
 const pcOn=()=>PCARD_ON===true||(PCARD_ON==="admin"&&typeof shopFree!=="undefined"&&!!shopFree);
-const NFX=[{id:"nx-glow",name:"닉네임 효과: 발광"},{id:"nx-stars",name:"닉네임 효과: 별자리"},{id:"nx-gold",name:"닉네임 효과: 금박"},{id:"nx-arcade",name:"닉네임 효과: 슈팅 아케이드"},{id:"nx-xmas",name:"닉네임 효과: 크리스마스"}],nfxOk=id=>NFX.some(x=>x.id===id);
+const NFX=[{id:"nx-glow",name:"닉네임 효과: 발광"},{id:"nx-stars",name:"닉네임 효과: 별자리"},{id:"nx-gold",name:"닉네임 효과: 금박"},{id:"nx-arcade",name:"닉네임 효과: 슈팅 아케이드"},{id:"nx-xmas",name:"시즌 한정 닉네임 효과: 크리스마스"}],nfxOk=id=>NFX.some(x=>x.id===id);
 const paintNick=(e,c,fx)=>{if(!e)return;if(colOk(c))e.style.color=c;NFX.forEach(x=>e.classList.remove(x.id));const bt=e.tagName==="BUTTON",inner=bt&&e.querySelector(":scope > span.nx-gold,:scope > span.nx-xmas");if(inner)e.textContent=e.textContent;
   if(!nfxOk(fx))return;if(bt&&(fx==="nx-gold"||fx==="nx-xmas")){const t=e.textContent,sp=document.createElement("span");sp.className=fx;sp.textContent=t;e.textContent="";e.appendChild(sp)}else e.classList.add(fx)}; // 금색은 버튼 안에서는 글자만 감싸서 반짝여요(버튼 바탕은 그대로)
 const SHOP_ETC=[{id:"bgphoto",name:"사진 배경",pr:1000},{id:"bgslot",name:"사진 슬롯 +1",pr:250,multi:true,max:9,need:"bgphoto"}];
@@ -2235,7 +2243,7 @@ function bgMsg(t){$("bg-msg").textContent=t}
 const SHOP_FONTS=[{id:"f-gowun",name:"고운 바탕",fam:"Gowun Batang",q:"Gowun+Batang:wght@400;700",pr:300},{id:"f-jua",name:"주아",fam:"Jua",q:"Jua",pr:300},
   {id:"f-pen",name:"나눔 손글씨 펜",fam:"Nanum Pen Script",q:"Nanum+Pen+Script",pr:300},{id:"f-coding",name:"나눔고딕코딩",fam:"Nanum Gothic Coding",q:"Nanum+Gothic+Coding:wght@400;700",pr:300}];
 // 특별 폰트(3.5.35, 제작자 계정만): 평창평화체 라이트(평창군, 웹 사용 허용, 눈누 웹폰트). 굵은 글씨도 라이트로 보이게 굵기 범위를 100~900으로
-const SP_FONTS=[{id:"f-pcpeace",name:"특별 글꼴: 평창평화체",fam:"PyeongchangPeace",css:"@font-face{font-family:'PyeongchangPeace';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChangPeace-Light.woff2') format('woff2');font-weight:100 900;font-display:swap}"},{id:"f-galmuri",name:"특별 글꼴: 갈무리",fam:"Galmuri11"},{id:"f-xmas",name:"특별 글꼴: 크리스마스",fam:"XmasCard"}]; // 갈무리 @font-face는 닉네임 효과와 같이 CSS에 있어요
+const SP_FONTS=[{id:"f-pcpeace",name:"특별 글꼴: 평창평화체",fam:"PyeongchangPeace",css:"@font-face{font-family:'PyeongchangPeace';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-02@1.0/PyeongChangPeace-Light.woff2') format('woff2');font-weight:100 900;font-display:swap}"},{id:"f-galmuri",name:"특별 글꼴: 갈무리",fam:"Galmuri11"},{id:"f-xmas",name:"시즌 한정 글꼴: 크리스마스",fam:"XmasCard"}]; // 갈무리 @font-face는 닉네임 효과와 같이 CSS에 있어요
 const allFonts=()=>SHOP_FONTS.concat(SP_FONTS),fontOk=f=>!!f&&(SP_FONTS.includes(f)?shopFree||owned(f.id):owned(f.id));
 const fontLoaded={};function loadFont(list){const q=list.filter(f=>!fontLoaded[f.id]);if(!q.length)return;q.forEach(f=>fontLoaded[f.id]=1);
   q.filter(f=>f.css).forEach(f=>{const st=document.createElement("style");st.textContent=f.css;document.head.appendChild(st)});const g=q.filter(f=>f.q);if(!g.length)return;
@@ -2385,19 +2393,21 @@ function shopReview(pt,it=REVIEW,bid="rv-buy"){
   b.onclick=()=>{if(!srvHooks.buy||!srvHooks.buy(it))$("shop-msg").textContent="로그인해야 살 수 있어요"};li.appendChild(b);u.appendChild(li)}
 function ncDraw(){const e=$("lg-nc");if(!e)return;const n=srvHooks.nc?srvHooks.nc():0;e.textContent=shopFree?"":"변경권 "+n+"장";const b=$("lg-nickset");if(b)b.disabled=!shopFree&&n<1;if(!$("inv").hidden)drawInv()}
 // 3.5.26 티켓: 상점에서는 다른 물건처럼 사고, 산 티켓은 인벤토리에 보관해요(사용도 인벤토리에서)
-const tkOn=()=>TICKET.sale||shopFree;let tkQty=1;
+const tkOn=()=>TICKET.sale||shopFree,tkQty={}; // tkQty: 티켓마다 살 장수
 function drawGacha(){const on=tkOn();$("shop-tk-l").hidden=$("shop-tk").hidden=!on;if(!on){if(!$("inv").hidden)drawInv();return}$("gc-test").hidden=TICKET.sale;
-  const pt=Number(store.get("tt-pt",0))||0,tk=srvHooks.tk(),u=$("shop-tk");u.innerHTML="";const li=document.createElement("li");
-  const n=document.createElement("span");n.className="nm";n.textContent=TICKET.name;tkMark(n);li.appendChild(n);
+  const pt=Number(store.get("tt-pt",0))||0,u=$("shop-tk");u.innerHTML="";
+  const row=(T,ss,bid)=>{const li=document.createElement("li");
+  const n=document.createElement("span");n.className="nm";n.textContent=T.name;tkMark(n,ss);li.appendChild(n);
   // 3.5.32 장수 고르기(1~100장): − 숫자 + , 값은 장수만큼
-  const q=document.createElement("input");q.type="number";q.min="1";q.max="100";q.value=String(tkQty);q.className="tkn";q.setAttribute("aria-label","살 장수");
+  const q=document.createElement("input");q.type="number";q.min="1";q.max="100";q.value=String(tkQty[T.id]||1);q.className="tkn";q.setAttribute("aria-label","살 장수");
   const pr=document.createElement("span");pr.className="pr";
-  const b=document.createElement("button");b.type="button";b.className="btn acct";b.id="gc-buy";b.textContent="구매";
-  const upd=()=>{let v=Math.floor(Number(q.value));if(!(v>=1))v=1;if(v>100)v=100;tkQty=v;pr.textContent=TICKET.pr*v;b.disabled=!shopFree&&pt<TICKET.pr*v};
-  const st=(d,t)=>{const x=document.createElement("button");x.type="button";x.className="btn acct tks";x.textContent=t;x.setAttribute("aria-label",d>0?"한 장 더":"한 장 덜");x.onclick=()=>{q.value=String(Math.min(100,Math.max(1,tkQty+d)));upd()};return x};
-  q.oninput=upd;q.onchange=()=>{upd();q.value=String(tkQty)};upd();
-  b.onclick=()=>{upd();if(!srvHooks.buy||!srvHooks.buy(TICKET,tkQty))$("shop-msg").textContent="로그인해야 살 수 있어요"};
-  li.append(st(-1,"−"),q,st(1,"+"),pr,b);u.appendChild(li);
+  const b=document.createElement("button");b.type="button";b.className="btn acct";b.id=bid;if(ss)li.dataset.ss=ss.id;b.textContent="구매";
+  const upd=()=>{let v=Math.floor(Number(q.value));if(!(v>=1))v=1;if(v>100)v=100;tkQty[T.id]=v;pr.textContent=T.pr*v;b.disabled=!shopFree&&pt<T.pr*v};
+  const st=(d,t)=>{const x=document.createElement("button");x.type="button";x.className="btn acct tks";x.textContent=t;x.setAttribute("aria-label",d>0?"한 장 더":"한 장 덜");x.onclick=()=>{q.value=String(Math.min(100,Math.max(1,(tkQty[T.id]||1)+d)));upd()};return x};
+  q.oninput=upd;q.onchange=()=>{upd();q.value=String(tkQty[T.id]||1)};upd();
+  b.onclick=()=>{upd();if(!srvHooks.buy||!srvHooks.buy(T,tkQty[T.id]))$("shop-msg").textContent="로그인해야 살 수 있어요"};
+  li.append(st(-1,"−"),q,st(1,"+"),pr,b);u.appendChild(li)};
+  row(TICKET,null,"gc-buy");const ss=ssNow();if(ss)srvHooks.ssOk(ok=>{if(ok&&!$("gcs-buy"))row(ss,ss,"gcs-buy")}); /* 3.10.9 지금 시즌의 한정 티켓(서버가 시즌을 알 때만) */
   if(!$("inv").hidden)drawInv()}
 // 스킬(제작자 시험 중): 상점에 스킬 티켓·스킬 슬롯, 인벤토리에 티켓 열기·토큰·슬롯(같은 급 칸에 장착, 못 빼요, 1개만 사용)
 function drawSkShop(){const on=skOn(),u=$("shop-sk");$("shop-sk-l").hidden=u.hidden=!on;u.innerHTML="";if(!on)return;const pt=Number(store.get("tt-pt",0))||0;
@@ -2455,7 +2465,7 @@ async function openSkill10(){if(!srvHooks.skill){$("gc-res").textContent="로그
 async function openSkill(){if(!srvHooks.skill){$("gc-res").textContent="로그인해야 쓸 수 있어요";return}const r=$("gc-res"),b=$("sk-open");if(b)b.disabled=true;r.textContent="";const blk=tkBlock();
   try{const fx=tkFx(SKTICKET.name),[j]=await Promise.all([srvHooks.skill({act:"open"}),wait(900)]);if(!j||j.err||!/^[123]-[123]$/.test(j.tok||"")){fx.stop();r.textContent=(j&&j.err)||"서버 연결 실패";drawInv();return}
     drawInv();if(j.tok[0]==="1")await fx.rare();await fx.burst(skName(j.tok))}finally{blk.remove();drawInv()}}
-let invTk=null,invPg="i"; // invPg: 인벤토리 페이지(i 아이템, s 스킬)
+let invTk=null,invPg="i";const invStk={}; // invPg: 인벤토리 페이지(i 아이템, s 스킬)
 $("inv-tab-i").onclick=()=>{invPg="i";drawInv()};$("inv-tab-s").onclick=()=>{invPg="s";drawInv()}; // 지난번 인벤토리에 보인 티켓 수(줄어들 때 숫자가 떨어지는 움직임)
 // 3.5.28 인벤토리: 티켓·스킬·닉네임 효과·기타 (테마·글꼴·배경 사진은 설정에만)
 function drawInv(){const tk=tkOn()?srvHooks.tk():0,u=$("inv-list");u.innerHTML="";const drop=invTk!==null&&tk<invTk;invTk=tk;
@@ -2464,20 +2474,22 @@ function drawInv(){const tk=tkOn()?srvHooks.tk():0,u=$("inv-list");u.innerHTML="
     const n=document.createElement("span");n.className="nm";n.textContent=name;if(fam){n.style.fontFamily='"'+fam+'",var(--body)';n.style.fontSize="1.1rem"}l.appendChild(n);
     if(right){l.appendChild(right)}const b=document.createElement("button");b.type="button";b.className="btn acct";b.textContent=btxt;if(fn)b.onclick=fn;else b.disabled=true;l.appendChild(b);return l};
   const lk=tkOn()&&srvHooks.lk?srvHooks.lk():0,ul=tkOn()&&srvHooks.ul?srvHooks.ul():0;
-  if(tk>0||lk>0||ul>0){const c=document.createElement("span");c.className="pr"+(drop?" tkdrop":"");c.textContent=tk+"장";const l=li(TICKET.name,c,"사용",tk>0?useTicket:null);l.querySelector("button").id="gc-go";l.classList.add("tkrow");tkMark(l.querySelector(".nm"));{const b10=document.createElement("button");b10.type="button";b10.className="btn acct";b10.id="gc-go10";b10.textContent="10장 사용";if(tk>=10)b10.onclick=useTicket10;else b10.disabled=true;l.appendChild(b10)}u.appendChild(l)}
+  if(tk>0||lk>0||ul>0){const c=document.createElement("span");c.className="pr"+(drop?" tkdrop":"");c.textContent=tk+"장";const l=li(TICKET.name,c,"사용",tk>0?()=>useTicket():null);l.querySelector("button").id="gc-go";l.classList.add("tkrow");tkMark(l.querySelector(".nm"));{const b10=document.createElement("button");b10.type="button";b10.className="btn acct";b10.id="gc-go10";b10.textContent="10장 사용";if(tk>=10)b10.onclick=()=>useTicket10();else b10.disabled=true;l.appendChild(b10)}u.appendChild(l)}
+  SEASONS.forEach(s=>{const n=srvHooks.stk(s.id);if(n<1){invStk[s.id]=0;return}const c=document.createElement("span");c.className="pr"+(invStk[s.id]>n?" tkdrop":"");invStk[s.id]=n;c.textContent=n+"장"; /* 3.10.9 시즌 한정 티켓 */
+    const l=li(s.name,c,"사용",()=>useTicket(s,l.querySelector("button")));l.classList.add("tkrow");l.dataset.ss=s.id;tkMark(l.querySelector(".nm"),s);const b10=document.createElement("button");b10.type="button";b10.className="btn acct";b10.textContent="10장 사용";if(n>=10)b10.onclick=()=>useTicket10(s,b10);else b10.disabled=true;l.appendChild(b10);u.appendChild(l)});
   [[lk,"행운의 징표","lk"],[ul,"불운의 징표","ul"]].forEach(([v,t,k])=>{if(v<1)return;const l=document.createElement("li");l.className="tok "+k;const n=document.createElement("span");n.className="nm";n.textContent=t;const c=document.createElement("span");c.className="pr";c.textContent=v+"개";l.append(n,c);u.appendChild(l)}); /* 3.5.36 징표는 티켓 칸 옆에 황금색·회색 */
   drawSkInv(li);
   /* 테마·글꼴·배경 사진은 설정에만 있어요(사용자 요청) */
   const et=$("inv-etc");et.innerHTML="";const nc=srvHooks.nc?srvHooks.nc():0;if(srvHooks.on&&srvHooks.on()&&!shopFree||nc>0){/* 로그인하면 0장이어도 보여요(제작자는 공짜라 있을 때만) */const c=document.createElement("span");c.className="pr";c.textContent=nc+"장";et.appendChild(li(NICKPASS.name,c,"쓰기",nc<1?null:()=>{$("inv").hidden=true;$("acct").click();setTimeout(()=>{try{$("lg-nick2").focus()}catch(e){}},50)}))}
   {const im=srvHooks.im?srvHooks.im():null;if(im!==null){const c=document.createElement("span");c.className="pr";c.textContent=im+"장";et.appendChild(li(INTRO.name,c,"쓰기",()=>{if(srvHooks.myCard)srvHooks.myCard()}))}}
-  if(owned("pc-arcade")&&srvHooks.myCard)et.appendChild(li("프로필 카드: 슈팅 아케이드",null,"쓰기",()=>srvHooks.myCard("d"))); /* 3.10.6 티켓으로 얻은 카드 디자인: 프로필 창에서 골라요 */
+  [["pc-arcade","프로필 카드: 슈팅 아케이드"],["pc-xmas","시즌 한정 프로필 카드: 크리스마스"]].forEach(([k,t])=>{if(owned(k)&&srvHooks.myCard)et.appendChild(li(t,null,"쓰기",()=>srvHooks.myCard("d")))}); /* 3.10.6 티켓으로 얻은 카드 디자인: 프로필 창에서 골라요 */
   {const rv=srvHooks.rv?srvHooks.rv():null;if(rv!==null){const c=document.createElement("span");c.className="pr";c.textContent=rv+"장";const l=li(REVIEW.name,c,"쓰기",rv<1?null:()=>{$("inv").hidden=true;$("rankbtn").click()});l.title="랭킹·친구 목록에서 닉네임을 눌러 프로필 카드에서 써요";et.appendChild(l)}}
   const cc=srvHooks.cc?srvHooks.cc():0;if(cc>0){const c=document.createElement("span");c.className="pr";c.textContent=cc+"장";et.appendChild(li("닉네임 색상 변경권",c,"사용",useColor))}
   const nx=$("inv-nx");nx.innerHTML=""; /* 3.6.4 닉네임 효과는 따로(무지개도 여기) */
   if(store.get("tt-egg",false)===true){const on=eggNick(),l=li("무지개",null,on?"빼기":"달기",async()=>{if(!srvHooks.eggoff)return;const j=await srvHooks.eggoff(on);if(!j||j.err){$("gc-res").textContent=(j&&j.err)||"서버 연결 실패";return}store.set("tt-eggoff",on);if(eggHook)eggHook();if(srvHooks.rank)srvHooks.rank();if(rankHook)rankHook();drawInv()},on);nx.appendChild(l)}
   { /* 3.6.1 닉네임 효과: 가진 것(제작자는 모두) 중 하나를 달고 빼요. 이름 칸에 그 효과를 미리 보여 줘요 */const cur=srvHooks.nfx?srvHooks.nfx():"";
     NFX.filter(x=>shopFree||owned(x.id)).forEach(x=>{const on=cur===x.id,l=li(x.name,null,on?"빼기":"달기",async()=>{if(!srvHooks.setNfx)return;const bt=l.querySelector("button");bt.disabled=true;const j=await srvHooks.setNfx(on?"":x.id);if(j&&j.err)$("gc-res").textContent=j.err;drawInv()},on);
-      const nm=l.querySelector(".nm");nm.textContent="";const pv=document.createElement("span");pv.className="nfx-pv";pv.textContent=(srvHooks.on&&srvHooks.on()?$("acct").textContent:"")||"닉네임";paintNick(pv,srvHooks.col?srvHooks.col():"",x.id);nm.append(x.name.replace("닉네임 효과: ","")+" ",pv);nx.appendChild(l)})}
+      const nm=l.querySelector(".nm");nm.textContent="";const pv=document.createElement("span");pv.className="nfx-pv";pv.textContent=(srvHooks.on&&srvHooks.on()?$("acct").textContent:"")||"닉네임";paintNick(pv,srvHooks.col?srvHooks.col():"",x.id);nm.append(x.name.replace(/^.*닉네임 효과: /,"")+" ",pv);nx.appendChild(l)})}
   /* 스킬 페이지(제작자 시험 중): 스킬 토큰·스킬 슬롯은 "스킬" 탭에만 */const skp=skOn()&&!!(srvHooks.on&&srvHooks.on());if(!skp)invPg="i";$("inv-tabs").hidden=!skp;$("inv-tab-i").setAttribute("aria-pressed",String(invPg==="i"));$("inv-tab-s").setAttribute("aria-pressed",String(invPg==="s"));
   {const si=invPg==="s",sk=$("inv-sk");$("inv-sk-l").hidden=sk.hidden=!si||!skp||!sk.children.length;$("inv-sks-l").hidden=$("inv-sks").hidden=!si||!skp}
   [["inv-tk-l",u],["inv-nx-l",nx],["inv-etc-l",et]].forEach(([l,x])=>{$(l).hidden=x.hidden=invPg!=="i"||!x.children.length});
@@ -2490,7 +2502,7 @@ async function useColor(){if(!srvHooks.ncolor){$("gc-res").textContent="로그�
     try{const fx=tkFx("색상 변경권",j.col,old);await wait(900);await fx.burst(($("acct").textContent||"").trim()||"닉네임",true)}finally{srvHooks.apply(j);drawInv();if(rankHook)rankHook()}}finally{blk.remove()}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function tkFx(label,col,prev){const dv=(c,x)=>{const e=document.createElement("div");e.className=c;if(x!=null)e.textContent=x;return e};const box=$("inv"),old=box.querySelector(".tkfx");if(old)old.remove();
-  const f=dv("tkfx");if(label===SKTICKET.name)f.classList.add("sk");if(col){f.classList.add("lose","colr");f.style.setProperty("--fxc",col);if(colOk(prev))f.style.setProperty("--fxt",prev)} /* 티켓 모양은 예전 닉네임 색, 터질 때 고리·글자는 새 색 */f.setAttribute("aria-hidden","true");f.append(dv("tkfx-r"));
+  const f=dv("tkfx");if(label===SKTICKET.name)f.classList.add("sk");if(SEASONS.some(s=>s.name===label))f.classList.add("ss");if(col){f.classList.add("lose","colr");f.style.setProperty("--fxc",col);if(colOk(prev))f.style.setProperty("--fxt",prev)} /* 티켓 모양은 예전 닉네임 색, 터질 때 고리·글자는 새 색 */f.setAttribute("aria-hidden","true");f.append(dv("tkfx-r"));
   for(let i=0;i<12;i++){const a=i/12*Math.PI*2+Math.random()*.4,d=90+Math.random()*70,sp=dv("tkfx-s");sp.style.setProperty("--dx",Math.round(Math.cos(a)*d)+"px");sp.style.setProperty("--dy",Math.round(Math.sin(a)*d)+"px");f.append(sp)}
   const t=dv("tkfx-t",label||TICKET.name),p=dv("tkfx-p");f.append(t,p);box.append(f);
   return {async rare(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;f.classList.add("rare");await wait(2000); /* 3.7.21 두 번째(더 빠른) 단계 빼고 첫 떨림만 2초 */
@@ -2498,24 +2510,24 @@ function tkFx(label,col,prev){const dv=(c,x)=>{const e=document.createElement("d
     async burst(name,lose){if(lose)f.classList.add("lose");const rr=f.classList.contains("rare");f.classList.add("go");await wait(rr?600:420);p.textContent=name;f.classList.add("show");await wait(rr?(lose?1600:2600):lose?700:1300);f.classList.add("out");await wait(350);f.remove()},
     stop(){f.classList.add("out");setTimeout(()=>f.remove(),350)}}}
 // 3.7.22 상품 하나를 이펙트로 보여 줘요(1장 사용·10장 사용 같이 씀). 귀한 상품은 길게 떨고, 랜덤 포인트·꽝은 회색
-const tkRare=pz=>{const gi=GACHA.find(g=>g.id===pz.id)||{};return pz.id==="rp1"||pz.id==="pt1000"||["sp-theme","sp-font","nick-fx","pcard"].includes(gi.grp)||gi.lk>0||gi.ul>0||pz.lk>0||pz.ul>0};
+const tkRare=pz=>{const gi=GACHA.find(g=>g.id===pz.id)||{};return /^s\d+-/.test(String(pz.id||""))||pz.id==="rp1"||pz.id==="pt1000"||["sp-theme","sp-font","nick-fx","pcard"].includes(gi.grp)||gi.lk>0||gi.ul>0||pz.lk>0||pz.ul>0};
 const tkLose=pz=>!!pz.none||pz.id==="none"||!!pz.rp||/^rp\d+$/.test(String(pz.id||"")); /* 3.5.36 랜덤 포인트는 꽝 이펙트(3.5.38 예전 서버라 rp 표시가 없어도 id로 알아봐요) */
 async function tkReveal(fx,pz){const nm=pz.name||pz.id||"?";if(tkRare(pz))await fx.rare();return fx.burst(nm,tkLose(pz))}
 function tkBlock(){const blk=document.createElement("div");blk.className="tkblock";blk.setAttribute("aria-hidden","true");const stopEv=e=>{e.preventDefault();e.stopPropagation()};["pointerdown","click","touchstart","contextmenu"].forEach(t=>blk.addEventListener(t,stopEv,{passive:false}));document.body.appendChild(blk);return blk}
-async function useTicket(){if(!srvHooks.gacha){$("gc-res").textContent="로그인해야 쓸 수 있어요";return}const r=$("gc-res"),b=$("gc-go");if(b)b.disabled=true;r.classList.remove("pop");r.textContent="";
+async function useTicket(ss,bt){if(!srvHooks.gacha){$("gc-res").textContent="로그인해야 쓸 수 있어요";return}const r=$("gc-res"),b=bt||$("gc-go");if(b)b.disabled=true;r.classList.remove("pop");r.textContent="";
   // 티켓을 여는 동안은 화면 전체 터치·클릭을 막아요(끝나면 풀어요)
   const blk=tkBlock();
   try{
-  achHold=[];const fx=tkFx(),[j]=await Promise.all([srvHooks.gacha(),wait(900)]);
+  achHold=[];const fx=tkFx(ss?ss.name:""),[j]=await Promise.all([srvHooks.gacha(1,ss&&ss.id),wait(900)]);
   if(!j||j.err){fx.stop();r.textContent=(j&&j.err)||"서버 연결 실패";drawInv();return}
   const pz=j.prize||{};const done=tkReveal(fx,pz);drawInv();try{shopSkins();applyFont()}catch(e){}await wait(420); // 결과는 이펙트에서만 보여 줘요(아래 "결과:" 줄은 뺌)
   drawList();applyBg();drawShop();await done}finally{blk.remove();const q=achHold||[];achHold=null;if(q.length)achToast(q)}}
 // 3.7.22 10장 사용: 서버가 한 번에 10번 뽑고, 화면에 티켓 10장이 깔려요. 하나씩 누르면 그 티켓이 원래 이펙트로 열려요. 다 열면 닫기
-async function useTicket10(){if(!srvHooks.gacha){$("gc-res").textContent="로그인해야 쓸 수 있어요";return}const r=$("gc-res");r.textContent="";const b10=$("gc-go10");if(b10)b10.disabled=true;
-  const blk=tkBlock();let j;achHold=[];try{j=await srvHooks.gacha(10)}finally{blk.remove()}
+async function useTicket10(ss,bt){if(!srvHooks.gacha){$("gc-res").textContent="로그인해야 쓸 수 있어요";return}const r=$("gc-res");r.textContent="";const b10=bt||$("gc-go10");if(b10)b10.disabled=true;
+  const blk=tkBlock();let j;achHold=[];try{j=await srvHooks.gacha(10,ss&&ss.id)}finally{blk.remove()}
   if(!j||j.err||!Array.isArray(j.prizes)){r.textContent=(j&&j.err)||"서버 연결 실패";const q=achHold||[];achHold=null;if(q.length)achToast(q);drawInv();return}
   drawInv();try{shopSkins();applyFont()}catch(e){}drawList();applyBg();drawShop();
-  tk10Open(j.prizes,TICKET.name,"",tkRare,tkLose,pz=>pz.name||pz.id||"?",()=>{const q=achHold||[];achHold=null;if(q.length)achToast(q);drawInv()})}
+  tk10Open(j.prizes,ss?ss.name:TICKET.name,ss?"ss":"",tkRare,tkLose,pz=>pz.name||pz.id||"?",()=>{const q=achHold||[];achHold=null;if(q.length)achToast(q);drawInv()})}
 // 10장 깔기(뽑기 티켓·스킬 티켓 같이 써요): 하나씩 누르면 그 자리에서 열려요. 다 열면 닫기
 function tk10Open(list,label,cls,isRare,isLose,nameOf,onClose){
   const box=$("inv"),old=box.querySelector(".tk10");if(old)old.remove();const g=document.createElement("div");g.className="tk10";g.setAttribute("role","dialog");g.setAttribute("aria-label",label+" "+list.length+"장");
@@ -3522,7 +3534,7 @@ function dailyText(day){const n=dayNum(day);if(DAILY_FIX[day])return DAILY_FIX[d
   if(DAILY_CUSTOM&&DAILY_CUSTOM.list.length&&day>=DAILY_CUSTOM.start){const L=DAILY_CUSTOM.list,k=n-dayNum(DAILY_CUSTOM.start);return L[((k%L.length)+L.length)%L.length]}
   return DAILY_POOL[DAILY_ORDER[((n%DAILY_POOL.length)+DAILY_POOL.length)%DAILY_POOL.length]]}
 // 서버(3.5.16): 포인트 랭킹은 클라우드플레어 워커 서버가 계산해요. 연습 시작 때 시작 표를 받고, 끝나면 친 글을 보내요
-const srvHooks={start:null,run:null,buy:null,wx:null,fb:null,gacha:null,tk:()=>0};
+const srvHooks={start:null,run:null,buy:null,wx:null,fb:null,gacha:null,tk:()=>0,stk:()=>0,ssOk:fn=>fn(false)};
 const dailyHooks={start:null,finish:null,preset:null};
 const vsHooks={prog:null,finish:null,pick:null,leave:null,picking:false};
 // 위쪽 바 삼선 메뉴: 누르면 열고 닫아요. 메뉴 안 버튼을 누르거나 바깥을 누르면 닫혀요
@@ -3597,7 +3609,7 @@ async function initCloud(){if(!FB_CONFIG)return;
   // 랭킹: rank/{uid} 에 닉네임과 포인트만 공개로 올려요 (모두 읽기, 본인만 쓰기)
   let lastRank="";
   // 서버(3.5.16~): 포인트·상점·업적은 워커 서버(pts/{uid})가 정해요. 랭킹 문서는 서버 값(SRV)만 쓸 수 있어요(규칙)
-  const API="https://whitetigertype.suchanunity.workers.dev",SRV={tot:null,al:[],inv:[],egg:false,bst:0,frozen:null,nick:null,tk:0,nc:0,cc:0,col:"",lk:0,ul:0,nfx:"",s8:{},skt:0,skk:{},sks:[],ska:0};
+  const API="https://whitetigertype.suchanunity.workers.dev",SRV={tot:null,al:[],inv:[],egg:false,bst:0,frozen:null,nick:null,tk:0,nc:0,cc:0,col:"",lk:0,ul:0,nfx:"",s8:{},stk:{},skt:0,skk:{},sks:[],ska:0};
   async function api(p,b){const u=auth.currentUser;if(!u)return null;try{const tk=await u.getIdToken(),r=await fetch(API+p,{method:"POST",headers:{authorization:"Bearer "+tk,"content-type":"application/json"},body:JSON.stringify(b||{})});let j=null;try{j=await r.json()}catch(e){}return r.ok?j:{err:(j&&j.err)||"서버 오류",code:r.status}}catch(e){return null}}
   // 생존자(3.10.2): 시작할 때 서버 표를 받고(svtk), 11단계에 닿으면 보여 줘요. 못 받으면 tt-sv에 남겨 두고 다음 로그인이나 다음 판에 다시 해요
   const svGet=()=>{const v=store.get("tt-sv",{});return v&&typeof v==="object"&&!Array.isArray(v)&&v.u===uid?v:{}};
@@ -3605,7 +3617,7 @@ async function initCloud(){if(!FB_CONFIG)return;
   srvHooks.svGo=()=>{if(!srvOn()||(achHas("s-10")&&!svGet().at))return;const me=uid;svClaim();api("/surv",{act:"go"}).then(j=>{if(me===uid&&j&&j.svtk){const v=svGet();if(!v.at||!v.tk)store.set("tt-sv",{...v,u:me,tk:j.svtk})}})};
   srvHooks.svWin=()=>{if(!uid||SRV.al.includes("s-10"))return;const v=svGet();store.set("tt-sv",{u:uid,at:v.at||Date.now(),tk:v.tk||""});svClaim()};
   // 서버가 준 값을 사이트에 반영: 포인트·산 것·업적(서버가 준 것만 남아요)
-  function srvApply(j){if(!j||j.err)return;if(j.att&&typeof j.att==="object"&&!Array.isArray(j.att)){SRV.att=j.att;try{if(REC_AT&&!$("rec").hidden)drawAtt()}catch(e){}}if(j.s8&&typeof j.s8==="object"&&!Array.isArray(j.s8))SRV.s8=j.s8; /* 3.6.18 실력 점수 기록 */if(Number.isFinite(j.tot)){ /* 스킬: 서버 값(처음 읽은 문서엔 없을 수도) */SRV.skt=Math.floor(Number(j.skt)||0);const K={},x=j.skk&&typeof j.skk==="object"?j.skk:{};for(const k in x)if(/^[123]-[123]$/.test(k)&&Math.floor(Number(x[k]))>0)K[k]=Math.floor(Number(x[k]));SRV.skk=K;SRV.sks=(Array.isArray(j.sks)&&j.sks.length?j.sks:[{}]).slice(0,10).map(o=>{const r={};[3,2,1].forEach(g=>{const v=Math.floor(Number(o&&o["g"+g])||0);r["g"+g]=v>=1&&v<=3?v:0});return r});const a=Math.floor(Number(j.ska)||0);SRV.ska=a>=0&&a<SRV.sks.length?a:0;
+  function srvApply(j){if(!j||j.err)return;if(j.att&&typeof j.att==="object"&&!Array.isArray(j.att)){SRV.att=j.att;try{if(REC_AT&&!$("rec").hidden)drawAtt()}catch(e){}}if(j.s8&&typeof j.s8==="object"&&!Array.isArray(j.s8))SRV.s8=j.s8; /* 3.6.18 실력 점수 기록 */if(Number.isFinite(j.tot)){ /* 시즌 한정 티켓 */{const K={},x=j.stk&&typeof j.stk==="object"?j.stk:{};for(const k in x)if(/^s\d+$/.test(k)&&Math.floor(Number(x[k]))>0)K[k]=Math.floor(Number(x[k]));SRV.stk=K}/* 스킬: 서버 값(처음 읽은 문서엔 없을 수도) */SRV.skt=Math.floor(Number(j.skt)||0);const K={},x=j.skk&&typeof j.skk==="object"?j.skk:{};for(const k in x)if(/^[123]-[123]$/.test(k)&&Math.floor(Number(x[k]))>0)K[k]=Math.floor(Number(x[k]));SRV.skk=K;SRV.sks=(Array.isArray(j.sks)&&j.sks.length?j.sks:[{}]).slice(0,10).map(o=>{const r={};[3,2,1].forEach(g=>{const v=Math.floor(Number(o&&o["g"+g])||0);r["g"+g]=v>=1&&v<=3?v:0});return r});const a=Math.floor(Number(j.ska)||0);SRV.ska=a>=0&&a<SRV.sks.length?a:0;
     SRV.tot=j.tot;SRV.frozen=null;store.set("tt-tot",j.tot)}
     if(Number.isFinite(j.pt)){store.set("tt-pt",j.pt);showPts()}
     if(Array.isArray(j.inv)){SRV.inv=j.inv.slice();store.set("tt-inv",j.inv.slice())}
@@ -3639,12 +3651,14 @@ async function initCloud(){if(!FB_CONFIG)return;
       if(j.bot)try{const r=$("result-sub");r.textContent=r.textContent.replace(/포인트: \+\d+/,"포인트: +0")+"  ·  기록 제외"}catch(e){}
       if(Array.isArray(j.found)&&j.found.length){const m={egg:"✦",snow:"❄",rain:"☂",piano:"♪"};try{$("result-sub").textContent+=j.found.map(k=>m[k]?"  ·  "+m[k]:"").join("")}catch(e){}}}return j})};
   let buying=false; // 구매 요청이 끝나기 전에 또 누르면 무시해요(겹치면 서버에서 실패할 수 있어서)
-  srvHooks.buy=(it,n)=>{if(!srvOn())return false;const m=$("shop-msg");if(buying){m.textContent="구매 중";return true}buying=true;m.textContent="구매 중";const tk0=SRV.tk||0,sk0=SRV.skt||0;
-    api("/buy",n>1?{id:it.id,n}:{id:it.id}).then(j=>{buying=false;if(j&&!j.err){srvApply(j);const got=it.id===TICKET.id&&Number.isFinite(j.tk)?j.tk-tk0:0;m.textContent=it.id===SKTICKET.id&&Number.isFinite(j.skt)?it.name+" "+(j.skt-sk0)+"장 구매 완료"+(n>1&&j.skt-sk0<n?" (서버가 예전 버전이라 "+(j.skt-sk0)+"장만)":""):it.id===TICKET.id?it.name+" "+got+"장 구매 완료"+(n>1&&got<n?" (서버가 예전 버전이라 "+got+"장만)":""):it.name+" 구매 완료";drawList();applyBg();drawShop()}else m.textContent=(j&&j.err)||"서버 연결 실패"});return true};
+  srvHooks.buy=(it,n)=>{if(!srvOn())return false;const m=$("shop-msg");if(buying){m.textContent="구매 중";return true}buying=true;m.textContent="구매 중";const tk0=SRV.tk||0,sk0=SRV.skt||0,ss0=(SRV.stk||{})[it.id]||0,isS=SEASONS.some(s=>s.id===it.id);
+    api("/buy",n>1?{id:it.id,n}:{id:it.id}).then(j=>{buying=false;if(j&&!j.err){srvApply(j);const got=it.id===TICKET.id&&Number.isFinite(j.tk)?j.tk-tk0:0;m.textContent=isS?it.name+" "+((SRV.stk[it.id]||0)-ss0)+"장 구매 완료":it.id===SKTICKET.id&&Number.isFinite(j.skt)?it.name+" "+(j.skt-sk0)+"장 구매 완료"+(n>1&&j.skt-sk0<n?" (서버가 예전 버전이라 "+(j.skt-sk0)+"장만)":""):it.id===TICKET.id?it.name+" "+got+"장 구매 완료"+(n>1&&got<n?" (서버가 예전 버전이라 "+got+"장만)":""):it.name+" 구매 완료";drawList();applyBg();drawShop()}else m.textContent=(j&&j.err)||"서버 연결 실패"});return true};
   srvHooks.wx=(lat,lon)=>{if(!srvOn())return;api("/wx",{lat,lon}).then(j=>{if(j&&!j.err)srvApply(j)})};
   srvHooks.gst=()=>srvOn()?{inv:Array.isArray(SRV.inv)?SRV.inv:[],cc:SRV.cc||0,nc:SRV.nc||0,rv:SRV.rv||0,im:SRV.im||0}:null; /* 3.7.17 확률표가 내 상태로 계산 */srvHooks.tk=()=>srvOn()?SRV.tk:0;srvHooks.att=()=>srvOn()&&SRV.att?SRV.att:{};srvHooks.rv=()=>srvOn()?(Number(SRV.rv)||0):null;srvHooks.im=()=>srvOn()?(Number(SRV.im)||0):null;srvHooks.intro=t=>api("/intro",{t}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.card=o=>api("/card",o);srvHooks.fame=(to,act)=>api("/fame",{act,to}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.nc=()=>srvOn()?SRV.nc:0;srvHooks.nfx=()=>srvOn()?SRV.nfx:"";srvHooks.setNfx=id=>api("/nfx",{id}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.lk=()=>srvOn()?SRV.lk:0;srvHooks.ul=()=>srvOn()?SRV.ul:0;srvHooks.cc=()=>srvOn()?SRV.cc:0;srvHooks.col=()=>srvOn()?SRV.col:"";srvHooks.ncolor=()=>api("/ncolor",{});srvHooks.apply=j=>{if(j&&!j.err)srvApply(j)}; /* 3.6.8: 색은 연출이 끝난 뒤 apply로 적용 */srvHooks.on=()=>srvOn();srvHooks.rank=()=>{lastRank="";pushRank().catch(()=>{})};srvHooks.eggoff=off=>api("/eggoff",{off}).then(j=>{if(j&&!j.err)srvApply(j);return j});
   srvHooks.skt=()=>srvOn()?SRV.skt:0;srvHooks.skk=()=>srvOn()?SRV.skk:{};srvHooks.sks=()=>srvOn()?SRV.sks:[];srvHooks.ska=()=>srvOn()?SRV.ska:0;srvHooks.skill=o=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/skill",o).then(j=>{if(j&&!j.err)srvApply(j);return j})};
-  srvHooks.gacha=n=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/gacha",n>1?{n}:{}).then(j=>{if(j&&!j.err)srvApply(j);return j})};
+  srvHooks.stk=id=>srvOn()?(SRV.stk[id]||0):0;
+  {let ok=null,ing=null;srvHooks.ssOk=fn=>{if(ok)return fn(true);if(!ing)ing=fetch(API).then(r=>r.json()).then(j=>{ok=!!(j&&j.seasons)},()=>{}).then(()=>{ing=null});ing.then(()=>fn(!!ok))}} /* 서버에 시즌 코드가 들어가기 전에는 시즌 티켓을 안 보여요 */
+  srvHooks.gacha=(n,ss)=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/gacha",{...(n>1?{n}:{}),...(ss?{s:ss}:{})}).then(j=>{if(j&&!j.err)srvApply(j);return j})};
   srvHooks.fb=()=>{if(!srvOn())return;api("/fb",{}).then(j=>{if(j&&!j.err)srvApply(j)})};
   // 3.5.21 사용자 관리(관리자만): 서버 /admin으로 찾기·닉네임 바꾸기·업적 회수·차단
   {const mgMsg=t=>{$("mg-msg").textContent=t||""},mgOut=$("mg-out"),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
