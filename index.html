@@ -490,7 +490,7 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 .pc-card .pc-art:has(.pc-in:not([hidden])){padding-top:calc(var(--cw)*.074);padding-bottom:calc(var(--cw)*.02)}
 .pc-in{position:relative;max-width:60%;font-size:calc(var(--cw)*.031);line-height:1.4;text-align:center;color:rgba(255,255,255,.85);overflow-wrap:anywhere;text-wrap:balance}.pc-in[hidden]{display:none} /* 3.10.4 자기소개 */
 .pc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--cw)*.022) calc(var(--cw)*.04);margin:0;padding:calc(var(--cw)*.04) calc(var(--cw)*.06) calc(var(--cw)*.045)} /* 2026-12-16 사용자 "아래 요소를 칸 나누지 말고 사진 같은 느낌으로": 아이콘 + 글, 두 줄 두 칸, 나누는 선 없음 */
-.pc-g>div{display:flex;align-items:center;gap:calc(var(--cw)*.022);min-width:0;font-size:calc(var(--cw)*.036);line-height:1.5;white-space:nowrap}
+.pc-g>div{display:flex;align-items:center;gap:calc(var(--cw)*.022);min-width:0;font-size:calc(var(--cw)*.036*var(--pc-k,1));line-height:calc(var(--cw)*.054);white-space:nowrap} /* --pc-k: 잘리는 항목이 있으면 pcBuild의 fit이 1보다 작게(네 항목 같이). 줄 높이는 그대로라 자리는 안 바뀜 */
 .pc-g svg{flex:none;width:calc(var(--cw)*.054);height:calc(var(--cw)*.054);color:rgba(255,255,255,.82)}
 .pc-g dt{color:var(--pc-m);margin:0}
 .pc-g dd{margin:0;font-family:var(--display);color:#fff;overflow:hidden;text-overflow:ellipsis}
@@ -730,7 +730,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.10.6</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.10.7</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -3119,7 +3119,7 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     {id:"heart",n:"최대 체력",max:5,d:()=>"최대 체력 +1, 1 회복"},
     {id:"wis",off:1,n:"지혜",max:5,d:l=>"경험치 +"+(25*l)+"%"},
     {id:"heal",n:"회복",max:0,d:()=>"체력 2 회복"},
-    {id:"t11",tk:"1-1",n:"1급 1번",max:1,d:()=>"단어 앞에 마침표(.)를 붙여 치면 대상 즉사, "+KILLCD/1000+"초마다 한 번"},
+    {id:"t11",tk:"1-1",n:"1급 1번",max:1,d:()=>"단어 앞에 마침표(.)를 붙여 치면 대상 즉사(보스 제외), "+KILLCD/1000+"초마다 한 번"},
     {id:"t31",tk:"3-1",n:"3급 1번",max:3,d:l=>"공격할 때마다 다른 적 "+l+"마리에게 추가 탄환(기본 공격의 절반)"},
     {id:"t32",tk:"3-2",n:"3급 2번",max:3,d:l=>"공격할 때마다 파동, 둘레 "+WAVE+" 안의 적에게 피해 "+wvD(l)},
     {id:"t33",tk:"3-3",n:"3급 3번",max:3,d:l=>"공격한 적이 그 뒤로 받는 피해 +"+50*l+"%"}].filter(c=>!c.off);
@@ -3307,9 +3307,9 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
   function open(){stop();colors();reset();ui();loop()}
   function word(t){if(!G.on)return false;
     if(G.pick){const i=Number(t)-1,id=G.pick[i]||G.pick.find(id=>CD[id].n.replace(/\s/g,"")===t.replace(/\s/g,""));return id?choose(id):false}
-    const raw=t,dot=cl("t11")>0&&/^\../.test(t);if(dot)t=t.slice(1); // 마침표를 붙이면 즉사(쿨타임이면 보통 공격)
+    const raw=t,dot=cl("t11")>0&&/^\../.test(t);if(dot)t=t.slice(1); // 마침표를 붙이면 즉사(쿨타임이거나 보스면 보통 공격, 보스에게 못 씀은 2026-12-25 사용자)
     if(G.ch&&t===G.ch.w){G.keys+=keys(raw);breakCh();return true}
-    const c=alive().filter(e=>e.w===t).sort((a,b)=>a.r-b.r)[0];if(!c)return false;G.keys+=keys(raw);attack(c,dot&&!c.shot&&G.el>=G.kT);return true}
+    const c=alive().filter(e=>e.w===t).sort((a,b)=>a.r-b.r)[0];if(!c)return false;G.keys+=keys(raw);attack(c,dot&&!c.shot&&!c.boss&&G.el>=G.kT);return true}
   {const inp=$("df-in");let bz=0,bt=0;const bad=()=>{inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");clearTimeout(bt);bt=setTimeout(()=>inp.classList.remove("bad"),600)};
     const clr=()=>{bz=1;setTimeout(()=>{inp.value="";G.typed="";bz=0},0)};
     const go=()=>{const t=inp.value.trim();if(!t){if(inp.value)inp.value="";G.typed="";return}if(!word(t))bad();clr()};
@@ -3615,8 +3615,13 @@ async function initCloud(){if(!FB_CONFIG)return;
     const val={b:async()=>{const v=await rP||{},b=Math.floor(Number(v.b)||0);return b?String(b):"—"},pt:async()=>{const v=await rP||{};return pcFmt(Math.floor(Number(me&&SRV.tot!==null?SRV.tot:v.pt)||0))},ach:async()=>{const v=await rP||{};return (Array.isArray(v.a)?v.a.filter(k=>ACH.some(x=>x.id===k)).length:0)+"/"+ACH.length},
       fame:async()=>{await fP;return pcFmt(K.fm)},sk:async()=>{const v=await skD();return v&&Number(v.sc)>0&&Number(v.n)>=SK_N?String(Math.round(Number(v.sc))):"—"},rk:async()=>{const v=await rP;return v?await pcAbove("rank","pt",Number(v.pt)||0)+"위":"—"},
       rksk:async()=>{const v=await skD();return v&&Number(v.sc)>0&&Number(v.n)>=SK_N?await pcAbove("skill","sc",Number(v.sc))+"위":"—"},rkfm:async()=>{await fP;return K.fm>0?await pcAbove("fame","fm",K.fm)+"위":"—"}};
-    K.draw=()=>{const my=++run;g.textContent="";K.cfg.it.forEach(k=>{const d=PC_IT.find(x=>x[0]===k),w=E("div"),dd=E("dd",null,"…");w.dataset.ic=d[3];w.dataset.k=k;w.append(E("dt",null,d[2]+" :"),dd);g.appendChild(w);val[k]().then(t=>{if(my===run)dd.textContent=t},()=>{if(my===run)dd.textContent="—"})});pcDress(cd,K.cfg.d)};
-    K.set=c=>{K.cfg={d:c.d,it:c.it.slice()};K.draw()};K.setIntro=t=>{K.intro=[...String(t||"")].slice(0,INTRO_MAX).join("");inn.textContent=K.intro;inn.hidden=!K.intro};K.setFame=n=>{K.fm=n;const e=g.querySelector('[data-k="fame"] dd');if(e)e.textContent=pcFmt(n)};
+    // 3.10.7 아래 항목이 칸을 넘치면 네 항목 글자를 같은 비율로 줄여요(잘리지 않게). 값·디자인·카드 크기·글꼴이 바뀔 때마다 다시 재요
+    let fw=0;const wd=e=>{const q=document.createRange();q.selectNodeContents(e);return q.getBoundingClientRect().width},fit=()=>{if(!g.isConnected||!g.clientWidth)return;let k=1;
+      for(let i=0;i<4;i++){g.style.setProperty("--pc-k",k);let m=1;g.querySelectorAll(":scope>div").forEach(w=>{const [ic,t,d]=w.children;if(!d)return;const a=w.getBoundingClientRect().right-ic.getBoundingClientRect().right-2*parseFloat(getComputedStyle(w).columnGap),n=wd(t)+wd(d);if(n>a-.5)m=Math.min(m,(a-1)/n)});if(m>=1)break;k=Math.max(.4,k*m)}
+      if(!fw&&document.fonts&&document.fonts.status==="loading"){fw=1;document.fonts.ready.then(()=>{fw=0;fit()})}};
+    if(window.ResizeObserver)new ResizeObserver(fit).observe(g);
+    K.draw=()=>{const my=++run;g.textContent="";K.cfg.it.forEach(k=>{const d=PC_IT.find(x=>x[0]===k),w=E("div"),dd=E("dd",null,"…");w.dataset.ic=d[3];w.dataset.k=k;w.append(E("dt",null,d[2]+" :"),dd);g.appendChild(w);val[k]().then(t=>{if(my===run){dd.textContent=t;fit()}},()=>{if(my===run){dd.textContent="—";fit()}})});pcDress(cd,K.cfg.d);fit()};
+    K.set=c=>{K.cfg={d:c.d,it:c.it.slice()};K.draw()};K.setIntro=t=>{K.intro=[...String(t||"")].slice(0,INTRO_MAX).join("");inn.textContent=K.intro;inn.hidden=!K.intro};K.setFame=n=>{K.fm=n;const e=g.querySelector('[data-k="fame"] dd');if(e){e.textContent=pcFmt(n);fit()}};
     K.ready=fP.then(v=>{v=v||{};K.fm=Math.trunc(Number(v.fm)||0);K.cfg=pcCfg(v);K.setIntro(typeof v.intro==="string"?v.intro:"");K.draw()},()=>{K.draw()});
     rP.then(v=>{v=v||{};nm.textContent=String((me&&nick)||v.nick||"이름 없음");if(me?eggNick():v.egg===true)nm.classList.add("egg");paintNick(nm,me?SRV.col:v.c,me?SRV.nfx:v.fx);addTtl(nm,typeof v.tt==="string"?v.tt:"");const f=me?(nfxOk(SRV.nfx)?SRV.nfx:eggNick()?"egg":""):(nfxOk(v.fx)?v.fx:v.egg===true?"egg":"");if(f)nb.classList.add("rfx-"+f);const c=me?SRV.col:v.c;if(colOk(c))nb.style.setProperty("--nc",c)}).catch(()=>{nm.textContent="불러오지 못했어요"});
     return K}
