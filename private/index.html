@@ -482,30 +482,28 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 @media (prefers-reduced-motion:reduce){.pc-card{animation:none}}
 .pc-x{position:absolute;right:calc(var(--cw)*.02);top:calc(var(--cw)*.012);z-index:2;background:none;border:0;color:var(--pc-m);font-size:1.25rem;line-height:1;cursor:pointer;padding:4px 8px}.pc-x:hover{color:#fff}
 .pc-art{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--cw)*.05) calc(var(--cw)*.06) calc(var(--cw)*.03);border-bottom:1px solid var(--pc-l);background:#121315}
-.pc-hd{position:absolute;left:calc(var(--cw)*.045);top:calc(var(--cw)*.035);font-family:var(--display);font-size:calc(var(--cw)*.026);letter-spacing:.16em;color:var(--pc-m)}
+.pc-hd{position:absolute;left:calc(var(--cw)*.045);top:calc(var(--cw)*.035);font-family:var(--display);font-size:calc(var(--cw)*.026);letter-spacing:.16em;line-height:1.3;color:var(--pc-m)}
 .pc-nb{width:fit-content;min-width:58%;max-width:100%;display:flex;align-items:center;justify-content:center;padding:calc(var(--cw)*.012) calc(var(--cw)*.04);border:1px solid var(--pc-l);background:rgba(255,255,255,.03)} /* 닉네임 칸: 랭킹 줄처럼 닉네임 효과 배경(rfx-*)이 이 칸 안에만 */
-.pc-nm{max-width:100%;font-size:calc(var(--cw)*.048);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.pc-nm{max-width:100%;font-size:calc(var(--cw)*.048);line-height:1.5;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .pc-nm .ttl{font-size:calc(var(--cw)*.03);vertical-align:3px}
 .pc-art{flex-direction:column;gap:calc(var(--cw)*.018)}
 .pc-card .pc-art:has(.pc-in:not([hidden])){padding-top:calc(var(--cw)*.074);padding-bottom:calc(var(--cw)*.02)}
-.pc-in{position:relative;max-width:86%;font-size:calc(var(--cw)*.031);line-height:1.4;text-align:center;color:rgba(255,255,255,.85);overflow-wrap:anywhere;text-wrap:balance}.pc-in[hidden]{display:none} /* 3.10.4 자기소개 */
-.pc-ini{flex:1 1 100%;min-width:0;box-sizing:border-box;background:#0A0B0D;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:0;padding:8px 10px;font:inherit;font-size:16px}.pc-ini:focus{outline:none;border-color:#fff}
-.pc-card[data-design="arcade"] .pc-in{max-width:56%;font-family:'Galmuri11',var(--body);font-size:calc(var(--cw)*.0285);color:#EEF2FF}
-.pc-g{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--cw)*.022) calc(var(--cw)*.04);margin:0;padding:calc(var(--cw)*.04) calc(var(--cw)*.06) calc(var(--cw)*.045)} /* 2026-12-16 사용자 "아래 요소를 칸 나누지 말고 사진 같은 느낌으로": 아이콘 + 글, 두 줄 두 칸, 나누는 선 없음 */
-.pc-g>div{display:flex;align-items:center;gap:calc(var(--cw)*.022);min-width:0;font-size:calc(var(--cw)*.036);white-space:nowrap}
+.pc-in{position:relative;max-width:60%;font-size:calc(var(--cw)*.031);line-height:1.4;text-align:center;color:rgba(255,255,255,.85);overflow-wrap:anywhere;text-wrap:balance}.pc-in[hidden]{display:none} /* 3.10.4 자기소개 */
+.pc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--cw)*.022) calc(var(--cw)*.04);margin:0;padding:calc(var(--cw)*.04) calc(var(--cw)*.06) calc(var(--cw)*.045)} /* 2026-12-16 사용자 "아래 요소를 칸 나누지 말고 사진 같은 느낌으로": 아이콘 + 글, 두 줄 두 칸, 나누는 선 없음 */
+.pc-g>div{display:flex;align-items:center;gap:calc(var(--cw)*.022);min-width:0;font-size:calc(var(--cw)*.036);line-height:1.5;white-space:nowrap}
 .pc-g svg{flex:none;width:calc(var(--cw)*.054);height:calc(var(--cw)*.054);color:rgba(255,255,255,.82)}
 .pc-g dt{color:var(--pc-m);margin:0}
 .pc-g dd{margin:0;font-family:var(--display);color:#fff;overflow:hidden;text-overflow:ellipsis}
-/* 카드 디자인 "슈팅 아케이드"(2026-12-25 사용자): 명함 틀은 그대로, 위 칸에 별·도트 적·우주선, 글자는 갈무리 */
+/* 카드 디자인(data-design): 자리·크기(여백, 글자 크기, 줄 높이, 칸 너비)는 모든 디자인이 똑같아요(2026-12-25 사용자). 디자인마다 바꾸는 건 색·글꼴·그림만 */
 .pc-card[data-design="arcade"]{--pc-l:#7DF9FF;--pc-m:#A79FD6;background:#0A071C;box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 22px rgba(125,249,255,.22)}
-.pc-card[data-design="arcade"] .pc-art{background:#05030F;border-bottom:0;padding-bottom:calc(var(--cw)*.075)}
+.pc-card[data-design="arcade"] .pc-art{background:#05030F;border-bottom-color:transparent;background-clip:padding-box}
+.pc-card[data-design="arcade"] .pc-art::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:repeating-linear-gradient(90deg,#3A2F78 0 8px,transparent 8px 12px)}
 .pc-card[data-design="arcade"] .pc-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pc-card[data-design="arcade"] .pc-hd{font-family:'Galmuri11',var(--body);font-weight:700;letter-spacing:.08em;color:#FF5FD2}
-.pc-card[data-design="arcade"] .pc-nb{position:relative;min-width:50%;max-width:64%;background-color:#0A071C;box-shadow:0 0 0 calc(var(--cw)*.0095) #05030F}
-.pc-card[data-design="arcade"] :is(.pc-nm,.pc-g){font-family:'Galmuri11',var(--body)}
-.pc-card[data-design="arcade"] .pc-g{border-top:2px dashed #3A2F78;padding-top:calc(var(--cw)*.036)}
-.pc-card[data-design="arcade"] .pc-g>div{font-size:calc(var(--cw)*.0335)}
-.pc-card[data-design="arcade"] .pc-g dd{font-family:inherit;font-weight:700;color:#FFD84D}
+.pc-card[data-design="arcade"] .pc-hd{font-family:'Galmuri11',var(--body);color:#FF5FD2}
+.pc-card[data-design="arcade"] .pc-nb{background-color:#0A071C}
+.pc-card[data-design="arcade"] :is(.pc-nm,.pc-in,.pc-g){font-family:'Galmuri11',var(--body)}
+.pc-card[data-design="arcade"] .pc-in{color:#EEF2FF}
+.pc-card[data-design="arcade"] .pc-g dd{font-family:inherit;color:#FFD84D}
 @media (prefers-reduced-motion:no-preference){
 .pc-scene .pa{animation:pcA 1.2s steps(1) infinite}.pc-scene .pb{animation:pcB 1.2s steps(1) infinite}
 .pc-scene .tw{animation:pcTw 2.4s steps(1) infinite}.pc-scene .tw2{animation:pcTw 2.4s steps(1) -1.2s infinite}
@@ -514,7 +512,13 @@ button.sk-o.t{cursor:pointer}button.sk-o.t.arm{outline:2px solid var(--accent);o
 @keyframes pcA{50%{opacity:0}}@keyframes pcB{0%{opacity:0}50%{opacity:1}}@keyframes pcTw{50%{opacity:.25}}
 @keyframes pcSh{0%{transform:translateY(0);opacity:1}41%{transform:translateY(-24px);opacity:1}42%,100%{transform:translateY(-24px);opacity:0}}
 @keyframes pcBm{0%{opacity:0}42%{opacity:1}54%{opacity:0}}@keyframes pcVic{42%{opacity:0}78%{opacity:1}}
-.pc-dz{display:flex;gap:8px;align-items:center;color:#fff;font-size:.82rem}.pc-dz .pc-fb[aria-pressed="true"]{background:#fff;color:#121315}
+/* 프로필 창: 내 카드 + 카드 설정 */
+.pf{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px 24px;align-items:start;margin:14px 0 18px}
+.pf-c{container-type:inline-size;width:100%}.pf-c .pc-card{--cw:min(420px,100cqw);animation:none;box-shadow:none}
+.pf-s{display:grid;gap:14px}.pf-l{display:block;font-weight:700;margin-bottom:6px}.pf-d{display:flex;flex-wrap:wrap;gap:8px}.pf-d .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.pf-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pf-i select{width:100%;margin:0}
+.pf-n{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pf-n input{flex:1 1 200px;min-width:0}.pf-m:empty{display:none}
+@media (max-width:760px){.pf{grid-template-columns:minmax(0,1fr)}}
 :root:root .pc-card .ttl:not(.afx-stars):not(.afx-gold){border-color:#fff;color:#fff;-webkit-text-fill-color:#fff}
 .rank-list li.me{border-color:var(--accent);background:var(--accent-soft)}
 :root:root :is(.rank-list li,.pc-nb).rfx-egg{border-color:#C77DFF;background:linear-gradient(90deg,rgba(255,90,90,.2),rgba(255,177,61,.2),rgba(255,229,61,.2),rgba(75,224,138,.2),rgba(79,195,247,.2),rgba(122,140,255,.2),rgba(199,125,255,.2))}
@@ -726,7 +730,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.10.4</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호를 위한 커스텀 타자</a><span class="ver">ver 3.10.5</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -755,6 +759,8 @@ input.typing:focus{outline:none;border-color:var(--accent)}
     </div>
     <div id="login-on" hidden>
       <div class="row"><span id="lg-who"></span><span class="hint" id="lg-idv"></span><button class="btn" id="lg-out" type="button">로그아웃</button><span class="hint" id="lg-sync" aria-live="polite"></span></div>
+      <div class="pf" id="pf"><div class="pf-c" id="pf-c"></div><div class="pf-s"><div><span class="pf-l">카드 디자인</span><div class="pf-d" id="pf-d"></div></div><div><span class="pf-l">카드 아래 항목</span><div class="pf-i" id="pf-i"></div></div>
+        <form id="pf-in"><label class="pf-l" for="pf-int">자기소개</label><div class="pf-n"><input class="ptitle" id="pf-int" type="text" autocomplete="off" placeholder="30자까지"><button class="btn" type="submit" id="pf-ing">저장</button></div><span class="hint" id="pf-inc"></span></form><span class="hint pf-m" id="pf-m" aria-live="polite"></span></div></div>
       <div class="row" style="margin-top:10px"><input class="ptitle" id="lg-nick2" aria-label="새 닉네임" placeholder="새 닉네임 (12자까지)" maxlength="12"><button class="btn" id="lg-nickset" type="button">닉네임 변경</button><span class="hint" id="lg-nc"></span></div>
       <div class="row" style="margin-top:10px"><button class="btn" id="lg-pwc" type="button" aria-expanded="false" aria-controls="lg-pwbox">비밀번호 변경</button><button class="btn" id="lg-export" type="button">내 데이터 내보내기</button><button class="btn" id="lg-del" type="button" aria-expanded="false">계정 삭제</button><span class="hint" id="lg-exmsg" aria-live="polite"></span></div>
       <div id="lg-pwbox" class="pw-box" hidden>
@@ -958,7 +964,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 
   <section class="card rank" id="rank" hidden>
     <div class="row" style="justify-content:space-between"><b class="rank-h">랭킹</b><button class="btn acct" id="rank-re" type="button">새로고침</button></div>
-    <div class="rtabs"><button class="btn acct rtab" id="rtab-pt" type="button" aria-pressed="true">누적 포인트</button><button class="btn acct rtab" id="rtab-daily" type="button" aria-pressed="false">오늘의 문장</button><button class="btn acct rtab" id="rtab-ps" type="button" aria-pressed="false">지문</button><button class="btn acct rtab" id="rtab-sk" type="button" aria-pressed="false">실력<sup class="i-mk" id="sk-i" title="실력 점수 설명">i</sup></button><button class="btn acct rtab rfo" id="rank-fo" type="button" aria-pressed="false" hidden>친구만</button></div>
+    <div class="rtabs"><button class="btn acct rtab" id="rtab-pt" type="button" aria-pressed="true">누적 포인트</button><button class="btn acct rtab" id="rtab-daily" type="button" aria-pressed="false">오늘의 문장</button><button class="btn acct rtab" id="rtab-ps" type="button" aria-pressed="false">지문</button><button class="btn acct rtab" id="rtab-sk" type="button" aria-pressed="false">실력<sup class="i-mk" id="sk-i" title="실력 점수 설명">i</sup></button><button class="btn acct rtab" id="rtab-fm" type="button" aria-pressed="false">명성</button><button class="btn acct rtab rfo" id="rank-fo" type="button" aria-pressed="false" hidden>친구만</button></div>
     <select class="rsel" id="rank-psel" aria-label="지문" hidden></select>
     <div class="row dnav" id="rank-dnav" hidden><button class="btn acct" id="rd-prev" type="button" aria-label="이전 날">◀</button><b class="dnav-d" id="rd-day"></b><button class="btn acct" id="rd-next" type="button" aria-label="다음 날">▶</button><button class="btn acct" id="rd-today" type="button">오늘로</button></div>
     <p class="hint" id="rank-dtext" hidden></p>
@@ -3660,7 +3666,7 @@ async function initCloud(){if(!FB_CONFIG)return;
   try{[A,AU,FS]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")])}catch(e){return}
   const app=A.initializeApp(FB_CONFIG),auth=AU.getAuth(app),fdb=FS.getFirestore(app);
   const acct=$("acct"),panel=$("login"),msg=t=>$("lg-msg").textContent=t||"",sync=t=>$("lg-sync").textContent=t||"";
-  acct.hidden=false;acct.onclick=()=>{const o=panel.hidden;closePanels(o?"login":null);panel.hidden=!o;if(!panel.hidden&&!auth.currentUser)$("lg-id").focus()};
+  acct.hidden=false;acct.onclick=()=>{const o=panel.hidden;closePanels(o?"login":null);panel.hidden=!o;if(!panel.hidden&&!auth.currentUser)$("lg-id").focus();else if(!panel.hidden)pfDraw()};
   const mail=id=>id+"@baekho-typing.app";
   const getId=()=>{const v=$("lg-id").value.trim().toLowerCase();return /^[a-z0-9_]{3,20}$/.test(v)?v:null};
   const errText=e=>{const c=e&&e.code||"";
@@ -3727,7 +3733,7 @@ async function initCloud(){if(!FB_CONFIG)return;
   srvHooks.buy=(it,n)=>{if(!srvOn())return false;const m=$("shop-msg");if(buying){m.textContent="구매 중";return true}buying=true;m.textContent="구매 중";const tk0=SRV.tk||0,sk0=SRV.skt||0;
     api("/buy",n>1?{id:it.id,n}:{id:it.id}).then(j=>{buying=false;if(j&&!j.err){srvApply(j);const got=it.id===TICKET.id&&Number.isFinite(j.tk)?j.tk-tk0:0;m.textContent=it.id===SKTICKET.id&&Number.isFinite(j.skt)?it.name+" "+(j.skt-sk0)+"장 구매 완료"+(n>1&&j.skt-sk0<n?" (서버가 예전 버전이라 "+(j.skt-sk0)+"장만)":""):it.id===TICKET.id?it.name+" "+got+"장 구매 완료"+(n>1&&got<n?" (서버가 예전 버전이라 "+got+"장만)":""):it.name+" 구매 완료";drawList();applyBg();drawShop()}else m.textContent=(j&&j.err)||"서버 연결 실패"});return true};
   srvHooks.wx=(lat,lon)=>{if(!srvOn())return;api("/wx",{lat,lon}).then(j=>{if(j&&!j.err)srvApply(j)})};
-  srvHooks.gst=()=>srvOn()?{inv:Array.isArray(SRV.inv)?SRV.inv:[],cc:SRV.cc||0,nc:SRV.nc||0}:null; /* 3.7.17 확률표가 내 상태로 계산 */srvHooks.tk=()=>srvOn()?SRV.tk:0;srvHooks.att=()=>srvOn()&&SRV.att?SRV.att:{};srvHooks.rv=()=>srvOn()?(Number(SRV.rv)||0):null;srvHooks.im=()=>srvOn()?(Number(SRV.im)||0):null;srvHooks.intro=t=>api("/intro",{t}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.fame=(to,act)=>api("/fame",{act,to}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.nc=()=>srvOn()?SRV.nc:0;srvHooks.nfx=()=>srvOn()?SRV.nfx:"";srvHooks.setNfx=id=>api("/nfx",{id}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.lk=()=>srvOn()?SRV.lk:0;srvHooks.ul=()=>srvOn()?SRV.ul:0;srvHooks.cc=()=>srvOn()?SRV.cc:0;srvHooks.col=()=>srvOn()?SRV.col:"";srvHooks.ncolor=()=>api("/ncolor",{});srvHooks.apply=j=>{if(j&&!j.err)srvApply(j)}; /* 3.6.8: 색은 연출이 끝난 뒤 apply로 적용 */srvHooks.on=()=>srvOn();srvHooks.rank=()=>{lastRank="";pushRank().catch(()=>{})};srvHooks.eggoff=off=>api("/eggoff",{off}).then(j=>{if(j&&!j.err)srvApply(j);return j});
+  srvHooks.gst=()=>srvOn()?{inv:Array.isArray(SRV.inv)?SRV.inv:[],cc:SRV.cc||0,nc:SRV.nc||0}:null; /* 3.7.17 확률표가 내 상태로 계산 */srvHooks.tk=()=>srvOn()?SRV.tk:0;srvHooks.att=()=>srvOn()&&SRV.att?SRV.att:{};srvHooks.rv=()=>srvOn()?(Number(SRV.rv)||0):null;srvHooks.im=()=>srvOn()?(Number(SRV.im)||0):null;srvHooks.intro=t=>api("/intro",{t}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.card=o=>api("/card",o);srvHooks.fame=(to,act)=>api("/fame",{act,to}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.nc=()=>srvOn()?SRV.nc:0;srvHooks.nfx=()=>srvOn()?SRV.nfx:"";srvHooks.setNfx=id=>api("/nfx",{id}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.lk=()=>srvOn()?SRV.lk:0;srvHooks.ul=()=>srvOn()?SRV.ul:0;srvHooks.cc=()=>srvOn()?SRV.cc:0;srvHooks.col=()=>srvOn()?SRV.col:"";srvHooks.ncolor=()=>api("/ncolor",{});srvHooks.apply=j=>{if(j&&!j.err)srvApply(j)}; /* 3.6.8: 색은 연출이 끝난 뒤 apply로 적용 */srvHooks.on=()=>srvOn();srvHooks.rank=()=>{lastRank="";pushRank().catch(()=>{})};srvHooks.eggoff=off=>api("/eggoff",{off}).then(j=>{if(j&&!j.err)srvApply(j);return j});
   srvHooks.skt=()=>srvOn()?SRV.skt:0;srvHooks.skk=()=>srvOn()?SRV.skk:{};srvHooks.sks=()=>srvOn()?SRV.sks:[];srvHooks.ska=()=>srvOn()?SRV.ska:0;srvHooks.skill=o=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/skill",o).then(j=>{if(j&&!j.err)srvApply(j);return j})};
   srvHooks.gacha=n=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/gacha",n>1?{n}:{}).then(j=>{if(j&&!j.err)srvApply(j);return j})};
   srvHooks.fb=()=>{if(!srvOn())return;api("/fb",{}).then(j=>{if(j&&!j.err)srvApply(j)})};
@@ -3798,61 +3804,72 @@ async function initCloud(){if(!FB_CONFIG)return;
   const addFm=(el,id)=>{const m=id&&id!==uid&&fmGet()[id];if(!m)return;const s=document.createElement("span");s.className="fm";s.textContent=m;el.appendChild(s)};
   const addTtl=(el,id)=>{const n=titleName(id||"");if(!n)return;const b=document.createElement("span");b.className="ttl"+(ACH_FX[id]?" afx-"+ACH_FX[id]:"");b.textContent=n;el.prepend(b)};
   // 프로필 카드(2026-12-15 사용자 요청, 아직 안 올림 → PCARD_ON=false면 아무것도 안 바뀌어요): 랭킹·친구 목록에서 닉네임을 누르면 팝업. 닉네임·누적 포인트·최고 타수·포인트 랭킹 순위(rank/{uid}에서 읽고, 순위는 나보다 많은 사람 수 + 1)
-  async function pcRankOf(pt){const q=FS.query(FS.collection(fdb,"rank"),FS.where("pt",">",pt));try{if(FS.getCountFromServer){const c=await FS.getCountFromServer(q);return c.data().count+1}}catch(e){}
-    const sn=await FS.getDocs(q);return sn.size+1}
-  // 카드 디자인(겉모습): basic, arcade. 얻는 방법은 아직 안 정해서 제작자 계정에서만 카드 아래 단추로 바꿔 봐요
-  const PC_DZ=[["basic","기본"],["arcade","슈팅 아케이드"]],PC_PX={b:["111111111111","1.1.1.1.1.11","111111111111","11.1.1.1.1.1","111111111111","11........11","111111111111"],
+  // 카드 디자인(겉모습): basic, arcade. 프로필 창에서 골라요(3.10.5). 얻는 방법은 아직 안 정해서 basic 말고는 제작자만(가지면 pts.inv에 "pc-이름")
+  const PC_DZ=[["basic","기본"],["arcade","슈팅 아케이드"]],pcHas=k=>k==="basic"||shopFree||(Array.isArray(SRV.inv)&&SRV.inv.includes("pc-"+k)),
+    // 카드 아래 항목: [id, 고르는 칸 이름, 카드에 보이는 이름, 아이콘]
+    PC_IT=[["b","최고 타수","최고 타수","b"],["fame","명성","명성","fame"],["pt","누적 포인트","누적 포인트","pt"],["sk","실력 점수","실력 점수","sk"],["ach","업적 개수","업적","ach"],["rk","포인트 랭킹","랭킹","rk"],["rksk","실력 랭킹","실력 랭킹","rk"],["rkfm","명성 랭킹","명성 랭킹","rk"]],PC_IT0=["b","fame","pt","rk"],
+    pcCfg=v=>({d:PC_DZ.some(x=>x[0]===v.cd)?v.cd:"basic",it:Array.isArray(v.it)&&v.it.length===4&&new Set(v.it).size===4&&v.it.every(k=>PC_IT.some(x=>x[0]===k))?v.it.slice():PC_IT0.slice()}),PC_PX={b:["111111111111","1.1.1.1.1.11","111111111111","11.1.1.1.1.1","111111111111","11........11","111111111111"],
     fame:[".....1.....","....111....","....111....","11111111111",".111111111.","..1111111..","..1111111..",".1111.1111.",".11.....11."],
     pt:["...1111...",".11111111.",".111...11.","1111.11.11","1111...111","1111.11111",".111.1111.",".11111111.","...1111..."],
-    rk:["11111111111","1.1111111.1","1.1111111.1",".111111111.","...11111...","....111....",".....1.....","....111....","..1111111.."]},PC_PC={b:"#7DF9FF",fame:"#FF5FD2",pt:"#FFD84D",rk:"#5CFFA0"};
+    rk:["11111111111","1.1111111.1","1.1111111.1",".111111111.","...11111...","....111....",".....1.....","....111....","..1111111.."],
+    sk:[".......11.",".......11.",".......11.","...11..11.","...11..11.","...11..11.","11.11..11.","11.11..11.","11.11..11."],ach:["11.....11","111...111",".111.111.","...111...","..11111..",".1111111.",".1111111.","..11111..","...111..."]},PC_PC={b:"#7DF9FF",fame:"#FF5FD2",pt:"#FFD84D",rk:"#5CFFA0",sk:"#C77DFF",ach:"#FFB13D"},
+    PC_IC={b:'<rect x="2" y="6" width="20" height="12" rx="2" fill="currentColor"/><path d="M5 9h2v2H5zM9 9h2v2H9zM13 9h2v2h-2zM17 9h2v2h-2zM7 14h10v1.6H7z" fill="#121315"/>',
+      fame:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/>',
+      pt:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M10 17V7.5h3a2.6 2.6 0 0 1 0 5.2h-3" fill="none" stroke="#121315" stroke-width="2"/>',
+      rk:'<path d="M7 3h10v5a5 5 0 0 1-10 0zM11 12.5h2V17h-2zM8 17h8v3.5H8z" fill="currentColor"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+      sk:'<path d="M3 13h4.6v8H3zM9.7 8h4.6v13H9.7zM16.4 3H21v18h-4.6z" fill="currentColor"/>',
+      ach:'<path d="M4 2h5l3 5 3-5h5l-5.2 8.2h-5.6z" fill="currentColor" opacity=".7"/><circle cx="12" cy="15" r="6.6" fill="currentColor"/><circle cx="12" cy="15" r="2.6" fill="#121315"/>'};
   const pxPath=(R,x0,y0)=>{let d="";R.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]==="1"){let n=1;while(r[x+n]==="1")n++;d+="M"+(x0+x)+" "+(y0+y)+"h"+n+"v1h-"+n+"z";x+=n-1}});return d};
   const pcIcon=k=>{const R=PC_PX[k],w=R[0].length,h=R.length;return '<svg viewBox="'+(w-12)/2+" "+(h-12)/2+' 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="'+pxPath(R,0,0)+'" fill="'+PC_PC[k]+'"/></svg>'};
   function pcScene(){const al=(x,y,c,cl)=>'<g'+(cl?' class="'+cl+'"':'')+' fill="'+c+'"><path class="pa" d="'+pxPath(AC_A,x,y)+'"/><path class="pb" d="'+pxPath(AC_B,x,y)+'"/></g>';
-    let st="";[[14,30,0],[56,4,1],[70,17,2],[88,6,0],[121,13,1],[104,60,0],[139,5,2],[60,62,1],[8,60,2],[150,62,0],[202,33,1],[176,6,0],[34,52,0],[128,66,2],[190,64,2],[44,36,1],[166,44,1]].forEach(([x,y,k])=>{st+='<path class="'+["","tw","tw2"][k]+'" fill="'+["#6F66B0","#FFFFFF","#FFD84D"][k]+'" d="M'+x+" "+y+'h1v1h-1z"/>'});
-    const X=177;return '<svg class="pc-scene" viewBox="0 0 210 72" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">'+st+
-      al(12,20,AC_COL[0])+al(27,33,AC_COL[1])+al(12,48,AC_COL[2])+al(158,17,AC_COL[3])+al(X-5,14+10,AC_COL[4],"vic")+
+    let st="";[[14,30,0],[66,4,1],[70,17,2],[88,6,0],[121,13,1],[104,60,0],[139,5,2],[60,62,1],[8,60,2],[150,62,0],[203,40,1],[176,6,0],[34,52,0],[128,66,2],[190,64,2],[44,36,1],[166,44,1]].forEach(([x,y,k])=>{st+='<path class="'+["","tw","tw2"][k]+'" fill="'+["#6F66B0","#FFFFFF","#FFD84D"][k]+'" d="M'+x+" "+y+'h1v1h-1z"/>'});
+    const X=192;return '<svg class="pc-scene" viewBox="0 0 210 72" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">'+st+
+      al(12,20,AC_COL[0])+al(27,33,AC_COL[1])+al(12,48,AC_COL[2])+al(169,15,AC_COL[3])+al(X-5,24,AC_COL[4],"vic")+
       '<path class="bm" fill="#fff" d="M'+(X-6)+' 22h2v2h-2zM'+(X+5)+' 22h2v2h-2zM'+(X-1)+' 20h3v3h-3zM'+(X-7)+' 28h3v1h-3zM'+(X+5)+' 28h3v1h-3zM'+(X-5)+' 32h2v2h-2zM'+(X+4)+' 32h2v2h-2zM'+(X-1)+' 27h3v3h-3z"/>'+
       '<path class="sh" fill="#FFD84D" d="M'+X+' 54h1v4h-1z"/><path fill="#EEF2FF" d="'+pxPath(AC_SHIP,X-5,61)+'"/></svg>'}
-  const pcDzGet=()=>{const v=shopFree?store.get("tt-pcd","basic"):"basic";return PC_DZ.some(d=>d[0]===v)?v:"basic"};
   function pcDress(cd,k){cd.dataset.design=k;const sc=cd.querySelector(".pc-scene");if(sc)sc.remove();if(k==="arcade")cd.querySelector(".pc-art").insertAdjacentHTML("afterbegin",pcScene());
-    cd.querySelectorAll(".pc-g>div[data-ic]").forEach(w=>{const o=w.querySelector("svg");o.outerHTML=k==="arcade"?pcIcon(w.dataset.ic):'<svg viewBox="0 0 24 24" aria-hidden="true">'+w.pcIc+'</svg>'})}
+    cd.querySelectorAll(".pc-g>div[data-ic]").forEach(w=>{const o=w.querySelector("svg"),h=k==="arcade"?pcIcon(w.dataset.ic):'<svg viewBox="0 0 24 24" aria-hidden="true">'+PC_IC[w.dataset.ic]+'</svg>';if(o)o.outerHTML=h;else w.insertAdjacentHTML("afterbegin",h)})}
+  const E=(t,c,tx)=>{const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e},pcFmt=n=>n.toLocaleString("ko-KR"),pcDoc=async(c,id)=>{const d=await FS.getDoc(FS.doc(fdb,c,id));return d.exists()?(d.data()||{}):null};
+  async function pcAbove(c,f,x){const q=FS.query(FS.collection(fdb,c),FS.where(f,">",x));if(c==="skill"){let n=1;(await FS.getDocs(q)).forEach(d=>{if(Number((d.data()||{}).n)>=SK_N)n++});return n} /* 다섯 편을 못 채운 사람은 실력 랭킹처럼 빼고 세요 */
+    try{if(FS.getCountFromServer){const r=await FS.getCountFromServer(q);return r.data().count+1}}catch(e){}return (await FS.getDocs(q)).size+1}
+  // 카드 하나 만들기: 팝업과 프로필 창이 같이 써요. 돌려주는 값: cd(카드), ready(디자인·항목을 읽은 뒤), cfg, set(cfg), intro(글)
+  function pcBuild(id){const cd=E("div","pc-card"),top=E("div","pc-art"),nb=E("div","pc-nb"),nm=E("div","pc-nm"," "),inn=E("div","pc-in"),g=E("dl","pc-g"),K={cd,cfg:pcCfg({}),fm:null,intro:""},me=id===uid;inn.hidden=true;nb.appendChild(nm);top.append(E("span","pc-hd","BAEKHO TYPING"),nb,inn);cd.append(top,g);
+    const rP=pcDoc("rank",id),fP=pcDoc("fame",id);rP.catch(()=>{});fP.catch(()=>{});let sP=null,run=0;const skD=()=>sP||(sP=pcDoc("skill",id));
+    const val={b:async()=>{const v=await rP||{},b=Math.floor(Number(v.b)||0);return b?String(b):"—"},pt:async()=>{const v=await rP||{};return pcFmt(Math.floor(Number(me&&SRV.tot!==null?SRV.tot:v.pt)||0))},ach:async()=>{const v=await rP||{};return (Array.isArray(v.a)?v.a.filter(k=>ACH.some(x=>x.id===k)).length:0)+"/"+ACH.length},
+      fame:async()=>{await fP;return pcFmt(K.fm)},sk:async()=>{const v=await skD();return v&&Number(v.sc)>0&&Number(v.n)>=SK_N?String(Math.round(Number(v.sc))):"—"},rk:async()=>{const v=await rP;return v?await pcAbove("rank","pt",Number(v.pt)||0)+"위":"—"},
+      rksk:async()=>{const v=await skD();return v&&Number(v.sc)>0&&Number(v.n)>=SK_N?await pcAbove("skill","sc",Number(v.sc))+"위":"—"},rkfm:async()=>{await fP;return K.fm>0?await pcAbove("fame","fm",K.fm)+"위":"—"}};
+    K.draw=()=>{const my=++run;g.textContent="";K.cfg.it.forEach(k=>{const d=PC_IT.find(x=>x[0]===k),w=E("div"),dd=E("dd",null,"…");w.dataset.ic=d[3];w.dataset.k=k;w.append(E("dt",null,d[2]+" :"),dd);g.appendChild(w);val[k]().then(t=>{if(my===run)dd.textContent=t},()=>{if(my===run)dd.textContent="—"})});pcDress(cd,K.cfg.d)};
+    K.set=c=>{K.cfg={d:c.d,it:c.it.slice()};K.draw()};K.setIntro=t=>{K.intro=[...String(t||"")].slice(0,INTRO_MAX).join("");inn.textContent=K.intro;inn.hidden=!K.intro};K.setFame=n=>{K.fm=n;const e=g.querySelector('[data-k="fame"] dd');if(e)e.textContent=pcFmt(n)};
+    K.ready=fP.then(v=>{v=v||{};K.fm=Math.trunc(Number(v.fm)||0);K.cfg=pcCfg(v);K.setIntro(typeof v.intro==="string"?v.intro:"");K.draw()},()=>{K.draw()});
+    rP.then(v=>{v=v||{};nm.textContent=String((me&&nick)||v.nick||"이름 없음");if(me?eggNick():v.egg===true)nm.classList.add("egg");paintNick(nm,me?SRV.col:v.c,me?SRV.nfx:v.fx);addTtl(nm,typeof v.tt==="string"?v.tt:"");const f=me?(nfxOk(SRV.nfx)?SRV.nfx:eggNick()?"egg":""):(nfxOk(v.fx)?v.fx:v.egg===true?"egg":"");if(f)nb.classList.add("rfx-"+f);const c=me?SRV.col:v.c;if(colOk(c))nb.style.setProperty("--nc",c)}).catch(()=>{nm.textContent="불러오지 못했어요"});
+    return K}
   function pcClose(){const o=document.querySelector(".pc-ov");if(!o)return;o.remove();if(pcClose.back&&pcClose.back.isConnected)try{pcClose.back.focus()}catch(e){}}
-  srvHooks.myCard=()=>{if(uid)pcOpen(uid,document.activeElement,true)};
-  async function pcOpen(id,from,ed){if(!pcOn()||!id)return;pcClose();pcClose.back=from||null;
-    const ov=document.createElement("div");ov.className="pc-ov";const cd=document.createElement("div");cd.className="pc-card";cd.setAttribute("role","dialog");cd.setAttribute("aria-modal","true");cd.setAttribute("aria-label","프로필 카드");cd.tabIndex=-1;
-    const x=document.createElement("button");x.type="button";x.className="pc-x";x.setAttribute("aria-label","닫기");x.textContent="×";x.onclick=pcClose;
-    const E=(t,c,tx)=>{const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e};
-    const top=E("div","pc-art"),nb=E("div","pc-nb"),nm=E("div","pc-nm"," ");nb.appendChild(nm);const inn=E("div","pc-in");inn.hidden=true;const inShow=t=>{t=[...String(t||"")].slice(0,INTRO_MAX).join("");inn.textContent=t;inn.hidden=!t};top.append(E("span","pc-hd","BAEKHO TYPING"),nb,inn);
-    const IC={b:'<rect x="2" y="6" width="20" height="12" rx="2" fill="currentColor"/><path d="M5 9h2v2H5zM9 9h2v2H9zM13 9h2v2h-2zM17 9h2v2h-2zM7 14h10v1.6H7z" fill="#121315"/>',
-      fame:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="currentColor"/>',
-      pt:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M10 17V7.5h3a2.6 2.6 0 0 1 0 5.2h-3" fill="none" stroke="#121315" stroke-width="2"/>',
-      rk:'<path d="M7 3h10v5a5 5 0 0 1-10 0zM11 12.5h2V17h-2zM8 17h8v3.5H8z" fill="currentColor"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="currentColor" stroke-width="1.7"/>'};
-    const g=E("dl","pc-g"),cell=(k,ic,v)=>{const w=E("div"),dd=E("dd",null,v==null?"…":v);w.dataset.ic=ic;w.pcIc=IC[ic];w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg>';w.append(E("dt",null,v===""?k:k+" :"));if(v!=="")w.appendChild(dd);g.appendChild(w);return dd};
-    const cB=cell("최고 타수","b"),cFame=cell("명성","fame"),cPt=cell("누적 포인트","pt"),cR=cell("랭킹","rk");cd.append(x,top,g);pcDress(cd,pcDzGet());ov.appendChild(cd);
-    if(shopFree){const z=E("div","pc-dz"),bs=PC_DZ.map(([k,n])=>{const b=E("button","pc-fb",n);b.type="button";b.onclick=()=>{store.set("tt-pcd",k);pcDress(cd,k);sy()};return b}),sy=()=>bs.forEach((b,i)=>b.setAttribute("aria-pressed",String(PC_DZ[i][0]===pcDzGet())));z.append(E("span",null,"디자인"),...bs);sy();ov.appendChild(z)}
-    const fmShow=v=>{cFame.textContent=Number.isFinite(v)?v.toLocaleString("ko-KR"):"—"};
-    FS.getDoc(FS.doc(fdb,"fame",id)).then(f=>{if(!ov.isConnected)return;const v=f.exists()?(f.data()||{}):{};fmShow(Math.trunc(Number(v.fm)||0));if(inn.dataset.my!=="1"){inShow(typeof v.intro==="string"?v.intro:"");if(inEd)inEd(inn.textContent)}}).catch(()=>{if(ov.isConnected)fmShow(NaN)});
-    let inEd=null;if(id===uid&&srvHooks.on&&srvHooks.on()){ /* 3.10.4 내 카드: 자기소개서로 자기소개 바꾸기 */
-      const ar=E("form","pc-act pc-ine"),inp=E("input","pc-ini"),cnt=E("span","pc-rv"),msg=E("span","pc-msg"),go=E("button","pc-fb","저장"),n=()=>[...inp.value].length,cl=()=>inp.value.replace(/\s+/g," ").trim(),
-        draw=()=>{const k=srvHooks.im()||0,t=cl(),same=t===inn.textContent,need=!!t&&!shopFree;cnt.textContent=INTRO.name+" "+k+"장 · "+n()+"/"+INTRO_MAX;go.disabled=same||n()>INTRO_MAX||(need&&k<1);go.title=need&&k<1?"상점에서 살 수 있어요":""};
-      inp.type="text";inp.placeholder="자기소개";inp.setAttribute("aria-label","자기소개");inp.autocomplete="off";inp.oninput=()=>{msg.textContent="";draw()};go.type="submit";
-      ar.onsubmit=async e=>{e.preventDefault();if(go.disabled)return;go.disabled=true;msg.textContent="저장 중";const j=await srvHooks.intro(cl());if(!ov.isConnected)return;
-        if(j&&!j.err&&typeof j.intro==="string"){inn.dataset.my="1";inShow(j.intro);inp.value=j.intro;msg.textContent=j.intro?"자기소개를 바꿨어요":"자기소개를 지웠어요"}else msg.textContent=(j&&j.err)||"서버 연결 실패";draw()};
-      inEd=t=>{if(!inp.value)inp.value=t;draw()};ar.append(inp,cnt,go,msg);draw();ov.appendChild(ar);if(ed)setTimeout(()=>inp.focus({preventScroll:true}),0)}
+  srvHooks.myCard=()=>{if(!uid)return;closePanels("login");panel.hidden=false;pfDraw();$("pf-int").focus()};
+  async function pcOpen(id,from){if(!pcOn()||!id)return;pcClose();pcClose.back=from||null;
+    const ov=E("div","pc-ov"),K=pcBuild(id),cd=K.cd;cd.setAttribute("role","dialog");cd.setAttribute("aria-modal","true");cd.setAttribute("aria-label","프로필 카드");cd.tabIndex=-1;
+    const x=E("button","pc-x","×");x.type="button";x.setAttribute("aria-label","닫기");x.onclick=pcClose;cd.prepend(x);
+    ov.addEventListener("click",e=>{if(e.target===ov)pcClose()});document.body.appendChild(ov);
+    await Promise.race([K.ready,new Promise(r=>setTimeout(r,1500))]);if(!ov.isConnected)return;if(!cd.dataset.design)K.draw(); /* 디자인·항목을 읽은 뒤에 보여 줘요(바뀌는 게 안 보이게) */
+    ov.appendChild(cd);
     if(id!==uid&&srvHooks.on&&srvHooks.on()&&srvHooks.rv&&srvHooks.rv()!==null){ /* 3.8.9 남의 카드: 평가서로 명성 올리기·내리기 */
       const ar=E("div","pc-act"),cnt=E("span","pc-rv"),msg=E("span","pc-msg"),bt=(t,a)=>{const b=E("button","pc-fb",t);b.type="button";b.title="평가서 1장을 써요";b.onclick=async()=>{
           ar.querySelectorAll(".pc-fb").forEach(o=>o.disabled=true);msg.textContent="쓰는 중";
           const j=await srvHooks.fame(id,a);if(!ov.isConnected)return;
-          if(j&&!j.err&&Number.isFinite(j.fm)){fmShow(j.fm);msg.textContent=a==="up"?"명성을 올렸어요":"명성을 내렸어요"}else msg.textContent=(j&&j.err)||"서버 연결 실패";draw()};return b},
+          if(j&&!j.err&&Number.isFinite(j.fm)){K.setFame(j.fm);msg.textContent=a==="up"?"명성을 올렸어요":"명성을 내렸어요"}else msg.textContent=(j&&j.err)||"서버 연결 실패";draw()};return b},
         up=bt("명성 올리기","up"),dn=bt("명성 내리기","down"),draw=()=>{const n=srvHooks.rv()||0;cnt.textContent=REVIEW.name+" "+n+"장";up.disabled=dn.disabled=n<1;if(n<1)up.title=dn.title="상점에서 살 수 있어요"};
       ar.append(cnt,up,dn,msg);draw();ov.appendChild(ar)}
-    ov.addEventListener("click",e=>{if(e.target===ov)pcClose()});document.body.appendChild(ov);cd.focus();
-    try{const d=await FS.getDoc(FS.doc(fdb,"rank",id));if(!ov.isConnected)return;const v=d.exists()?(d.data()||{}):{};
-      const me=id===uid,pt=Math.floor(Number(me&&SRV.tot!==null?SRV.tot:v.pt)||0),b=Math.floor(Number(v.b)||0);
-      nm.textContent=String(v.nick||"이름 없음");if(v.egg===true)nm.classList.add("egg");paintNick(nm,me?SRV.col:v.c,me?SRV.nfx:v.fx);addTtl(nm,typeof v.tt==="string"?v.tt:"");{const f=me?(nfxOk(SRV.nfx)?SRV.nfx:eggNick()?"egg":""):(nfxOk(v.fx)?v.fx:v.egg===true?"egg":"");if(f)nb.classList.add("rfx-"+f);const c=me?SRV.col:v.c;if(colOk(c))nb.style.setProperty("--nc",c)}
-      
-      cPt.textContent=pt.toLocaleString("ko-KR");cB.textContent=b?String(b):"—";{const rk=d.exists()?await pcRankOf(Number(v.pt)||0):0;cR.textContent=rk?rk+"위":"—"}}
-    catch(e){if(ov.isConnected){nm.textContent="불러오지 못했어요";[cPt,cB,cR].forEach(c=>{if(c.textContent==="…")c.textContent="—"})}}}
+    cd.focus()}
+  // 프로필 창(3.10.5): 내 카드, 카드 디자인, 아래 항목 네 개, 자기소개(자기소개서 1장)
+  let PF=null,pfN=0;const pfMsg=t=>{$("pf-m").textContent=t||""},pfCl=()=>$("pf-int").value.replace(/\s+/g," ").trim();
+  function pfIn(){const k=srvHooks.im()||0,n=[...$("pf-int").value].length,t=pfCl(),need=!!t&&!shopFree;$("pf-inc").textContent=INTRO.name+" "+k+"장 · "+n+"/"+INTRO_MAX;$("pf-ing").disabled=!PF||t===PF.intro||n>INTRO_MAX||(need&&k<1);$("pf-ing").title=need&&k<1?"상점에서 "+INTRO.name+"를 살 수 있어요":""}
+  function pfSet(){const c=PF.cfg,D=$("pf-d"),I=$("pf-i");D.textContent="";PC_DZ.filter(x=>pcHas(x[0])||x[0]===c.d).forEach(([k,n])=>{const b=E("button","btn acct",n);b.type="button";b.dataset.d=k;b.setAttribute("aria-pressed",String(k===c.d));b.onclick=()=>{if(k!==PF.cfg.d)pfSave({d:k,it:PF.cfg.it})};D.appendChild(b)});
+    I.textContent="";c.it.forEach((cur,i)=>{const s=E("select","rsel");s.setAttribute("aria-label",(i+1)+"번째 항목");PC_IT.forEach(([k,n])=>{const o=E("option",null,n);o.value=k;s.appendChild(o)});s.value=cur;s.onchange=()=>{const it=PF.cfg.it.slice(),j=it.indexOf(s.value);if(j>=0)it[j]=it[i];it[i]=s.value;pfSave({d:PF.cfg.d,it})};I.appendChild(s)}) /* 이미 쓴 항목을 고르면 서로 자리를 바꿔요 */}
+  async function pfSave(c){const K=PF,old=K.ok||K.cfg,my=++pfN,f=document.activeElement,ix=[...$("pf-i").children].indexOf(f),dk=f&&f.dataset?f.dataset.d:"";if(!K.ok)K.ok=old;K.set(c);pfSet();if(ix>=0)$("pf-i").children[ix].focus();else if(dk){const b=$("pf-d").querySelector('[data-d="'+dk+'"]');if(b)b.focus()}pfMsg("저장 중");
+    const j=await srvHooks.card(c);if(K!==PF)return;if(j&&!j.err&&Array.isArray(j.it))K.ok={d:j.cd,it:j.it};if(my!==pfN)return;if(j&&!j.err&&Array.isArray(j.it))pfMsg("저장됨");else{K.set(K.ok);pfSet();pfMsg("저장하지 못했어요: "+((j&&j.err)||"서버 연결 실패"))}}
+  function pfDraw(){if(!uid){PF=null;$("pf-c").textContent="";return}const K=PF=pcBuild(uid);pfMsg("");$("pf-int").value="";$("pf-c").replaceChildren(K.cd);K.draw();pfSet();pfIn();K.ready.then(()=>{if(PF!==K)return;pfSet();if(!$("pf-int").value)$("pf-int").value=K.intro;pfIn()})}
+  $("pf-int").oninput=()=>{pfMsg("");pfIn()};
+  $("pf-in").onsubmit=async e=>{e.preventDefault();if($("pf-ing").disabled||!PF)return;const K=PF;$("pf-ing").disabled=true;pfMsg("저장 중");const j=await srvHooks.intro(pfCl());if(K!==PF)return;
+    if(j&&!j.err&&typeof j.intro==="string"){K.setIntro(j.intro);$("pf-int").value=j.intro;pfMsg(j.intro?"자기소개를 바꿨어요":"자기소개를 지웠어요")}else pfMsg((j&&j.err)||"서버 연결 실패");pfIn()};
   document.addEventListener("click",e=>{if(!pcOn())return;const n=e.target.closest&&e.target.closest(".rank-list li[data-uid] .nm, .fr-l .nm[data-uid]");if(!n)return;const id=n.dataset.uid||n.closest("li").dataset.uid;pcOpen(id,n)});
   document.addEventListener("keydown",e=>{if(!pcOn())return;if(e.key==="Escape"&&document.querySelector(".pc-ov")){e.preventDefault();pcClose();return}
     if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".rank-list li[data-uid] .nm, .fr-l .nm[data-uid]")){e.preventDefault();e.target.click()}});
@@ -3860,16 +3877,16 @@ async function initCloud(){if(!FB_CONFIG)return;
   const rankCard=$("rank"),rankBtn=$("rankbtn");rankBtn.hidden=false;
   let rTab="pt",rFo=false;try{rFo=localStorage.getItem("tt-rfo")==="1"}catch(e){}$("rank-fo").setAttribute("aria-pressed",String(rFo));
   const frIds=()=>uid?[uid].concat(FR.f.map(x=>x.id)):[],foOn=()=>rFo&&!!uid; // 친구만 보기(3.5.1): 나와 친구 기록만
-  function setRTab(t){rTab=t;[["pt","rtab-pt"],["daily","rtab-daily"],["ps","rtab-ps"],["sk","rtab-sk"]].forEach(([k,id])=>$(id).setAttribute("aria-pressed",String(t===k)));
+  function setRTab(t){rTab=t;[["pt","rtab-pt"],["daily","rtab-daily"],["ps","rtab-ps"],["sk","rtab-sk"],["fm","rtab-fm"]].forEach(([k,id])=>$(id).setAttribute("aria-pressed",String(t===k)));
     if(t==="ps"){const o=PRESETS.find(x=>x.id===curId);if(o)psel.value=o.id}loadRank()}
-  async function loadRank(){psel.hidden=rTab!=="ps";$("rank-dnav").hidden=rTab!=="daily";if(rTab==="daily")return loadRankDaily();if(rTab==="ps")return loadRankPs();if(rTab==="sk")return loadRankSk();if(rTab==="pt"&&rFo&&uid)return loadRankFr();$("rank-dtext").hidden=true;const list=$("rank-list"),m=$("rank-msg");list.className="rank-list";m.textContent="불러오는 중";
+  async function loadRank(){psel.hidden=rTab!=="ps";$("rank-dnav").hidden=rTab!=="daily";if(rTab==="daily")return loadRankDaily();if(rTab==="ps")return loadRankPs();if(rTab==="sk")return loadRankSk();if(rTab==="fm")return loadRankFm();if(rTab==="pt"&&rFo&&uid)return loadRankFr();$("rank-dtext").hidden=true;const list=$("rank-list"),m=$("rank-msg");list.className="rank-list";m.textContent="불러오는 중";
     try{const q=FS.query(FS.collection(fdb,"rank"),FS.orderBy("pt","desc"),FS.limit(20));const snap=await FS.getDocs(q);
       list.innerHTML="";let n=0;snap.forEach(d=>{const v=d.data()||{};n++;const li=document.createElement("li");rowFx(li,d.id,v);
         const a=document.createElement("span");a.className="no";a.textContent=n;const b=document.createElement("span");b.className="nm";const me=d.id===uid;b.textContent=(me&&nick)?nick:String(v.nick||"이름 없음");if(me?eggNick():v.egg===true)b.classList.add("egg");paintNick(b,me&&SRV.col?SRV.col:v.c,me?SRV.nfx:v.fx);addTtl(b,me?store.get("tt-title",""):v.tt);addFm(b,d.id);
         const c=document.createElement("span");c.className="pt";c.textContent=Math.floor(Number(v.pt)||0);li.append(a,b,c);list.appendChild(li)});
       m.textContent=n?(uid?"":"로그인하면 랭킹에 올라감"):"아직 기록 없음"}catch(e){list.innerHTML="";m.textContent="랭킹을 불러올 수 없음"}}
   rankBtn.onclick=()=>{const o=rankCard.hidden;closePanels(o?"rank":null);rankCard.hidden=!o;if(o)loadRank()};
-  $("rank-re").onclick=loadRank;$("rtab-pt").onclick=()=>setRTab("pt");$("rtab-daily").onclick=()=>{rDay="";setRTab("daily")};$("rtab-ps").onclick=()=>setRTab("ps");$("rtab-sk").onclick=e=>{if(e.target.closest("#sk-i")){e.stopPropagation();skInfo();return}setRTab("sk")};
+  $("rank-re").onclick=loadRank;$("rtab-pt").onclick=()=>setRTab("pt");$("rtab-daily").onclick=()=>{rDay="";setRTab("daily")};$("rtab-ps").onclick=()=>setRTab("ps");$("rtab-fm").onclick=()=>setRTab("fm");$("rtab-sk").onclick=e=>{if(e.target.closest("#sk-i")){e.stopPropagation();skInfo();return}setRTab("sk")};
   // 3.7.1 실력 점수 설명 팝업(i 표시를 누르면)
   function skInfo(){let p=$("sk-pop");if(p){p.remove();return}p=document.createElement("div");p.id="sk-pop";p.className="i-pop";p.setAttribute("role","dialog");p.textContent="기본 지문 중 5지문 최고 타수의 평균타수, 정확도 100%만 반영합니다.";
     const x=document.createElement("button");x.type="button";x.className="i-x";x.setAttribute("aria-label","닫기");x.textContent="×";x.onclick=()=>p.remove();p.appendChild(x);$("rtab-sk").after(p);
@@ -3897,6 +3914,14 @@ async function initCloud(){if(!FB_CONFIG)return;
       rows.forEach(({id,v})=>{if(!n)list.appendChild(hd);n++;const li=document.createElement("li");rowFx(li,id,nm[id]);const pe=mk("pt sk-pt",Math.round(Number(v.sc)||0));pe.setAttribute("role","button");pe.tabIndex=0;pe.title="5지문 기록 보기";pe.onclick=e=>{e.stopPropagation();skDet(li,id,v)};pe.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();skDet(li,id,v)}};li.append(mk("no",n),nmEl(mk,nm[id],v,id),pe);list.appendChild(li)});
       let me="";if(uid){const v=skMine().map(p=>Math.floor(Number(SRV.s8&&SRV.s8[p])||0)).filter(x=>x>0).sort((a,b)=>b-a);me=v.length>=SK_N?"내 점수: "+Math.round(v.slice(0,SK_N).reduce((a,x)=>a+x,0)/SK_N):"내 기록: "+v.length+"/"+SK_N+"지문"}
       m.textContent=(n?"":(fo?"나와 친구의 기록이 아직 없어요":"아직 기록 없음"))+(me?(n?"":" · ")+me:(n?"로그인하면 랭킹에 올라감":""))}catch(e){list.innerHTML="";m.textContent="랭킹을 불러올 수 없음"}}
+  // 3.10.5 명성 랭킹: fame/{uid}.fm이 1 이상인 사람만(0 이하는 안 보여요). 닉네임은 rank 문서에서
+  const fmOf=async id=>{try{const d=await FS.getDoc(FS.doc(fdb,"fame",id));return d.exists()?Math.trunc(Number((d.data()||{}).fm)||0):0}catch(e){return NaN}};
+  async function loadRankFm(){const list=$("rank-list"),m=$("rank-msg");$("rank-dtext").hidden=true;list.className="rank-list";m.textContent="불러오는 중";
+    try{const fo=foOn();let D;if(fo)D=(await Promise.all(frIds().map(async id=>({id,fm:await fmOf(id)})))).sort((a,b)=>b.fm-a.fm);
+      else{D=[];(await FS.getDocs(FS.query(FS.collection(fdb,"fame"),FS.where("fm",">",0),FS.orderBy("fm","desc"),FS.limit(25)))).forEach(d=>D.push({id:d.id,fm:Math.trunc(Number((d.data()||{}).fm)||0)}))}
+      D=D.filter(r=>r.fm>0);const nm=await nickMap(D.map(r=>r.id)),mine=uid?await fmOf(uid):NaN;if(rTab!=="fm")return;list.innerHTML="";let n=0;const mk=(c,x)=>{const e=document.createElement("span");e.className=c;e.textContent=x;return e};
+      D.filter(r=>nm[r.id]).slice(0,20).forEach(({id,fm})=>{n++;const li=document.createElement("li");rowFx(li,id,nm[id]);li.append(mk("no",n),nmEl(mk,nm[id],{},id),mk("pt",fm.toLocaleString("ko-KR")));list.appendChild(li)});
+      const me=Number.isFinite(mine)?"내 명성: "+mine.toLocaleString("ko-KR"):"";m.textContent=(n?"":(fo?"나와 친구의 기록이 아직 없어요":"아직 기록 없음"))+(me?(n?"":" · ")+me:"")}catch(e){list.innerHTML="";m.textContent="랭킹을 불러올 수 없음"}}
   // 3.7.3 점수를 누르면 점수에 든 5지문과 그 타수(skill 문서 top, 내 줄은 서버 pts.s8)
   function skDet(li,id,v){const o=document.querySelector(".sk-det"),same=o&&o.parentElement===li;if(o)o.remove();if(same)return;
     const T={};PRESETS.forEach(p=>T[p.id]=p.title);let top=v&&v.top&&typeof v.top==="object"?Object.entries(v.top):[];
