@@ -730,7 +730,7 @@ input.typing:focus{outline:none;border-color:var(--accent)}
 <div class="holo" aria-hidden="true"></div>
 <div class="glitchfx" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><filter id="glsplit0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter><filter id="glsplit2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feOffset in="g" dx="0" result="g2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="6" result="b2"/><feBlend in="r2" in2="g2" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter></svg><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
 <header class="topbar" id="topbar"><div class="tb-in">
-  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.10.5</span></h1>
+  <h1><a class="home" id="home" href="#" title="메인 화면">백호 타자</a><span class="ver">ver 3.10.6</span></h1>
   <nav class="tb-menu" id="tb-menu" aria-label="메뉴">
       <button class="btn acct" id="psgbtn" type="button">지문</button>
       <button class="btn acct" id="rankbtn" type="button" hidden>랭킹</button>
@@ -1959,12 +1959,14 @@ const skOn=()=>SKTICKET.sale||shopFree,skName=k=>k[0]+"급 스킬 토큰("+k[2]+
 // 사용자 지정(2026-11-18): 1000포인트 1%, 닉네임 변경권 5%, 특별 테마 1%, 특별 폰트 1%, 닉네임 색상 변경권 5%, 꽝 87%
 // hold = 아직 없는 상품(이름만 보이고 서버 pts.pz에 세어 둠, 나중에 만들면 줄 것), cc = 닉네임 색상 변경권(서버 pts.cc, 쓰는 기능은 아직)
 // 2026-12-15 슈팅 아케이드 짝(테마·갈무리 글꼴·닉네임 효과)을 각 묶음에 넣음: 묶음 합은 그대로(테마 1%를 셋이, 글꼴 1%를 둘이, 닉네임 효과 1%를 넷이 나눔)
-// 3.5.36 확률(사용자 지정): 1000포인트 1%, 닉네임 변경권 5%, 특별 테마 1%(별자리·금박 각 0.5%, 하나 가지면 다른 하나가 1%), 특별 폰트 1%, 색상 변경권 15%(3.6.1), 닉네임 효과 1%(3.6.1, 발광·별자리 표시·금색 각 1/3%), 불운·행운의 징표 각 0.5%, 1~75포인트 각 1%
+// 3.5.36 때 확률(옛 값, 지금은 GACHA가 기준): 1000포인트 1%, 닉네임 변경권 5%, 특별 테마 1%(별자리·금박 각 0.5%, 하나 가지면 다른 하나가 1%), 특별 폰트 1%, 색상 변경권 15%(3.6.1), 닉네임 효과 1%(3.6.1, 발광·별자리 표시·금색 각 1/3%), 불운·행운의 징표 각 0.5%, 1~75포인트 각 1%
 // grp: 묶음 무게를 아직 안 가진 것끼리 나눠요. 묶음을 다 가지면 그 무게는 랜덤 포인트(rp) 빼고 남은 상품이 제 무게대로 나눠 가져요(서버가 계산)
-const GACHA=[{id:"pt1000",name:"1000포인트",w:1,pt:1000},{id:"nick1",name:"닉네임 변경권",w:5,nc:1},{id:"sp-stars",name:"특별 테마: 별자리",w:1/3,sp:"stars",grp:"sp-theme"},{id:"sp-gold",name:"특별 테마: 금박",w:1/3,sp:"gold",grp:"sp-theme"},{id:"sp-arcade",name:"특별 테마: 슈팅 아케이드",w:1/3,sp:"arcade",grp:"sp-theme"},
-  {id:"sp-pcpeace",name:"특별 글꼴: 평창평화체",w:.5,sp:"f-pcpeace",grp:"sp-font"},{id:"sp-galmuri",name:"특별 글꼴: 갈무리",w:.5,sp:"f-galmuri",grp:"sp-font"},{id:"ncolor1",name:"닉네임 색상 변경권",w:15,cc:1},
-  {id:"nx-glow",name:"닉네임 효과: 발광",w:1/4,sp:"nx-glow",grp:"nick-fx"},{id:"nx-stars",name:"닉네임 효과: 별자리",w:1/4,sp:"nx-stars",grp:"nick-fx"},{id:"nx-gold",name:"닉네임 효과: 금박",w:1/4,sp:"nx-gold",grp:"nick-fx"},{id:"nx-arcade",name:"닉네임 효과: 슈팅 아케이드",w:1/4,sp:"nx-arcade",grp:"nick-fx"},{id:"ul1",name:"불운의 징표",w:.5,ul:1},{id:"lk1",name:"행운의 징표",w:.5,lk:1},
-  ...Array.from({length:75},(x,i)=>({id:"rp"+(i+1),name:(i+1)+"포인트",w:1,pt:i+1,rp:1}))];
+const GACHA=[{id:"pt1000",name:"1000포인트",w:1,pt:1000},{id:"nick1",name:"닉네임 변경권",w:4,nc:1},{id:"sp-stars",name:"특별 테마: 별자리",w:1/6,sp:"stars",grp:"sp-theme"},{id:"sp-gold",name:"특별 테마: 금박",w:1/6,sp:"gold",grp:"sp-theme"},
+  {id:"sp-arcade",name:"특별 테마: 슈팅 아케이드",w:1/6,sp:"arcade",grp:"sp-theme"},{id:"sp-pcpeace",name:"특별 글꼴: 평창평화체",w:0.25,sp:"f-pcpeace",grp:"sp-font"},{id:"sp-galmuri",name:"특별 글꼴: 갈무리",w:0.25,sp:"f-galmuri",grp:"sp-font"},{id:"pc-arcade",name:"프로필 카드: 슈팅 아케이드",w:0.5,sp:"pc-arcade",grp:"pcard"},
+  {id:"ncolor1",name:"닉네임 색상 변경권",w:15,cc:1},{id:"nx-glow",name:"닉네임 효과: 발광",w:0.125,sp:"nx-glow",grp:"nick-fx"},{id:"nx-stars",name:"닉네임 효과: 별자리",w:0.125,sp:"nx-stars",grp:"nick-fx"},{id:"nx-gold",name:"닉네임 효과: 금박",w:0.125,sp:"nx-gold",grp:"nick-fx"},
+  {id:"nx-arcade",name:"닉네임 효과: 슈팅 아케이드",w:0.125,sp:"nx-arcade",grp:"nick-fx"},{id:"intro1",name:"자기소개서",w:4,im:1},{id:"review1",name:"평가서",w:3,rv:1},{id:"ul1",name:"불운의 징표",w:0.5,ul:1},
+  {id:"lk1",name:"행운의 징표",w:0.5,lk:1},
+  ...Array.from({length:70},(x,i)=>({id:"rp"+(i+1),name:(i+1)+"포인트",w:1,pt:i+1,rp:1}))]; // 2026-12-25 티켓 확률표 관리 페이지에서 옮김(srv.json gacha와 같아야 해요)
 // 3.7.12 티켓 확률표: 티켓 이름 옆 i를 누르면 팝업(상점·인벤토리)
 function tkMark(n){const m=document.createElement("sup");m.className="i-mk";m.textContent="i";m.title="확률표";m.setAttribute("role","button");m.tabIndex=0;m.setAttribute("aria-label","티켓 확률표");
   const go=e=>{e.preventDefault();e.stopPropagation();tkOdds(m)};m.onclick=go;m.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")go(e)};n.appendChild(m)}
@@ -1974,7 +1976,7 @@ function tkOdds(mk){const o=document.querySelector(".tk-pop"),same=o&&o._mk===mk
   const t=document.createElement("table"),row=(a,b)=>{const r=t.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b};
   // 3.7.17 서버(워커 gachaPool)와 같은 방식으로 내 상태에서 확률 계산: 이미 가진 특별 상품·999장 찬 변경권(3.7.18, 전엔 99)은 빠지고, 묶음 무게는 남은 것끼리, 묶음을 다 가지면 그 무게를 랜덤 포인트 빼고 나머지가 제 무게대로 나눠 가져요
   const st=(srvHooks.gst&&srvHooks.gst())||{inv:[],cc:0,nc:0},free=typeof shopFree!=="undefined"&&shopFree;
-  const ok=g=>g.none||g.hold||g.lk>0||g.ul>0?true:g.sp?!free&&!st.inv.includes(g.sp):g.cc>0?st.cc<999:g.nc>0?st.nc<999:g.item?!st.inv.includes(g.item):g.pt>0;
+  const ok=g=>g.none||g.hold||g.lk>0||g.ul>0?true:g.sp?!free&&!st.inv.includes(g.sp):g.cc>0?st.cc<999:g.nc>0?st.nc<999:g.rv>0?(st.rv||0)<999:g.im>0?(st.im||0)<999:g.item?!st.inv.includes(g.item):g.pt>0;
   const out=[],G={};let extra=0;GACHA.forEach(g=>{if(g.grp){const x=G[g.grp]=G[g.grp]||{w:0,m:[]};x.w+=g.w;if(ok(g))x.m.push(g)}else if(ok(g))out.push({g,w:g.w})});
   for(const k in G){const x=G[k];if(x.m.length)x.m.forEach(g=>out.push({g,w:x.w/x.m.length}));else extra+=x.w}
   if(extra>0){const S=out.filter(o=>!o.g.rp&&!o.g.none),sm=S.reduce((a,o)=>a+o.w,0);if(sm>0)S.forEach(o=>{o.w+=extra*o.w/sm})}
@@ -1991,7 +1993,7 @@ function tkOdds(mk){const o=document.querySelector(".tk-pop"),same=o&&o._mk===mk
 const NICKPASS={id:"nickpass",name:"닉네임 변경권",pr:1000};
 // 3.8.9 평가서: 상점 100포인트(여러 장), 남의 프로필 카드에서 1장 써서 그 사람 명성을 1 올리거나 내려요(서버 pts.rv, 명성은 fame/{uid}.fm)
 const REVIEW={id:"review",name:"평가서",pr:100};
-// 3.10.4 자기소개서: 상점 1000포인트(여러 장), 1장으로 내 프로필 카드 자기소개를 바꿔요(서버 pts.im, 글은 fame/{uid}.intro)
+// 3.10.4 자기소개서: 상점 1000포인트(여러 장), 1장으로 내 프로필 카드 자기소개를 처음 쓰거나 바꾸거나 지워요(서버 pts.im, 글은 fame/{uid}.intro)
 const INTRO={id:"intro",name:"자기소개서",pr:1000},INTRO_MAX=30;
 // 닉네임 색상(서버 pts.col → 랭킹 rank.c): 색이 있으면 닉네임 글자를 그 색으로
 // 무지개 닉네임(무지갯빛 이스터에그로 얻는 닉네임 강조)은 인벤토리에서 빼고 달 수 있어요(서버 pts.eo가 기준, tt-eggoff는 그 복사본)
@@ -2337,6 +2339,7 @@ function drawInv(){const tk=tkOn()?srvHooks.tk():0,u=$("inv-list");u.innerHTML="
   /* 테마·글꼴·배경 사진은 설정에만 있어요(사용자 요청) */
   const et=$("inv-etc");et.innerHTML="";const nc=srvHooks.nc?srvHooks.nc():0;if(srvHooks.on&&srvHooks.on()&&!shopFree||nc>0){/* 로그인하면 0장이어도 보여요(제작자는 공짜라 있을 때만) */const c=document.createElement("span");c.className="pr";c.textContent=nc+"장";et.appendChild(li(NICKPASS.name,c,"쓰기",nc<1?null:()=>{$("inv").hidden=true;$("acct").click();setTimeout(()=>{try{$("lg-nick2").focus()}catch(e){}},50)}))}
   {const im=srvHooks.im?srvHooks.im():null;if(im!==null){const c=document.createElement("span");c.className="pr";c.textContent=im+"장";et.appendChild(li(INTRO.name,c,"쓰기",()=>{if(srvHooks.myCard)srvHooks.myCard()}))}}
+  if(owned("pc-arcade")&&srvHooks.myCard)et.appendChild(li("프로필 카드: 슈팅 아케이드",null,"쓰기",()=>srvHooks.myCard("d"))); /* 3.10.6 티켓으로 얻은 카드 디자인: 프로필 창에서 골라요 */
   {const rv=srvHooks.rv?srvHooks.rv():null;if(rv!==null){const c=document.createElement("span");c.className="pr";c.textContent=rv+"장";const l=li(REVIEW.name,c,"쓰기",rv<1?null:()=>{$("inv").hidden=true;$("rankbtn").click()});l.title="랭킹·친구 목록에서 닉네임을 눌러 프로필 카드에서 써요";et.appendChild(l)}}
   const cc=srvHooks.cc?srvHooks.cc():0;if(cc>0){const c=document.createElement("span");c.className="pr";c.textContent=cc+"장";et.appendChild(li("닉네임 색상 변경권",c,"사용",useColor))}
   const nx=$("inv-nx");nx.innerHTML=""; /* 3.6.4 닉네임 효과는 따로(무지개도 여기) */
@@ -2364,7 +2367,7 @@ function tkFx(label,col,prev){const dv=(c,x)=>{const e=document.createElement("d
     async burst(name,lose){if(lose)f.classList.add("lose");const rr=f.classList.contains("rare");f.classList.add("go");await wait(rr?600:420);p.textContent=name;f.classList.add("show");await wait(rr?(lose?1600:2600):lose?700:1300);f.classList.add("out");await wait(350);f.remove()},
     stop(){f.classList.add("out");setTimeout(()=>f.remove(),350)}}}
 // 3.7.22 상품 하나를 이펙트로 보여 줘요(1장 사용·10장 사용 같이 씀). 귀한 상품은 길게 떨고, 랜덤 포인트·꽝은 회색
-const tkRare=pz=>{const gi=GACHA.find(g=>g.id===pz.id)||{};return pz.id==="rp1"||pz.id==="pt1000"||["sp-theme","sp-font","nick-fx"].includes(gi.grp)||gi.lk>0||gi.ul>0||pz.lk>0||pz.ul>0};
+const tkRare=pz=>{const gi=GACHA.find(g=>g.id===pz.id)||{};return pz.id==="rp1"||pz.id==="pt1000"||["sp-theme","sp-font","nick-fx","pcard"].includes(gi.grp)||gi.lk>0||gi.ul>0||pz.lk>0||pz.ul>0};
 const tkLose=pz=>!!pz.none||pz.id==="none"||!!pz.rp||/^rp\d+$/.test(String(pz.id||"")); /* 3.5.36 랜덤 포인트는 꽝 이펙트(3.5.38 예전 서버라 rp 표시가 없어도 id로 알아봐요) */
 async function tkReveal(fx,pz){const nm=pz.name||pz.id||"?";if(tkRare(pz))await fx.rare();return fx.burst(nm,tkLose(pz))}
 function tkBlock(){const blk=document.createElement("div");blk.className="tkblock";blk.setAttribute("aria-hidden","true");const stopEv=e=>{e.preventDefault();e.stopPropagation()};["pointerdown","click","touchstart","contextmenu"].forEach(t=>blk.addEventListener(t,stopEv,{passive:false}));document.body.appendChild(blk);return blk}
@@ -3104,10 +3107,10 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     try{PRESETS.forEach(p=>add(p.id))}catch(e){}try{BOOKS.forEach(b=>add(b.id))}catch(e){}
     const a=[...set];return a.length>=40?a:["하늘","바다","구름","바람","나무","노을","햇살","이슬","별빛","달빛","안개","냇물","들꽃","숲길","바위","모래"]})();
   // 카드(2026-12-24 스킬 관리 아티팩트에서 옮김): max = 최대 단계(0이면 몇 번이든), d(l) = l단계일 때 효과, off = 게임에 안 넣음, tk = 그 스킬 토큰("급-번")을 쓰는 슬롯에 장착했을 때만 나와요
-  const WAVE=120,powD=l=>1+.5*l,chD=l=>1+.5*Math.floor(l/2),chN=l=>1+Math.floor((l-1)/2),wvD=l=>1+.5*(l-1); // 파동 범위 120은 임시
+  const WAVE=120,KILLCD=22000,powD=l=>1+.5*l,chD=l=>.5+.5*Math.floor(l/2),chN=l=>1+Math.floor((l-1)/2),wvD=l=>1+.5*(l-1); // 파동 범위 120은 임시
   const CARDS=[
     {id:"pow",n:"공격력",max:10,d:l=>"단어 하나에 피해 "+powD(l)},
-    {id:"chain",n:"연쇄 공격",max:6,d:l=>"처치하면 가까운 적 "+chN(l)+"마리에게 피해 "+chD(l)},
+    {id:"chain",n:"연쇄 공격",max:5,d:l=>"처치하면 가까운 적 "+chN(l)+"마리에게 피해 "+chD(l)},
     {id:"boom",off:1,n:"폭발",max:5,d:l=>"처치한 자리 둘레 "+(40+15*l)+" 안의 적에게 피해 1"},
     {id:"frost",n:"이동속도",max:5,d:l=>"모든 적이 "+(10*l)+"% 느려져요"},
     {id:"push",n:"밀어내기",max:5,d:l=>"맞고 버틴 적이 "+(15+15*l)+"만큼 밀려나요"},
@@ -3116,13 +3119,14 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     {id:"heart",n:"최대 체력",max:5,d:()=>"최대 체력 +1, 1 회복"},
     {id:"wis",off:1,n:"지혜",max:5,d:l=>"경험치 +"+(25*l)+"%"},
     {id:"heal",n:"회복",max:0,d:()=>"체력 2 회복"},
+    {id:"t11",tk:"1-1",n:"1급 1번",max:1,d:()=>"단어 앞에 마침표(.)를 붙여 치면 대상 즉사, "+KILLCD/1000+"초마다 한 번"},
     {id:"t31",tk:"3-1",n:"3급 1번",max:3,d:l=>"공격할 때마다 다른 적 "+l+"마리에게 추가 탄환(기본 공격의 절반)"},
     {id:"t32",tk:"3-2",n:"3급 2번",max:3,d:l=>"공격할 때마다 파동, 둘레 "+WAVE+" 안의 적에게 피해 "+wvD(l)},
     {id:"t33",tk:"3-3",n:"3급 3번",max:3,d:l=>"공격한 적이 그 뒤로 받는 피해 +"+50*l+"%"}].filter(c=>!c.off);
   // 쓰는 슬롯에 장착한 토큰들("급-번"). 시작할 때 한 번 읽어요
   function toks(){try{const on=srvHooks.on&&srvHooks.on(),S=on&&(srvHooks.sks()||[])[srvHooks.ska()||0];return S?[3,2,1].filter(g=>S["g"+g]).map(g=>g+"-"+S["g"+g]):[]}catch(e){return []}}
   const CD=Object.fromEntries(CARDS.map(c=>[c.id,c]));
-  const G={on:false,es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:0,res:"",over:null,hurt:-1e9,raf:0,last:0,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0,tk:[],st:1,hold:0,boss:null,ch:null};
+  const G={on:false,es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:0,res:"",over:null,hurt:-1e9,raf:0,last:0,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0,kT:0,tk:[],st:1,hold:0,boss:null,ch:null};
   const cv=$("df-cv"),cx=cv.getContext("2d");let col={},font="sans-serif",hud="";
   function colors(){const cs=getComputedStyle(document.documentElement),g=(k,d)=>cs.getPropertyValue(k).trim()||d;col={bg:g("--bg","#0A0A08"),fg:g("--fg","#F5F5F0"),ac:g("--accent","#FFD21F"),mu:g("--muted","#9A9A92"),ln:g("--line","#3A3A34"),ty:g("--typo","#F0362B")};font=getComputedStyle(document.body).fontFamily||"sans-serif"}
   function fit(){const d=Math.min(2,window.devicePixelRatio||1),w=Math.round(L*d);if(cv.width!==w){cv.width=w;cv.height=w}}
@@ -3154,10 +3158,11 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
   function hitFx(x,y,d,R){burst(x,y,Math.round(Math.min(80,4+7*d)),col.ac,Math.min(330,45+32*d),Math.min(8,2+.7*d));G.fx.push({t:"hit",x,y,r:R+3+Math.min(110,10*d),w:Math.min(9,1.5+.8*d),t0:performance.now()})}
   const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
   const tpm=()=>G.el>0?Math.round(G.keys*60000/G.el):0;
-  function ui(){const h=[G.hp,G.mhp,G.k,stg(),fmt(G.el),G.on,G.res,G.pl,G.xp,JSON.stringify(G.cards),G.sh].join("|");if(h===hud)return;hud=h;
+  const kLeft=()=>cl("t11")?Math.max(0,Math.ceil((G.kT-G.el)/1000)):0; // 즉사 쿨타임(초)
+  function ui(){const h=[G.hp,G.mhp,G.k,stg(),fmt(G.el),G.on,G.res,G.pl,G.xp,JSON.stringify(G.cards),G.sh,kLeft()].join("|");if(h===hud)return;hud=h;
     $("df-hp").textContent="♥".repeat(Math.max(0,G.hp))+"♡".repeat(Math.max(0,G.mhp-G.hp))+(G.sh?" ◇":"");$("df-k").textContent=G.k;$("df-lv").textContent=stg();$("df-t").textContent=fmt(G.el);
     $("df-pl").textContent=G.pl;$("df-xpb").style.width=Math.min(100,G.xp/need(G.pl)*100)+"%";
-    $("df-own").textContent=CARDS.filter(c=>c.max&&cl(c.id)).map(c=>c.n+" "+cl(c.id)).join(" · ");
+    $("df-own").textContent=CARDS.filter(c=>c.max&&cl(c.id)).map(c=>c.n+" "+(c.id==="t11"?(kLeft()?"즉사 "+kLeft()+"초":"즉사 준비"):cl(c.id))).join(" · ");
     $("df-go").textContent=G.on?"다시":"시작";$("df-in").disabled=!G.on;const st=$("df-st");st.classList.toggle("end",!!G.res);st.textContent=G.on?"":G.res||"시작을 누르면 적이 와요"}
   function finish(){G.on=false;G.pick=null;$("df-pick").hidden=true;const b=store.get("tt-dfbest",{t:0,k:0}),best=G.el>(Number(b&&b.t)||0);if(best)store.set("tt-dfbest",{t:Math.round(G.el),k:G.k});
     G.over={t:G.el,k:G.k,v:tpm(),pl:G.pl,best,bt:best?G.el:(Number(b.t)||0)};G.res="막아낸 시간 "+fmt(G.el)+" · 레벨 "+G.pl+" · 처치 "+G.k;$("df-in").value="";G.typed="";ui()}
@@ -3181,7 +3186,9 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
   // 피해 증폭(3급 3번): 한 번 공격한 적은 그 뒤로 받는 모든 피해가 커져요
   const amp=(e,d)=>d*(1+(e.amp||0));
   // 단어로 공격: 탄환 → 토큰 스킬(증폭 → 추가 탄환 → 파동)
-  function attack(e){const d=powD(cl("pow")),l3=cl("t33"),l1=cl("t31"),l2=cl("t32");fire(e,d,"shot");if(l3)e.amp=.5*l3;
+  function attack(e,ko){const d=powD(cl("pow")),l3=cl("t33"),l1=cl("t31"),l2=cl("t32");
+    if(ko){G.kT=G.el+KILLCD;const h=Math.max(amp(e,d),e.hp);e.inc+=h;e.dead=true;G.bs.push({e,t:0,d:h,src:"shot",ko:1,x:C,y:C})}else fire(e,d,"shot"); /* 즉사(1급 1번): 남은 체력이 얼마든 한 번에 */
+    if(l3)e.amp=.5*l3;
     if(l1)alive().filter(z=>z!==e).sort((a,b)=>dist(a,e)-dist(b,e)).slice(0,l1).forEach(z=>fire(z,d/2,"extra"));
     if(l2){G.fx.push({t:"ring",x:C,y:C,r:WAVE,t0:performance.now()});alive().filter(z=>z.r-(z.boss?40:0)<=WAVE).forEach(z=>dmg(z,amp(z,wvD(l2)),"wave"))}}
   function fire(e,d,src){d=amp(e,d);e.inc+=d;if(e.hp-e.inc<=0)e.dead=true;G.bs.push({e,t:0,d,src,x:C,y:C})}
@@ -3217,11 +3224,11 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
     if(cl("guard")&&!G.sh&&G.el>=G.shT)G.sh=true;
     const tu=cl("turret");if(tu&&G.el>=G.tuT){const z=alive().sort((a,b)=>a.r-b.r)[0];if(z){fire(z,1,"turret");G.tuT=G.el+(9-1.4*tu)*1000}else G.tuT=G.el+300}}
   function tick(now){G.raf=0;if($("df").hidden){stop();return}const dt=Math.min(.05,Math.max(0,(now-(G.last||now))/1000));G.last=now;step(dt);
-    if(!G.pick)for(const b of [...G.bs]){b.t+=dt;const [x,y]=pos(b.e);b.x=x;b.y=y;if(b.t>=SHOT){G.bs=G.bs.filter(z=>z!==b);b.e.inc-=b.d;if(b.e.gone)burst(x,y,6,col.ac,80);else dmg(b.e,b.d,b.src)}}
+    if(!G.pick)for(const b of [...G.bs]){b.t+=dt;const [x,y]=pos(b.e);b.x=x;b.y=y;if(b.t>=SHOT){G.bs=G.bs.filter(z=>z!==b);b.e.inc-=b.d;if(b.e.gone)burst(x,y,6,col.ac,80);else dmg(b.e,b.ko?Math.max(b.d,b.e.hp):b.d,b.src)}}
     for(const p of G.ps){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93}G.ps=G.ps.filter(p=>p.t<p.life);G.fx=G.fx.filter(f=>now-f.t0<(f.t==="stage"?1700:f.t==="abs"?1100:900));
     draw(now);ui();G.raf=requestAnimationFrame(tick)}
   // 친 글자와 앞부분이 같은 길이(마지막 글자는 조합 중일 수 있어 하나 덜 맞아도 돼요)
-  function pre(w){const t=G.typed;if(!t||G.pick)return 0;let m=0;while(m<t.length&&m<w.length&&t[m]===w[m])m++;return m===t.length||(m>0&&m===t.length-1)?m:0}
+  function pre(w){const t=cl("t11")?G.typed.replace(/^\./,""):G.typed;if(!t||G.pick)return 0;let m=0;while(m<t.length&&m<w.length&&t[m]===w[m])m++;return m===t.length||(m>0&&m===t.length-1)?m:0}
   // 보스 모양: 반대로 도는 톱니 두 겹 + 나를 노려보는 눈. 체력이 줄면 금이 가고, 절반 아래면 눈이 붉어져요
   function saw(R,q,n,a){cx.beginPath();for(let i=0;i<n*2;i++){const t=a+i*Math.PI/n,d=i%2?R*q:R;cx[i?"lineTo":"moveTo"](Math.cos(t)*d,Math.sin(t)*d)}cx.closePath()}
   function drawBoss(e,now,U){const [x,y]=pos(e),q=Math.min(1,Math.max(0,now-e.t0)/900),z=1-Math.pow(1-q,3),h=Math.max(0,1-(now-e.hit)/180),mad=e.hp<e.max/2,st=G.el<e.stun,sp=st?0:mad?1.8:1,R=esz(e,U)*z*(1+h*.08),n=9+e.boss;
@@ -3294,14 +3301,15 @@ const DF=(()=>{const L=520,C=L/2,RIN=30,ROUT=C+14,HP=5,LVMS=20000,SHOT=.11;
       cx.fillStyle=col.fg;cx.font="600 "+Math.round(18*U)+"px "+font;cx.fillText("레벨 "+o.pl+" · 처치 "+o.k+" · 타수 "+o.v,C,C+8*U);cx.fillStyle=col.mu;cx.font="500 "+Math.round(15*U)+"px "+font;cx.fillText(o.best?"최고 기록":"최고 "+fmt(o.bt),C,C+40*U)}
     else if(!G.on){cx.textAlign="center";cx.fillStyle=col.mu;cx.font="500 "+Math.round(15*U)+"px "+font;const b=store.get("tt-dfbest",null);if(b&&b.t)cx.fillText("최고 "+fmt(b.t),C,C+62)}}
   function loop(){if(!G.raf){G.last=0;G.raf=requestAnimationFrame(tick)}}
-  function reset(){Object.assign(G,{es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:600,res:"",over:null,hurt:-1e9,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0,tk:toks(),st:1,hold:0,boss:null,ch:null});$("df-pick").hidden=true;hud=""}
+  function reset(){Object.assign(G,{es:[],bs:[],ps:[],fx:[],hp:HP,mhp:HP,k:0,el:0,keys:0,next:600,res:"",over:null,hurt:-1e9,typed:"",pl:1,xp:0,q:0,cards:{},pick:null,sh:false,shT:0,tuT:0,kT:0,tk:toks(),st:1,hold:0,boss:null,ch:null});$("df-pick").hidden=true;hud=""}
   function start(){colors();reset();G.on=true;ui();try{if(srvHooks.svGo)srvHooks.svGo()}catch(e){}const inp=$("df-in");inp.value="";try{inp.focus({preventScroll:true})}catch(e){}loop()}
   function stop(){G.on=false;G.pick=null;$("df-pick").hidden=true;if(G.raf)cancelAnimationFrame(G.raf);G.raf=0;ui()}
   function open(){stop();colors();reset();ui();loop()}
   function word(t){if(!G.on)return false;
     if(G.pick){const i=Number(t)-1,id=G.pick[i]||G.pick.find(id=>CD[id].n.replace(/\s/g,"")===t.replace(/\s/g,""));return id?choose(id):false}
-    if(G.ch&&t===G.ch.w){G.keys+=keys(t);breakCh();return true}
-    const c=alive().filter(e=>e.w===t).sort((a,b)=>a.r-b.r)[0];if(!c)return false;G.keys+=keys(t);attack(c);return true}
+    const raw=t,dot=cl("t11")>0&&/^\../.test(t);if(dot)t=t.slice(1); // 마침표를 붙이면 즉사(쿨타임이면 보통 공격)
+    if(G.ch&&t===G.ch.w){G.keys+=keys(raw);breakCh();return true}
+    const c=alive().filter(e=>e.w===t).sort((a,b)=>a.r-b.r)[0];if(!c)return false;G.keys+=keys(raw);attack(c,dot&&!c.shot&&G.el>=G.kT);return true}
   {const inp=$("df-in");let bz=0,bt=0;const bad=()=>{inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");clearTimeout(bt);bt=setTimeout(()=>inp.classList.remove("bad"),600)};
     const clr=()=>{bz=1;setTimeout(()=>{inp.value="";G.typed="";bz=0},0)};
     const go=()=>{const t=inp.value.trim();if(!t){if(inp.value)inp.value="";G.typed="";return}if(!word(t))bad();clr()};
@@ -3502,7 +3510,7 @@ async function initCloud(){if(!FB_CONFIG)return;
   srvHooks.buy=(it,n)=>{if(!srvOn())return false;const m=$("shop-msg");if(buying){m.textContent="구매 중";return true}buying=true;m.textContent="구매 중";const tk0=SRV.tk||0,sk0=SRV.skt||0;
     api("/buy",n>1?{id:it.id,n}:{id:it.id}).then(j=>{buying=false;if(j&&!j.err){srvApply(j);const got=it.id===TICKET.id&&Number.isFinite(j.tk)?j.tk-tk0:0;m.textContent=it.id===SKTICKET.id&&Number.isFinite(j.skt)?it.name+" "+(j.skt-sk0)+"장 구매 완료"+(n>1&&j.skt-sk0<n?" (서버가 예전 버전이라 "+(j.skt-sk0)+"장만)":""):it.id===TICKET.id?it.name+" "+got+"장 구매 완료"+(n>1&&got<n?" (서버가 예전 버전이라 "+got+"장만)":""):it.name+" 구매 완료";drawList();applyBg();drawShop()}else m.textContent=(j&&j.err)||"서버 연결 실패"});return true};
   srvHooks.wx=(lat,lon)=>{if(!srvOn())return;api("/wx",{lat,lon}).then(j=>{if(j&&!j.err)srvApply(j)})};
-  srvHooks.gst=()=>srvOn()?{inv:Array.isArray(SRV.inv)?SRV.inv:[],cc:SRV.cc||0,nc:SRV.nc||0}:null; /* 3.7.17 확률표가 내 상태로 계산 */srvHooks.tk=()=>srvOn()?SRV.tk:0;srvHooks.att=()=>srvOn()&&SRV.att?SRV.att:{};srvHooks.rv=()=>srvOn()?(Number(SRV.rv)||0):null;srvHooks.im=()=>srvOn()?(Number(SRV.im)||0):null;srvHooks.intro=t=>api("/intro",{t}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.card=o=>api("/card",o);srvHooks.fame=(to,act)=>api("/fame",{act,to}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.nc=()=>srvOn()?SRV.nc:0;srvHooks.nfx=()=>srvOn()?SRV.nfx:"";srvHooks.setNfx=id=>api("/nfx",{id}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.lk=()=>srvOn()?SRV.lk:0;srvHooks.ul=()=>srvOn()?SRV.ul:0;srvHooks.cc=()=>srvOn()?SRV.cc:0;srvHooks.col=()=>srvOn()?SRV.col:"";srvHooks.ncolor=()=>api("/ncolor",{});srvHooks.apply=j=>{if(j&&!j.err)srvApply(j)}; /* 3.6.8: 색은 연출이 끝난 뒤 apply로 적용 */srvHooks.on=()=>srvOn();srvHooks.rank=()=>{lastRank="";pushRank().catch(()=>{})};srvHooks.eggoff=off=>api("/eggoff",{off}).then(j=>{if(j&&!j.err)srvApply(j);return j});
+  srvHooks.gst=()=>srvOn()?{inv:Array.isArray(SRV.inv)?SRV.inv:[],cc:SRV.cc||0,nc:SRV.nc||0,rv:SRV.rv||0,im:SRV.im||0}:null; /* 3.7.17 확률표가 내 상태로 계산 */srvHooks.tk=()=>srvOn()?SRV.tk:0;srvHooks.att=()=>srvOn()&&SRV.att?SRV.att:{};srvHooks.rv=()=>srvOn()?(Number(SRV.rv)||0):null;srvHooks.im=()=>srvOn()?(Number(SRV.im)||0):null;srvHooks.intro=t=>api("/intro",{t}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.card=o=>api("/card",o);srvHooks.fame=(to,act)=>api("/fame",{act,to}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.nc=()=>srvOn()?SRV.nc:0;srvHooks.nfx=()=>srvOn()?SRV.nfx:"";srvHooks.setNfx=id=>api("/nfx",{id}).then(j=>{if(j&&!j.err)srvApply(j);return j});srvHooks.lk=()=>srvOn()?SRV.lk:0;srvHooks.ul=()=>srvOn()?SRV.ul:0;srvHooks.cc=()=>srvOn()?SRV.cc:0;srvHooks.col=()=>srvOn()?SRV.col:"";srvHooks.ncolor=()=>api("/ncolor",{});srvHooks.apply=j=>{if(j&&!j.err)srvApply(j)}; /* 3.6.8: 색은 연출이 끝난 뒤 apply로 적용 */srvHooks.on=()=>srvOn();srvHooks.rank=()=>{lastRank="";pushRank().catch(()=>{})};srvHooks.eggoff=off=>api("/eggoff",{off}).then(j=>{if(j&&!j.err)srvApply(j);return j});
   srvHooks.skt=()=>srvOn()?SRV.skt:0;srvHooks.skk=()=>srvOn()?SRV.skk:{};srvHooks.sks=()=>srvOn()?SRV.sks:[];srvHooks.ska=()=>srvOn()?SRV.ska:0;srvHooks.skill=o=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/skill",o).then(j=>{if(j&&!j.err)srvApply(j);return j})};
   srvHooks.gacha=n=>{if(!srvOn())return Promise.resolve({err:"로그인해야 쓸 수 있어요"});return api("/gacha",n>1?{n}:{}).then(j=>{if(j&&!j.err)srvApply(j);return j})};
   srvHooks.fb=()=>{if(!srvOn())return;api("/fb",{}).then(j=>{if(j&&!j.err)srvApply(j)})};
@@ -3613,7 +3621,7 @@ async function initCloud(){if(!FB_CONFIG)return;
     rP.then(v=>{v=v||{};nm.textContent=String((me&&nick)||v.nick||"이름 없음");if(me?eggNick():v.egg===true)nm.classList.add("egg");paintNick(nm,me?SRV.col:v.c,me?SRV.nfx:v.fx);addTtl(nm,typeof v.tt==="string"?v.tt:"");const f=me?(nfxOk(SRV.nfx)?SRV.nfx:eggNick()?"egg":""):(nfxOk(v.fx)?v.fx:v.egg===true?"egg":"");if(f)nb.classList.add("rfx-"+f);const c=me?SRV.col:v.c;if(colOk(c))nb.style.setProperty("--nc",c)}).catch(()=>{nm.textContent="불러오지 못했어요"});
     return K}
   function pcClose(){const o=document.querySelector(".pc-ov");if(!o)return;o.remove();if(pcClose.back&&pcClose.back.isConnected)try{pcClose.back.focus()}catch(e){}}
-  srvHooks.myCard=()=>{if(!uid)return;closePanels("login");panel.hidden=false;pfDraw();$("pf-int").focus()};
+  srvHooks.myCard=w=>{if(!uid)return;closePanels("login");panel.hidden=false;pfDraw();const t=w==="d"?$("pf-d").querySelector("button"):$("pf-int");if(t)t.focus()};
   async function pcOpen(id,from){if(!pcOn()||!id)return;pcClose();pcClose.back=from||null;
     const ov=E("div","pc-ov"),K=pcBuild(id),cd=K.cd;cd.setAttribute("role","dialog");cd.setAttribute("aria-modal","true");cd.setAttribute("aria-label","프로필 카드");cd.tabIndex=-1;
     const x=E("button","pc-x","×");x.type="button";x.setAttribute("aria-label","닫기");x.onclick=pcClose;cd.prepend(x);
@@ -3630,7 +3638,7 @@ async function initCloud(){if(!FB_CONFIG)return;
     cd.focus()}
   // 프로필 창(3.10.5): 내 카드, 카드 디자인, 아래 항목 네 개, 자기소개(자기소개서 1장)
   let PF=null,pfN=0;const pfMsg=t=>{$("pf-m").textContent=t||""},pfCl=()=>$("pf-int").value.replace(/\s+/g," ").trim();
-  function pfIn(){const k=srvHooks.im()||0,n=[...$("pf-int").value].length,t=pfCl(),need=!!t&&!shopFree;$("pf-inc").textContent=INTRO.name+" "+k+"장 · "+n+"/"+INTRO_MAX;$("pf-ing").disabled=!PF||t===PF.intro||n>INTRO_MAX||(need&&k<1);$("pf-ing").title=need&&k<1?"상점에서 "+INTRO.name+"를 살 수 있어요":""}
+  function pfIn(){const k=srvHooks.im()||0,n=[...$("pf-int").value].length,t=pfCl(),need=!shopFree;$("pf-inc").textContent=INTRO.name+" "+k+"장 · "+n+"/"+INTRO_MAX+(need?" · 쓰거나 바꾸거나 지울 때마다 1장":"");$("pf-ing").textContent=!t&&PF&&PF.intro?"지우기":"저장";$("pf-ing").disabled=!PF||t===PF.intro||n>INTRO_MAX||(need&&k<1);$("pf-ing").title=need&&k<1?"상점에서 "+INTRO.name+"를 살 수 있어요":""}
   function pfSet(){const c=PF.cfg,D=$("pf-d"),I=$("pf-i");D.textContent="";PC_DZ.filter(x=>pcHas(x[0])||x[0]===c.d).forEach(([k,n])=>{const b=E("button","btn acct",n);b.type="button";b.dataset.d=k;b.setAttribute("aria-pressed",String(k===c.d));b.onclick=()=>{if(k!==PF.cfg.d)pfSave({d:k,it:PF.cfg.it})};D.appendChild(b)});
     I.textContent="";c.it.forEach((cur,i)=>{const s=E("select","rsel");s.setAttribute("aria-label",(i+1)+"번째 항목");PC_IT.forEach(([k,n])=>{const o=E("option",null,n);o.value=k;s.appendChild(o)});s.value=cur;s.onchange=()=>{const it=PF.cfg.it.slice(),j=it.indexOf(s.value);if(j>=0)it[j]=it[i];it[i]=s.value;pfSave({d:PF.cfg.d,it})};I.appendChild(s)}) /* 이미 쓴 항목을 고르면 서로 자리를 바꿔요 */}
   async function pfSave(c){const K=PF,old=K.ok||K.cfg,my=++pfN,f=document.activeElement,ix=[...$("pf-i").children].indexOf(f),dk=f&&f.dataset?f.dataset.d:"";if(!K.ok)K.ok=old;K.set(c);pfSet();if(ix>=0)$("pf-i").children[ix].focus();else if(dk){const b=$("pf-d").querySelector('[data-d="'+dk+'"]');if(b)b.focus()}pfMsg("저장 중");
